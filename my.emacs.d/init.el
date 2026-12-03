@@ -378,6 +378,42 @@ The physical-key dispatcher itself is excluded to avoid recursion."
 ;;;;(use-package my-private-pkg
 ;;;; :straight (:type git :host nil :repo "https://gitee.com/user/my-private-pkg.git"))
 
+
+;; ---------------------------------------------------------------------------- ;; 模块分隔装饰线
+;; 8.把系统不常用的right的super（mac）/win（win/linux）设置为hyper
+;; 后续所有的快捷键都可以使用hyper(H-)来设定
+;; hyper是lisp键盘的按键，详见lisp键盘（古董货)
+;; ---------------------------------------------------------------------------- ;; 模块分隔装饰线
+(defun my/setup-right-hyper-modifier ()
+  "只将右侧 Command（macOS）或右侧徽标键/Super（Linux/Windows）映射为 hyper，左侧保持原样。"
+  (cond
+   ;; macOS：左侧 Command 保持原样，仅右 Command 设为 hyper
+   ((eq system-type 'darwin)
+    (when (boundp 'mac-right-command-modifier)
+      (setq mac-right-command-modifier 'hyper))
+    (when (boundp 'ns-right-command-modifier)
+      (setq ns-right-command-modifier 'hyper)))
+
+   ;; GNU/Linux（X11 图形界面）：仅将右侧 Super（Super_R）映射为 hyper，左侧 Super_L 保持原样
+   ((eq system-type 'gnu/linux)
+    (when (and (boundp 'x-super-keysym)
+               (fboundp 'xmodmap-or-keysym-note))
+      t)
+    ;; 在 X11 下，通常需结合 xmodmap 将 Super_R 映射为 Hyper_R，并让 Emacs 识别 Hyper_R
+    (when (boundp 'x-hyper-keysym)
+      (setq x-hyper-keysym 'Hyper_R)))
+
+   ;; Windows：左侧徽标键保持原样，仅右徽标键设为 hyper
+   ((memq system-type '(windows-nt cygwin))
+    (when (boundp 'w32-rwindow-modifier)
+      (setq w32-rwindow-modifier 'hyper)))))
+
+;; (add-hook 'after-init-hook #'my/setup-right-hyper-modifier)
+
+
+(my/setup-right-hyper-modifier)
+
+
 ;; ---------------------------------------------------------------------------- ;; 模块分隔装饰线
 ;; 8. 常用现代化生态插件配置 ;; 现代化插件配置模块标题
 ;; ---------------------------------------------------------------------------- ;; 模块分隔装饰线

@@ -584,9 +584,9 @@ that was stored with my-point-to-register."
 
 ;;C-zh, C-zm, C-zl 类似于vim的H,M,L
 ;; 不能直接bind为c-m，在emacs中，c-m是回车
-;; (global-set-key (kbd "C-H") 'cursor-to-top-of-window)
-;; (global-set-key (kbd "C-") 'cursor-to-middle-of-window)
-;; (global-set-key (kbd "C-L") 'cursor-to-bottom-of-window)
+(global-set-key (kbd "H-t") 'cursor-to-top-of-window)
+(global-set-key (kbd "H-m") 'cursor-to-middle-of-window)
+(global-set-key (kbd "H-b") 'cursor-to-bottom-of-window)
 
 ; replace C-u 0 C-l
 (defun line-to-top-of-window ()
@@ -603,9 +603,9 @@ that was stored with my-point-to-register."
   (interactive)
   (recenter ))
 ;; C-zt, C-zb C-zz 类似于vim 的zt, zb ,zz
-;; (global-set-key (kbd "C-z t") 'line-to-top-of-window)
-;; (global-set-key (kbd "C-z b") 'line-to-bottom-of-window)
-;; (global-set-key (kbd "C-z z") 'line-to-center-of-window)
+;;  (global-set-key (kbd "H-t") 'line-to-top-of-window)
+;; (global-set-key (kbd "H-b") 'line-to-bottom-of-window)
+;; (global-set-key (kbd "H-z") 'line-to-center-of-window)
 
 ;; vim中的%匹配命令
 ;; 对所有的成对的符号都支持: (),[],{},<>."",'',``
@@ -775,9 +775,9 @@ that was stored with my-point-to-register."
 
 ;;============*  设置 my 序列改进设置 *========================
 ;; 上翻半页
-(keymap-global-set "C-0"  #'my-scroll-half-screen-up)
+(keymap-global-set "H-0"  #'my-scroll-half-screen-up)
 ;; 下翻半页
-(keymap-global-set "C-9"  #'my-scroll-half-screen-down)
+(keymap-global-set "H-9"  #'my-scroll-half-screen-down)
 (keymap-global-set "C-o"  #'my-open-line-below)
 (keymap-global-set "C-r"  #'my-open-line-above)
 
