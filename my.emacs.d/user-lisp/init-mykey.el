@@ -827,8 +827,8 @@ that was stored with my-point-to-register."
 ;; 把 c-k 设置为不管什么位姿都删除当前行
 ;; (global-set-key (kbd "C-k") 'kill-whole-line)
 (keymap-global-set "C-'" #'imenu)
-(keymap-global-set "C-8" #'scroll-up-command)
-(keymap-global-set "C-7" #'scroll-down-command)
+(keymap-global-set "H-8" #'scroll-up-command)
+(keymap-global-set "H-7" #'scroll-down-command)
 (keymap-global-set "C-l" #'recenter-top-bottom)
 (keymap-global-set "C-S-a" #'move-beginning-of-line)
 ;; 方案 A：直接用 comment-line 覆盖原生的 M-; (最顺手)
@@ -841,8 +841,8 @@ that was stored with my-point-to-register."
    "M-m" '("复制选区或至行尾" . my-copy-region-or-line-end)
    "M-w" '("复制选区" . kill-ring-save)
    ;; 行数移动统一交给 General，确保 Which-Key 与 M-g 显示中文说明。
-   "C-1" '("向上移动指定行数" . my-move-up-lines)
-   "C-2" '("向下移动指定行数" . my-move-down-lines)
+   "H-1" '("向上移动指定行数" . my-move-up-lines)
+   "H-2" '("向下移动指定行数" . my-move-down-lines)
    "M-g u" '("向上移动指定行数" . my-move-up-lines)
    "M-g d" '("向下移动指定行数" . my-move-down-lines)
    "M-g U" '("向上选择指定行" . my-choose-up-lines)
