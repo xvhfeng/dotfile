@@ -56,10 +56,10 @@
       (my/pixel-scroll-page-distance-with-context) nil 1))))
 
 ;; 保留原 my-scroll-half-screen-up/down 定义不变，只替换用户指定按键。
-(keymap-global-set "C-0" #'my/pixel-scroll-half-screen-forward)
-(keymap-global-set "C-9" #'my/pixel-scroll-half-screen-backward)
-(keymap-global-set "C-8" #'my/pixel-scroll-page-forward-with-context)
-(keymap-global-set "C-7" #'my/pixel-scroll-page-backward-with-context)
+(keymap-global-set "H-0" #'my/pixel-scroll-half-screen-forward)
+(keymap-global-set "H-9" #'my/pixel-scroll-half-screen-backward)
+(keymap-global-set "H-8" #'my/pixel-scroll-page-forward-with-context)
+(keymap-global-set "H-7" #'my/pixel-scroll-page-backward-with-context)
 ;; C-v / M-v 保留 Emacs 的原生整屏翻页语义。
 (keymap-global-set "C-v" #'scroll-up-command)
 (keymap-global-set "M-v" #'scroll-down-command)
