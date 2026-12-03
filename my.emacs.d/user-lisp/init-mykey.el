@@ -603,9 +603,9 @@ that was stored with my-point-to-register."
   (interactive)
   (recenter ))
 ;; C-zt, C-zb C-zz 类似于vim 的zt, zb ,zz
-;;  (global-set-key (kbd "H-t") 'line-to-top-of-window)
-;; (global-set-key (kbd "H-b") 'line-to-bottom-of-window)
-;; (global-set-key (kbd "H-z") 'line-to-center-of-window)
+  (global-set-key (kbd "H-,") 'line-to-top-of-window)
+ (global-set-key (kbd "H-/") 'line-to-bottom-of-window)
+ (global-set-key (kbd "H-.") 'line-to-center-of-window)
 
 ;; vim中的%匹配命令
 ;; 对所有的成对的符号都支持: (),[],{},<>."",'',``
