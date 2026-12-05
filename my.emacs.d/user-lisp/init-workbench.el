@@ -47,6 +47,7 @@
     ("M-c"   "代码工作台"             "my/code-workbench-menu"               "全局开关")
     ("C-w"   "窗口菜单"               "my/window-menu"                       "全局")
     ("M-3"   "Easy Kill 菜单"          "my/easy-kill-menu"                    "全局开关")
+    ("H-n"   "Org 工作台"             "my/org-workbench-menu"               "全局")
     ("C-,"   "多处编辑工作台"            "my/evil-multiedit-workbench/body"      "全局开关")
     ("C-t"   "Smartparens 菜单"         "my/smartparens-workbench/body"         "全局开关")
     ("M-g"   "跳转菜单（含 Avy）"       "goto-map"                           "全局跳转前缀")
@@ -542,7 +543,6 @@ SINGLE 非空时继续保持 Ibuffer 原有的只保留一个窗口语义。"
    ["   笔记与帮助"
     ("l" "新建笔记" org-capture)
     ("g" "查看日程" org-agenda)
-    ("x" "Org 工作台" my/org-workbench-menu)
     ("i" "Markdown 实时预览" my/markdown-toggle-live-preview)
     ("o" "Markdown 导出并预览" my/markdown-export-and-preview)
     ("?" "Transient 菜单帮助" my/transient-menu-help)

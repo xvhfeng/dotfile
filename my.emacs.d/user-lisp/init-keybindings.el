@@ -69,7 +69,9 @@
     ("c D E" . "Emacs Lisp 调试")
     ("d" . "目录")
     ("n" . "笔记 / Org")
+    ("n k" . "Org 时钟")
     ("n s" . "Org 子树")
+    ("n v" . "Org 日周月视图")
     ("o" . "代码大纲")
     ("o f" . "手工折叠")
     ("t" . "代码结构")
@@ -82,6 +84,31 @@
     ("m" . "邮件"))
   "Single source of truth for semantic Which-Key labels below C-c.")
 
+(defconst my/c-x-prefix-labels
+  '(("C-x RET" . "编码与输入法")
+    ("C-x 4" . "其他窗口")
+    ("C-x 5" . "其他窗口帧")
+    ("C-x 8" . "插入特殊字符")
+    ("C-x 8 e" . "表情符号")
+    ("C-x a" . "缩写")
+    ("C-x a i" . "添加缩写")
+    ("C-x n" . "缩窄与展开")
+    ("C-x p" . "项目")
+    ("C-x r" . "矩形、寄存器与书签")
+    ("C-x t" . "标签页")
+    ("C-x t ^" . "拆出标签页")
+    ("C-x v" . "版本控制")
+    ("C-x v b" . "版本控制分支")
+    ("C-x v M" . "合并基准比较")
+    ("C-x w" . "窗口操作")
+    ("C-x w ^" . "拆出窗口")
+    ("C-x x" . "当前缓冲区")
+    ("C-x C-k" . "键盘宏")
+    ("C-x C-k C-q" . "宏计数条件退出")
+    ("C-x C-k C-r" . "宏计数寄存器")
+    ("C-x C-k C-r a" . "宏计数寄存器运算"))
+  "Semantic labels for built-in C-x prefix maps.")
+
 (defconst my/c-c-required-prefixes
   '("w" "p" "!" "f" "b" "s" "e" "a" "g" "j" "h" "c" "d" "n" "o" "t" "x" "k" "l" "i" "v" "m")
   "C-c keys that must remain prefix maps after all modules load.")
@@ -92,6 +119,12 @@
          my-leader-map
          (mapcan (lambda (entry) (list (car entry) (cdr entry)))
                  my/c-c-prefix-labels)))
+
+(defun my/register-c-x-which-key-labels ()
+  "Register labels for the standard C-x prefix maps."
+  (apply #'which-key-add-key-based-replacements
+         (mapcan (lambda (entry) (list (car entry) (cdr entry)))
+                 my/c-x-prefix-labels)))
 
 (defun my/which-key--max-display-width (bindings index &optional minimum)
   "Return maximum display width of element INDEX in BINDINGS.
@@ -319,11 +352,13 @@ start of every following column."
     my-window-map
     "C-w" "Ace Window：选择窗口")
   ;; C-c 下所有层级只从 `my/c-c-prefix-labels' 注册，避免两份说明漂移。
-  (my/register-c-c-which-key-labels))
+  (my/register-c-c-which-key-labels)
+  (my/register-c-x-which-key-labels))
 
 (defun my/refresh-which-key-prefix-labels ()
   "Restore scoped Which-Key labels after all feature keymaps are installed."
   (my/register-c-c-which-key-labels)
+  (my/register-c-x-which-key-labels)
   (my/validate-c-c-prefix-layout))
 
 ;; init-mykey.el 在本文件之后加载；启动末尾重新附加局部说明。

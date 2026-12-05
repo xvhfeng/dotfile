@@ -222,7 +222,6 @@
   :commands (org-agenda org-capture org-store-link org-switchb)
   :general
   (:keymaps 'org-mode-map
-   "C-c n y" '("粘贴剪贴板图文" . my/org-insert-clipboard-image)
    "C-c C-S-l" '("toggle link display" . org-toggle-link-display)
    "C-<return>" '("insert heading" . org-insert-heading-respect-content)
    "C-S-<return>" '("insert TODO heading" . org-insert-todo-heading-respect-content)
@@ -407,6 +406,7 @@
 (transient-define-prefix my/org-agenda-menu ()
   "Org 日程、TODO 与提醒。"
   [["   日程视图"
+    ("a" "打开日程" org-agenda)
     ("d" "按日查看" my/org-agenda-day)
     ("w" "按周查看" my/org-agenda-week)
     ("m" "按月查看" my/org-agenda-month)
@@ -420,6 +420,7 @@
 (transient-define-prefix my/org-capture-menu ()
   "使用现有的 Org Capture 模板。"
   [["   快速记录"
+    ("c" "选择捕获模板" org-capture)
     ("i" "收件箱" my/org-capture-inbox)
     ("t" "TODO" my/org-capture-todo)
     ("n" "笔记" my/org-capture-note)
@@ -438,6 +439,7 @@
     ("u" "上移子树" org-move-subtree-up)
     ("j" "下移子树" org-move-subtree-down)
     ("f" "折叠当前标题" org-cycle)
+    ("e" "全部展开 Org 结构" org-show-all)
     ("v" "切换全文显示" org-shifttab)
     ("a" "归档子树" org-archive-subtree-default)
     ("k" "剪切子树" org-cut-subtree)
@@ -481,21 +483,34 @@
 
 (transient-define-prefix my/org-workbench-menu ()
   "完整 Org 工作台。"
-  :column-widths '(22 22 22 22)
+  :column-widths '(26 26 26 26)
   [["   日程与记录"
     ("a" "日程与 TODO" my/org-agenda-menu)
-    ("c" "快速捕获" my/org-capture-menu)]
+    ("c" "快速捕获" my/org-capture-menu)
+    ("f" "打开收件箱" my/org-open-inbox)
+    ("t" "TODO 列表" org-todo-list)
+    ("r" "刷新日程提醒" my/org-refresh-appointments)]
    ["   文档编辑"
     ("s" "标题与结构" my/org-structure-menu)
-    ("d" "文档与导出" my/org-document-menu)]
+    ("d" "文档与导出" my/org-document-menu)
+    ("b" "切换 Org 缓冲区" org-switchb)
+    ("e" "导出菜单" org-export-dispatch)
+    ("l" "保存链接" org-store-link)]
    ["   查找与图片"
     ("q" "查找与查询" my/org-query-menu)
-    ("i" "插入图片" my/org-image-menu)]
+    ("i" "插入图片" my/org-image-menu)
+    ("h" "当前文档标题" my/org-find-heading)
+    ("p" "截图并插入" my/org-insert-screenshot)
+    ("y" "粘贴剪贴板图文" my/org-insert-clipboard-image)]
    ["   时间"
     ("k" "任务计时" my/org-clock-menu)
-    ("DEL" "返回个人工作台" transient-quit-one)]])
+    ("DEL" "关闭 Org 工作台" transient-quit-one)]])
+
+;; Org 工作台从个人工作台独立出来，保持所有子菜单和 C-c n 命令不变。
+(keymap-global-set "H-n" #'my/org-workbench-menu)
 
 (with-eval-after-load 'which-key
+  (which-key-add-keymap-based-replacements global-map "H-n" "Org 工作台")
   (which-key-add-keymap-based-replacements
     my-leader-map
     "n" "笔记 / Org"
@@ -521,6 +536,7 @@
     "n h" '("当前文档标题" . my/org-find-heading)
     "n r" '("刷新日程提醒" . my/org-refresh-appointments)
     "n i" '("粘贴剪贴板文字与图片" . my/org-insert-clipboard-image)
+    "n y" '("粘贴剪贴板图文" . my/org-insert-clipboard-image)
     "n p" '("截图并插入" . my/org-insert-screenshot)
     "n k i" '("开始计时" . org-clock-in)
     "n k o" '("结束计时" . org-clock-out)
@@ -536,6 +552,7 @@
     "n s u" '("上移子树" . org-move-subtree-up)
     "n s j" '("下移子树" . org-move-subtree-down)
     "n s f" '("折叠当前标题" . org-cycle)
+    "n s e" '("全部展开 Org 结构" . org-show-all)
     "n s v" '("切换全文显示" . org-shifttab)))
 
 (provide 'init-org)
@@ -548,6 +565,7 @@
 ;;    修改 `my/org-directory' 后重启 Emacs。
 ;;
 ;; 2. 日常工作流：
+;;    - H-n           打开独立 Org 工作台；C-d ? 可查看入口帮助。
 ;;    - C-c n f       打开 inbox.org，直接记录内容。
 ;;    - C-c n c       快速捕获；i=收件箱，t=任务，n=笔记，j=日志。
 ;;    - C-c n a       打开 Agenda；选择 t 查看全部 TODO。
