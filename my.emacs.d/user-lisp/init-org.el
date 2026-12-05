@@ -191,6 +191,19 @@
   (require 'init-org-clipboard)
   (my/org-paste-clipboard))
 
+(defun my/org-refresh-inline-images ()
+  "刷新当前 Org 文档的内联图片，不重载或修改文档内容。"
+  (interactive)
+  (my/org-require-buffer)
+  (unless (display-graphic-p)
+    (user-error "当前终端不支持 Emacs 内联图片显示"))
+  ;; 清理图片缓存并重新建立显示，包含带文字说明的图片链接。
+  ;; 临时解除缩窄，使整份文档都可刷新，完成后恢复原来的缩窄范围。
+  (save-restriction
+    (widen)
+    (org-display-inline-images t t))
+  (message "Org 内联图片已刷新"))
+
 (defun my/org-insert-screenshot ()
   "截图并将图片保存到当前 Org 文档的附件目录。"
   (interactive)
@@ -468,6 +481,7 @@
   "向 Org 文档插入图文，图片保存到文档同名附件目录。"
   [["   图片"
     ("c" "粘贴剪贴板文字与图片" my/org-insert-clipboard-image)
+    ("r" "刷新并显示文档图片" my/org-refresh-inline-images)
     ("s" "截图并保存到文档附件目录" my/org-insert-screenshot)
     ("y" "下载剪贴板图片地址并插入" my/org-insert-image-url)
     ("DEL" "返回 Org 工作台" transient-quit-one)]])
@@ -500,6 +514,7 @@
     ("q" "查找与查询" my/org-query-menu)
     ("i" "插入图片" my/org-image-menu)
     ("h" "当前文档标题" my/org-find-heading)
+    ("g" "刷新并显示文档图片" my/org-refresh-inline-images)
     ("p" "截图并插入" my/org-insert-screenshot)
     ("y" "粘贴剪贴板图文" my/org-insert-clipboard-image)]
    ["   时间"
@@ -534,6 +549,7 @@
     "n v c" '("月历网格" . calendar)
     "n q" '("跨文件 Org 查询" . my/org-search-all)
     "n h" '("当前文档标题" . my/org-find-heading)
+    "n g" '("刷新并显示 Org 图片" . my/org-refresh-inline-images)
     "n r" '("刷新日程提醒" . my/org-refresh-appointments)
     "n i" '("粘贴剪贴板文字与图片" . my/org-insert-clipboard-image)
     "n y" '("粘贴剪贴板图文" . my/org-insert-clipboard-image)
