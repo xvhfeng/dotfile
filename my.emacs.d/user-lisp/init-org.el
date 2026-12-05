@@ -185,12 +185,11 @@
     (setq org-latex-pdf-process '("tectonic -X compile --keep-logs %f"))))
 
 (defun my/org-insert-clipboard-image ()
-  "将剪贴板图片存入统一图片目录。"
+  "粘贴剪贴板中的文字、图片或混合图文。"
   (interactive)
   (my/org-require-buffer)
-  (unless (executable-find "pngpaste")
-    (user-error "剪贴板图片需要 pngpaste：brew install pngpaste"))
-  (org-download-clipboard))
+  (require 'init-org-clipboard)
+  (my/org-paste-clipboard))
 
 (defun my/org-insert-screenshot ()
   "截图并插入当前 Org 文档。"
@@ -211,6 +210,7 @@
   :commands (org-agenda org-capture org-store-link org-switchb)
   :general
   (:keymaps 'org-mode-map
+   "C-c n y" '("粘贴剪贴板图文" . my/org-insert-clipboard-image)
    "C-c C-S-l" '("toggle link display" . org-toggle-link-display)
    "C-<return>" '("insert heading" . org-insert-heading-respect-content)
    "C-S-<return>" '("insert TODO heading" . org-insert-todo-heading-respect-content)
@@ -452,7 +452,7 @@
 (transient-define-prefix my/org-image-menu ()
   "向 Org 文档插入图片。"
   [["   图片"
-    ("c" "插入剪贴板图片" my/org-insert-clipboard-image)
+    ("c" "粘贴剪贴板文字与图片" my/org-insert-clipboard-image)
     ("s" "截图并插入" my/org-insert-screenshot)
     ("y" "从图片地址插入" my/org-insert-image-url)
     ("DEL" "返回 Org 工作台" transient-quit-one)]])
@@ -507,7 +507,7 @@
     "n q" '("跨文件 Org 查询" . my/org-search-all)
     "n h" '("当前文档标题" . my/org-find-heading)
     "n r" '("刷新日程提醒" . my/org-refresh-appointments)
-    "n i" '("插入剪贴板图片" . my/org-insert-clipboard-image)
+    "n i" '("粘贴剪贴板文字与图片" . my/org-insert-clipboard-image)
     "n p" '("截图并插入" . my/org-insert-screenshot)
     "n k i" '("开始计时" . org-clock-in)
     "n k o" '("结束计时" . org-clock-out)

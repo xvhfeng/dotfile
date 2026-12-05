@@ -34,8 +34,28 @@ brew install poppler ffmpegthumbnailer mediainfo vips p7zip imagemagick
 - imagemagick：字体预览
 已有依赖：coreutils（gls，目录排序）和 fd（大目录异步扫描）。EPUB 预览未启用，因为 Homebrew 没有 epub-thumbnailer 配方，避免出现缺少外部程序的错误。
 
-- Org 文档图片：`brew install pngpaste`
-  用于 `org-download-clipboard` 将 macOS 剪贴板中的图片写入 `~/org/assets/`。截图使用 macOS 自带的 `screencapture`，无需安装；EPUB 打包使用系统自带的 `zip`。
+- Org 文档图片：`brew install pngpaste`（可选）
+  供直接使用 `org-download-clipboard` 时读取 macOS 剪贴板图片；新的图文粘贴入口不依赖它。原有截图功能使用 macOS 自带的 `screencapture`，无需安装；EPUB 打包使用系统自带的 `zip`。
+
+- Org 跨平台图文粘贴：
+  在 Org 文件中按 `C-c n y`，或使用 Org 图片菜单的 `c`，粘贴文字、图片或支持的混合图文。图片写入 Org 文件同目录下的 `<文件名>-assess/`，使用相对链接。纯文字使用 Emacs 原有 yank；图文粘贴需要先保存 Org 文件。
+  依赖 Python 3 和 Pandoc；macOS 还需要 Swift/AppKit，Linux 则按图形会话选择 `wl-clipboard` 或 `xclip`。按系统执行以下命令：
+
+  macOS（Homebrew 与 Xcode Command Line Tools）：
+    xcode-select --install
+    brew install python pandoc
+
+  Debian / Ubuntu：
+    sudo apt update
+    sudo apt install python3 pandoc wl-clipboard xclip
+
+  Fedora：
+    sudo dnf install python3 pandoc wl-clipboard xclip
+
+  Arch Linux：
+    sudo pacman -S python pandoc wl-clipboard xclip
+
+  Linux 中 `wl-clipboard` 用于 Wayland，`xclip` 用于 X11；仅使用其中一种会话时可以只安装对应的工具。系统包安装可能需要管理员权限和网络。图片地址指向网络或无法取得的资源时会提示并取消，不会自动下载。剪贴板必须提供可恢复图文顺序的格式才能进行混排粘贴。
 
 - Org 文档 PDF：`brew install tectonic`
   Tectonic 提供基于 XeTeX 的引擎，Org 使用它将 LaTeX 文件编译为 PDF；首次导出会下载所需 TeX 宏包。中文文档模板加载 `ctex`。若未安装 TeX 引擎，HTML 和 EPUB 导出仍可使用，PDF 菜单会提示缺失。
