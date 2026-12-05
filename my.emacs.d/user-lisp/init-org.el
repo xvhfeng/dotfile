@@ -192,18 +192,30 @@
   (my/org-paste-clipboard))
 
 (defun my/org-insert-screenshot ()
-  "截图并插入当前 Org 文档。"
+  "截图并将图片保存到当前 Org 文档的附件目录。"
   (interactive)
   (my/org-require-buffer)
+  (unless buffer-file-name (user-error "请先保存 Org 文件，再截图"))
+  (when (file-remote-p buffer-file-name) (user-error "暂不支持远程 Org 文件"))
   (unless (executable-find "screencapture")
     (user-error "截图需要 macOS screencapture"))
-  (org-download-screenshot))
+  (require 'init-org-clipboard)
+  (let ((temporary (make-temp-file "org-screenshot-" nil ".png")))
+    (unwind-protect
+        (let ((status (process-file "screencapture" nil nil nil "-i" temporary)))
+          (unless (and (integerp status) (zerop status))
+            (user-error "截图失败"))
+          (if (> (file-attribute-size (file-attributes temporary)) 0)
+              (my/org-clipboard-insert-image-file temporary)
+            (message "已取消截图")))
+      (when (file-exists-p temporary) (delete-file temporary)))))
 
 (defun my/org-insert-image-url ()
-  "从剪贴板的图片地址插入图片。"
+  "下载剪贴板中的图片地址并插入相对链接。"
   (interactive)
   (my/org-require-buffer)
-  (org-download-yank))
+  (require 'init-org-clipboard)
+  (my/org-clipboard-insert-url (string-trim (current-kill 0))))
 
 (use-package org
   :straight nil
@@ -262,6 +274,7 @@
   (org-src-tab-acts-natively t)
   (org-src-fontify-natively t)
   (org-startup-indented t)
+  (org-startup-with-inline-images t)
   (org-startup-folded 'content)
   (org-use-sub-superscripts '{})
   (org-todo-keywords
@@ -450,11 +463,11 @@
     ("DEL" "返回 Org 工作台" transient-quit-one)]])
 
 (transient-define-prefix my/org-image-menu ()
-  "向 Org 文档插入图片。"
+  "向 Org 文档插入图文，图片保存到文档同名附件目录。"
   [["   图片"
     ("c" "粘贴剪贴板文字与图片" my/org-insert-clipboard-image)
-    ("s" "截图并插入" my/org-insert-screenshot)
-    ("y" "从图片地址插入" my/org-insert-image-url)
+    ("s" "截图并保存到文档附件目录" my/org-insert-screenshot)
+    ("y" "下载剪贴板图片地址并插入" my/org-insert-image-url)
     ("DEL" "返回 Org 工作台" transient-quit-one)]])
 
 (transient-define-prefix my/org-clock-menu ()

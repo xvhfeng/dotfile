@@ -1,6 +1,7 @@
 ;;; init-org-clipboard.el --- Cross-platform Org clipboard -*- lexical-binding: t; -*-
 
 (require 'json)
+(require 'cl-lib)
 (require 'subr-x)
 (require 'org)
 
@@ -8,15 +9,23 @@
   (expand-file-name "scripts/org_clipboard.py" user-emacs-directory)
   "Clipboard reader shipped with this configuration.")
 
-(defun my/org-clipboard--read ()
-  "Read clipboard and return its JSON representation."
+(defun my/org-clipboard--read (&optional image-url)
+  "Read clipboard or IMAGE-URL and return its JSON representation."
   (unless (executable-find "python3")
     (user-error "需要 python3；安装命令见 my.emacs.d/readme"))
   (let ((errors (make-temp-file "org-clipboard-errors-")))
     (unwind-protect
         (with-temp-buffer
-          (let ((status (process-file "python3" nil (list t errors) nil
-                                      my/org-clipboard--script)))
+          (let ((status (if image-url
+                            (progn
+                              (insert image-url)
+                              (prog1 (call-process-region
+                                      (point-min) (point-max) "python3" t
+                                      (list t errors) nil my/org-clipboard--script
+                                      "--image-url")
+                                (goto-char (point-min))))
+                          (process-file "python3" nil (list t errors) nil
+                                        my/org-clipboard--script))))
             (unless (equal status 0)
               (user-error "%s" (string-trim
                                  (with-temp-buffer
@@ -41,12 +50,14 @@
 
 (defun my/org-clipboard--insert-parts (parts)
   "Insert ordered text and image PARTS transactionally."
-  (unless buffer-file-name (user-error "请先保存 Org 文件，再粘贴图文"))
-  (when (file-remote-p buffer-file-name)
-    (user-error "暂不支持向远程 Org 文件粘贴图片"))
-  (let* ((directory (file-name-directory buffer-file-name))
-         (name (concat (file-name-base buffer-file-name) "-assess"))
-         (assets (expand-file-name name directory))
+  (let* ((has-images (cl-some (lambda (part) (equal (alist-get 'type part) "image")) parts))
+         (_ (when (and has-images (not buffer-file-name))
+              (user-error "请先保存 Org 文件，再粘贴图文")))
+         (_ (when (and has-images (file-remote-p buffer-file-name))
+              (user-error "暂不支持向远程 Org 文件粘贴图片")))
+         (directory (and has-images (file-name-directory buffer-file-name)))
+         (name (and has-images (concat (file-name-base buffer-file-name) "-assess")))
+         (assets (and has-images (expand-file-name name directory)))
          (created nil)
          (success nil)
          (segments nil))
@@ -81,8 +92,8 @@
       (unless success
         (dolist (file created)
           (when (file-exists-p file) (delete-file file)))))
-    (when (fboundp 'org-redisplay-inline-images)
-      (org-redisplay-inline-images))))
+    (when (and has-images (display-graphic-p))
+      (org-display-inline-images))))
 
 (defun my/org-paste-clipboard ()
   "Paste text, images, or ordered rich content in the current Org buffer."
@@ -92,8 +103,27 @@
          (kind (alist-get 'kind result)))
     (pcase kind
       ("text" (call-interactively #'yank))
-      ("parts" (my/org-clipboard--insert-parts (alist-get 'parts result)))
+      ("parts"
+       (my/org-clipboard--insert-parts (alist-get 'parts result))
+       (when-let ((warnings (alist-get 'warnings result)))
+         (message "%s" (string-join warnings "；"))))
       (_ (user-error "无法识别剪贴板内容")))))
+
+(defun my/org-clipboard-insert-url (url)
+  "Download image URL and insert a relative Org link."
+  (unless buffer-file-name (user-error "请先保存 Org 文件，再插入图片"))
+  (when (file-remote-p buffer-file-name) (user-error "暂不支持远程 Org 文件"))
+  (let ((result (my/org-clipboard--read url)))
+    (my/org-clipboard--insert-parts (alist-get 'parts result))))
+
+(defun my/org-clipboard-insert-image-file (file)
+  "Copy local image FILE into the document's image directory."
+  (let ((data (with-temp-buffer
+                (set-buffer-multibyte nil)
+                (insert-file-contents-literally file)
+                (buffer-string))))
+    (my/org-clipboard--insert-parts
+     `(((type . "image") (value . ,(base64-encode-string data t)))))))
 
 (provide 'init-org-clipboard)
 ;;; init-org-clipboard.el ends here

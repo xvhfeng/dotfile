@@ -12,6 +12,10 @@ func emit(_ object: Any) {
     }
 }
 
+// HTML retains table structure; prefer it to the plain-text RTFD extraction.
+if let html = board.string(forType: .html) {
+    emit(["kind": "html", "value": html]); exit(0)
+}
 if let data = board.data(forType: .rtfd),
    let rich = NSAttributedString(rtfd: data, documentAttributes: nil) {
     var parts: [[String: String]] = []
@@ -37,9 +41,6 @@ if let data = board.data(forType: .rtfd),
     if parts.contains(where: { $0["type"] == "image" }) {
         emit(["kind": "parts", "parts": parts]); exit(0)
     }
-}
-if let html = board.string(forType: .html), html.localizedCaseInsensitiveContains("<img") {
-    emit(["kind": "html", "value": html]); exit(0)
 }
 if let urls = board.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL], !urls.isEmpty {
     let imageURLs = urls.filter { ["png", "jpg", "jpeg", "gif", "webp", "tiff", "tif"].contains($0.pathExtension.lowercased()) }

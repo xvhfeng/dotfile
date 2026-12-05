@@ -9,7 +9,12 @@ import shutil
 import subprocess
 import sys
 from html.parser import HTMLParser
-from urllib.parse import unquote, unquote_to_bytes, urlparse
+from urllib.error import HTTPError, URLError
+from urllib.parse import unquote, unquote_to_bytes, urljoin, urlparse
+from urllib.request import Request, urlopen
+
+MAX_IMAGE_BYTES = 25 * 1024 * 1024
+IMAGE_TIMEOUT_SECONDS = 20
 
 
 class ClipboardError(Exception):
@@ -30,6 +35,23 @@ def image_part(data):
     return {"type": "image", "value": base64.b64encode(data).decode("ascii")}
 
 
+def download_image(source):
+    """Download one HTTP(S) image without accepting unbounded responses."""
+    try:
+        request = Request(source, headers={"User-Agent": "Mozilla/5.0 (compatible; OrgClipboard/1.0)"})
+        with urlopen(request, timeout=IMAGE_TIMEOUT_SECONDS) as response:
+            if urlparse(response.geturl()).scheme not in ("http", "https"):
+                raise ClipboardError("图片重定向到了不支持的协议")
+            data = response.read(MAX_IMAGE_BYTES + 1)
+            if len(data) > MAX_IMAGE_BYTES:
+                raise ClipboardError("图片超过 25 MiB，已取消粘贴")
+            if not data:
+                raise ClipboardError("下载的图片为空")
+            return data
+    except (HTTPError, URLError, OSError, ValueError) as exc:
+        raise ClipboardError(f"图片下载失败：{source[:160]}（{exc}）") from exc
+
+
 def image_source(source):
     if source.startswith("data:image/"):
         try:
@@ -38,12 +60,22 @@ def image_source(source):
         except (ValueError, TypeError) as exc:
             raise ClipboardError("HTML 中的内嵌图片数据无效") from exc
     url = urlparse(source)
+    if url.scheme in ("http", "https") and url.netloc:
+        return download_image(source)
     if url.scheme == "file" and url.netloc in ("", "localhost"):
         try:
             return Path(unquote(url.path)).read_bytes()
         except OSError as exc:
             raise ClipboardError(f"无法读取图片：{source}") from exc
-    raise ClipboardError(f"无法安全获取 HTML 图片：{source[:160]}；不会自动下载网络图片")
+    raise ClipboardError(f"无法获取 HTML 图片：{source[:160]}；相对地址需要 HTML 提供 base URL")
+
+
+def url_parts(source):
+    """Return the downloaded image from an explicit HTTP(S) URL."""
+    parsed = urlparse(source)
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        raise ClipboardError("图片地址必须是 HTTP 或 HTTPS URL")
+    return {"kind": "parts", "parts": [image_part(download_image(source))]}
 
 
 class ImageRewriter(HTMLParser):
@@ -51,12 +83,27 @@ class ImageRewriter(HTMLParser):
         super().__init__(convert_charrefs=False)
         self.output = []
         self.images = []
+        self.table_depth = 0
+        self.complex_table = False
+        self.base_url = None
 
     def handle_starttag(self, tag, attrs):
+        if tag.lower() == "base" and self.base_url is None:
+            self.base_url = dict(attrs).get("href")
+        if tag.lower() == "table":
+            if self.table_depth:
+                self.complex_table = True
+            self.table_depth += 1
+        if tag.lower() in ("td", "th"):
+            for key, value in attrs:
+                if key.lower() in ("rowspan", "colspan") and value not in (None, "", "1"):
+                    self.complex_table = True
         if tag.lower() == "img":
             src = dict(attrs).get("src")
             if not src:
                 raise ClipboardError("HTML 图片缺少 src")
+            if self.base_url:
+                src = urljoin(self.base_url, src)
             self.images.append(image_part(image_source(src)))
             self.output.append(f'<img src="ORGCLIPIMAGE{len(self.images):08d}.png" alt="">')
         else:
@@ -66,6 +113,8 @@ class ImageRewriter(HTMLParser):
         self.handle_starttag(tag, attrs)
 
     def handle_endtag(self, tag):
+        if tag.lower() == "table":
+            self.table_depth = max(0, self.table_depth - 1)
         if tag.lower() != "img":
             self.output.append(f"</{tag}>")
 
@@ -78,10 +127,8 @@ class ImageRewriter(HTMLParser):
 def html_parts(value):
     parser = ImageRewriter()
     parser.feed(value)
-    if not parser.images:
-        return {"kind": "text"}
     if not shutil.which("pandoc"):
-        raise ClipboardError("混合图文需要 pandoc；安装命令见 my.emacs.d/readme")
+        raise ClipboardError("HTML 转换需要 pandoc；安装命令见 my.emacs.d/readme")
     converted = run(["pandoc", "--from=html", "--to=org", "--wrap=none"],
                     "".join(parser.output).encode()).decode("utf-8")
     pattern = re.compile(r"\[\[(?:file:)?ORGCLIPIMAGE(\d{8})\.png\](?:\[[^]]*\])?\]")
@@ -99,7 +146,10 @@ def html_parts(value):
         raise ClipboardError("图文转换未保留所有图片及顺序，已取消粘贴")
     if end < len(converted):
         parts.append({"type": "text", "value": converted[end:]})
-    return {"kind": "parts", "parts": parts}
+    result = {"kind": "parts", "parts": parts}
+    if parser.complex_table:
+        result["warnings"] = ["HTML 含合并单元格或嵌套表格，Org 表格可能无法保留原有结构，请检查结果"]
+    return result
 
 
 def linux_clipboard():
@@ -132,7 +182,11 @@ def linux_clipboard():
 
 
 def main():
-    if sys.platform == "darwin":
+    if sys.argv[1:] == ["--image-url"]:
+        result = url_parts(sys.stdin.read().strip())
+    elif sys.argv[1:]:
+        raise ClipboardError("不支持的剪贴板参数")
+    elif sys.platform == "darwin":
         if not shutil.which("swift"):
             raise ClipboardError("需要 Swift / Xcode Command Line Tools；安装命令见 readme")
         helper = Path(__file__).with_name("org_clipboard_macos.swift")
