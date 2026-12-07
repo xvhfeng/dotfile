@@ -53,6 +53,24 @@
   (my/org-ensure-directories)
   (org-agenda-list nil (format-time-string "%Y-%m-01") 'month))
 
+(defun my/org-open-super-agenda (key)
+  "用自定义命令 KEY 打开按组显示的 Agenda。"
+  (my/org-ensure-directories)
+  ;; 只在首次打开分组视图时加载插件；分组规则由自定义命令保存，刷新后仍有效。
+  (require 'org-super-agenda)
+  (org-super-agenda-mode 1)
+  (org-agenda nil key))
+
+(defun my/org-super-agenda-view ()
+  "按截止日期和计划时间分组查看日程。"
+  (interactive)
+  (my/org-open-super-agenda "S"))
+
+(defun my/org-super-todo-view ()
+  "按现有 TODO 状态分组查看全部任务。"
+  (interactive)
+  (my/org-open-super-agenda "U"))
+
 (defun my/org-calendar-agenda ()
   "从月历当前日期打开 Agenda。"
   (interactive)
@@ -331,7 +349,38 @@
   (org-agenda-span 10)
   (org-agenda-start-on-weekday nil)
   (org-agenda-start-day "-3d")
-  (org-agenda-inhibit-startup t))
+  (org-agenda-inhibit-startup t)
+  :config
+  ;; 自定义视图局部启用分组；普通日、周、月及 TODO 列表沿用原来的显示。
+  (add-to-list
+   'org-agenda-custom-commands
+   '("S" "分组日程"
+     ((agenda ""
+       ((org-super-agenda-groups
+         '((:name "逾期截止" :deadline past)
+           (:name "今日截止" :deadline today)
+           (:name "定时事项" :time-grid t)
+           (:name "今日计划" :scheduled today)
+           (:name "逾期计划" :scheduled past)
+           (:name "等待或暂停" :todo ("WAIT" "HOLD"))
+           (:name "其他事项" :anything t))))))) t)
+  (add-to-list
+   'org-agenda-custom-commands
+   '("U" "分组 TODO"
+     ((alltodo ""
+       ((org-super-agenda-groups
+         '((:name "正在进行" :todo "STRT")
+           (:name "项目" :todo "PROJ")
+           (:name "待办" :todo "TODO")
+           (:name "等待" :todo "WAIT")
+           (:name "暂停" :todo "HOLD")
+           (:name "想法" :todo "IDEA")
+           (:name "其他任务" :anything t))))))) t))
+
+;; 第三方包由 Straight 在启动时安装；首次使用分组视图时才加载并启用模式。
+(use-package org-super-agenda
+  :straight (:host github :repo "alphapapa/org-super-agenda")
+  :commands org-super-agenda-mode)
 
 (use-package org-capture
   :straight nil
@@ -427,6 +476,8 @@
    ["   任务与提醒"
     ("g" "月历所选日期" my/org-calendar-agenda)
     ("t" "全部 TODO" org-todo-list)
+    ("s" "分组日程" my/org-super-agenda-view)
+    ("u" "分组 TODO" my/org-super-todo-view)
     ("r" "刷新提醒" my/org-refresh-appointments)
     ("DEL" "返回 Org 工作台" transient-quit-one)]])
 
@@ -531,7 +582,7 @@
     "n" "笔记 / Org"
     "n k" "Org 时钟"
     "n s" "Org 子树"
-    "n v" "Org 日周月视图"))
+    "n v" "Org 日程视图与分组"))
 
 (with-eval-after-load 'general
   (my-leader-def
@@ -547,6 +598,8 @@
     "n v w" '("周视图" . my/org-agenda-week)
     "n v m" '("月视图" . my/org-agenda-month)
     "n v c" '("月历网格" . calendar)
+    "n v s" '("分组日程" . my/org-super-agenda-view)
+    "n v u" '("分组 TODO" . my/org-super-todo-view)
     "n q" '("跨文件 Org 查询" . my/org-search-all)
     "n h" '("当前文档标题" . my/org-find-heading)
     "n g" '("刷新并显示 Org 图片" . my/org-refresh-inline-images)

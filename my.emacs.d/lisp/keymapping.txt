@@ -1,0 +1,2395 @@
+  Key translations:
+
+Key             Binding
+
+A-SPC										 	NO-BREAK SPACE
+A-!											¡	INVERTED EXCLAMATION MARK
+A-$											¤	CURRENCY SIGN
+A-+											±	PLUS-MINUS SIGN
+A--											­	SOFT HYPHEN
+A-<											«	LEFT-POINTING DOUBLE ANGLE QUOTATION MARK
+A->											»	RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK
+A-?											¿	INVERTED QUESTION MARK
+A-C											©	COPYRIGHT SIGN
+A-E											€	EURO SIGN
+A-L											£	POUND SIGN
+A-P											¶	PILCROW SIGN
+A-R											®	REGISTERED SIGN
+A-S											§	SECTION SIGN
+A-T											™	TRADE MARK SIGN
+A-Y											¥	YEN SIGN
+A-[											‘	LEFT SINGLE QUOTATION MARK
+A-]											’	RIGHT SINGLE QUOTATION MARK
+A-c											¢	CENT SIGN
+A-m											μ	GREEK SMALL LETTER MU
+A-o											°	DEGREE SIGN
+A-u											μ	GREEK SMALL LETTER MU
+A-x											×	MULTIPLICATION SIGN
+A-{											“	LEFT DOUBLE QUOTATION MARK
+A-|											¦	BROKEN BAR
+A-}											”	RIGHT DOUBLE QUOTATION MARK
+<double-down-mouse-1>		mouse--down-1-maybe-follows-link
+<double-mouse-1>				mouse--click-1-maybe-follows-link
+<down-mouse-1>					mouse--down-1-maybe-follows-link
+<mouse-1>								mouse--click-1-maybe-follows-link
+
+A-A E						Æ	LATIN CAPITAL LETTER AE
+
+A-a <						←	LEFTWARDS ARROW
+A-a =						↔	LEFT RIGHT ARROW
+A-a >						→	RIGHTWARDS ARROW
+A-a e						æ	LATIN SMALL LETTER AE
+
+A-N o						№	NUMERO SIGN
+
+A-2 +						‡	DOUBLE DAGGER
+
+S-<dead-tilde> SPC			~	TILDE
+S-<dead-tilde> =				≈	ALMOST EQUAL TO
+S-<dead-tilde> A				Ã	LATIN CAPITAL LETTER A WITH TILDE
+S-<dead-tilde> D				Ð	LATIN CAPITAL LETTER ETH
+S-<dead-tilde> N				Ñ	LATIN CAPITAL LETTER N WITH TILDE
+S-<dead-tilde> O				Õ	LATIN CAPITAL LETTER O WITH TILDE
+S-<dead-tilde> T				Þ	LATIN CAPITAL LETTER THORN
+S-<dead-tilde> a				ã	LATIN SMALL LETTER A WITH TILDE
+S-<dead-tilde> d				ð	LATIN SMALL LETTER ETH
+S-<dead-tilde> n				ñ	LATIN SMALL LETTER N WITH TILDE
+S-<dead-tilde> o				õ	LATIN SMALL LETTER O WITH TILDE
+S-<dead-tilde> t				þ	LATIN SMALL LETTER THORN
+S-<dead-tilde> ~				¬	NOT SIGN
+
+S-<dead-asciitilde> SPC	~	TILDE
+S-<dead-asciitilde> =		≈	ALMOST EQUAL TO
+S-<dead-asciitilde> A		Ã	LATIN CAPITAL LETTER A WITH TILDE
+S-<dead-asciitilde> D		Ð	LATIN CAPITAL LETTER ETH
+S-<dead-asciitilde> N		Ñ	LATIN CAPITAL LETTER N WITH TILDE
+S-<dead-asciitilde> O		Õ	LATIN CAPITAL LETTER O WITH TILDE
+S-<dead-asciitilde> T		Þ	LATIN CAPITAL LETTER THORN
+S-<dead-asciitilde> a		ã	LATIN SMALL LETTER A WITH TILDE
+S-<dead-asciitilde> d		ð	LATIN SMALL LETTER ETH
+S-<dead-asciitilde> n		ñ	LATIN SMALL LETTER N WITH TILDE
+S-<dead-asciitilde> o		õ	LATIN SMALL LETTER O WITH TILDE
+S-<dead-asciitilde> t		þ	LATIN SMALL LETTER THORN
+S-<dead-asciitilde> ~		¬	NOT SIGN
+
+<dead-tilde> SPC				~	TILDE
+<dead-tilde> =					≈	ALMOST EQUAL TO
+<dead-tilde> A					Ã	LATIN CAPITAL LETTER A WITH TILDE
+<dead-tilde> D					Ð	LATIN CAPITAL LETTER ETH
+<dead-tilde> N					Ñ	LATIN CAPITAL LETTER N WITH TILDE
+<dead-tilde> O					Õ	LATIN CAPITAL LETTER O WITH TILDE
+<dead-tilde> T					Þ	LATIN CAPITAL LETTER THORN
+<dead-tilde> a					ã	LATIN SMALL LETTER A WITH TILDE
+<dead-tilde> d					ð	LATIN SMALL LETTER ETH
+<dead-tilde> n					ñ	LATIN SMALL LETTER N WITH TILDE
+<dead-tilde> o					õ	LATIN SMALL LETTER O WITH TILDE
+<dead-tilde> t					þ	LATIN SMALL LETTER THORN
+<dead-tilde> ~					¬	NOT SIGN
+
+<dead-asciitilde> SPC		~	TILDE
+<dead-asciitilde> =			≈	ALMOST EQUAL TO
+<dead-asciitilde> A			Ã	LATIN CAPITAL LETTER A WITH TILDE
+<dead-asciitilde> D			Ð	LATIN CAPITAL LETTER ETH
+<dead-asciitilde> N			Ñ	LATIN CAPITAL LETTER N WITH TILDE
+<dead-asciitilde> O			Õ	LATIN CAPITAL LETTER O WITH TILDE
+<dead-asciitilde> T			Þ	LATIN CAPITAL LETTER THORN
+<dead-asciitilde> a			ã	LATIN SMALL LETTER A WITH TILDE
+<dead-asciitilde> d			ð	LATIN SMALL LETTER ETH
+<dead-asciitilde> n			ñ	LATIN SMALL LETTER N WITH TILDE
+<dead-asciitilde> o			õ	LATIN SMALL LETTER O WITH TILDE
+<dead-asciitilde> t			þ	LATIN SMALL LETTER THORN
+<dead-asciitilde> ~			¬	NOT SIGN
+
+<mute-asciitilde> SPC		~	TILDE
+<mute-asciitilde> =			≈	ALMOST EQUAL TO
+<mute-asciitilde> A			Ã	LATIN CAPITAL LETTER A WITH TILDE
+<mute-asciitilde> D			Ð	LATIN CAPITAL LETTER ETH
+<mute-asciitilde> N			Ñ	LATIN CAPITAL LETTER N WITH TILDE
+<mute-asciitilde> O			Õ	LATIN CAPITAL LETTER O WITH TILDE
+<mute-asciitilde> T			Þ	LATIN CAPITAL LETTER THORN
+<mute-asciitilde> a			ã	LATIN SMALL LETTER A WITH TILDE
+<mute-asciitilde> d			ð	LATIN SMALL LETTER ETH
+<mute-asciitilde> n			ñ	LATIN SMALL LETTER N WITH TILDE
+<mute-asciitilde> o			õ	LATIN SMALL LETTER O WITH TILDE
+<mute-asciitilde> t			þ	LATIN SMALL LETTER THORN
+<mute-asciitilde> ~			¬	NOT SIGN
+
+A-~ SPC					~	TILDE
+A-~ =						≈	ALMOST EQUAL TO
+A-~ A						Ã	LATIN CAPITAL LETTER A WITH TILDE
+A-~ D						Ð	LATIN CAPITAL LETTER ETH
+A-~ N						Ñ	LATIN CAPITAL LETTER N WITH TILDE
+A-~ O						Õ	LATIN CAPITAL LETTER O WITH TILDE
+A-~ T						Þ	LATIN CAPITAL LETTER THORN
+A-~ a						ã	LATIN SMALL LETTER A WITH TILDE
+A-~ d						ð	LATIN SMALL LETTER ETH
+A-~ n						ñ	LATIN SMALL LETTER N WITH TILDE
+A-~ o						õ	LATIN SMALL LETTER O WITH TILDE
+A-~ t						þ	LATIN SMALL LETTER THORN
+A-~ ~						¬	NOT SIGN
+
+A-O E						Œ	LATIN CAPITAL LIGATURE OE
+A-O e						œ	LATIN SMALL LIGATURE OE
+
+S-<dead-grave> SPC			`	GRAVE ACCENT
+S-<dead-grave> A				À	LATIN CAPITAL LETTER A WITH GRAVE
+S-<dead-grave> E				È	LATIN CAPITAL LETTER E WITH GRAVE
+S-<dead-grave> I				Ì	LATIN CAPITAL LETTER I WITH GRAVE
+S-<dead-grave> O				Ò	LATIN CAPITAL LETTER O WITH GRAVE
+S-<dead-grave> U				Ù	LATIN CAPITAL LETTER U WITH GRAVE
+S-<dead-grave> a				à	LATIN SMALL LETTER A WITH GRAVE
+S-<dead-grave> e				è	LATIN SMALL LETTER E WITH GRAVE
+S-<dead-grave> i				ì	LATIN SMALL LETTER I WITH GRAVE
+S-<dead-grave> o				ò	LATIN SMALL LETTER O WITH GRAVE
+S-<dead-grave> u				ù	LATIN SMALL LETTER U WITH GRAVE
+
+<dead-grave> SPC				`	GRAVE ACCENT
+<dead-grave> A					À	LATIN CAPITAL LETTER A WITH GRAVE
+<dead-grave> E					È	LATIN CAPITAL LETTER E WITH GRAVE
+<dead-grave> I					Ì	LATIN CAPITAL LETTER I WITH GRAVE
+<dead-grave> O					Ò	LATIN CAPITAL LETTER O WITH GRAVE
+<dead-grave> U					Ù	LATIN CAPITAL LETTER U WITH GRAVE
+<dead-grave> a					à	LATIN SMALL LETTER A WITH GRAVE
+<dead-grave> e					è	LATIN SMALL LETTER E WITH GRAVE
+<dead-grave> i					ì	LATIN SMALL LETTER I WITH GRAVE
+<dead-grave> o					ò	LATIN SMALL LETTER O WITH GRAVE
+<dead-grave> u					ù	LATIN SMALL LETTER U WITH GRAVE
+
+<mute-grave> SPC				`	GRAVE ACCENT
+<mute-grave> A					À	LATIN CAPITAL LETTER A WITH GRAVE
+<mute-grave> E					È	LATIN CAPITAL LETTER E WITH GRAVE
+<mute-grave> I					Ì	LATIN CAPITAL LETTER I WITH GRAVE
+<mute-grave> O					Ò	LATIN CAPITAL LETTER O WITH GRAVE
+<mute-grave> U					Ù	LATIN CAPITAL LETTER U WITH GRAVE
+<mute-grave> a					à	LATIN SMALL LETTER A WITH GRAVE
+<mute-grave> e					è	LATIN SMALL LETTER E WITH GRAVE
+<mute-grave> i					ì	LATIN SMALL LETTER I WITH GRAVE
+<mute-grave> o					ò	LATIN SMALL LETTER O WITH GRAVE
+<mute-grave> u					ù	LATIN SMALL LETTER U WITH GRAVE
+
+A-` SPC					`	GRAVE ACCENT
+A-` A						À	LATIN CAPITAL LETTER A WITH GRAVE
+A-` E						È	LATIN CAPITAL LETTER E WITH GRAVE
+A-` I						Ì	LATIN CAPITAL LETTER I WITH GRAVE
+A-` O						Ò	LATIN CAPITAL LETTER O WITH GRAVE
+A-` U						Ù	LATIN CAPITAL LETTER U WITH GRAVE
+A-` a						à	LATIN SMALL LETTER A WITH GRAVE
+A-` e						è	LATIN SMALL LETTER E WITH GRAVE
+A-` i						ì	LATIN SMALL LETTER I WITH GRAVE
+A-` o						ò	LATIN SMALL LETTER O WITH GRAVE
+A-` u						ù	LATIN SMALL LETTER U WITH GRAVE
+
+A-_ +						₊	SUBSCRIPT PLUS SIGN
+A-_ -						−	MINUS SIGN
+A-_ 0						₀	SUBSCRIPT ZERO
+A-_ 1						₁	SUBSCRIPT ONE
+A-_ 2						₂	SUBSCRIPT TWO
+A-_ 3						₃	SUBSCRIPT THREE
+A-_ 4						₄	SUBSCRIPT FOUR
+A-_ 5						₅	SUBSCRIPT FIVE
+A-_ 6						₆	SUBSCRIPT SIX
+A-_ 7						₇	SUBSCRIPT SEVEN
+A-_ 8						₈	SUBSCRIPT EIGHT
+A-_ 9						₉	SUBSCRIPT NINE
+A-_ <						≤	LESS-THAN OR EQUAL TO
+A-_ >						≥	GREATER-THAN OR EQUAL TO
+A-_ H						‑	NON-BREAKING HYPHEN
+A-_ a						ª	FEMININE ORDINAL INDICATOR
+A-_ f						‒	FIGURE DASH
+A-_ h						‐	HYPHEN
+A-_ m						—	EM DASH
+A-_ n						–	EN DASH
+A-_ o						º	MASCULINE ORDINAL INDICATOR
+A-_ q						―	HORIZONTAL BAR
+
+S-<dead-circumflex> SPC	^	CIRCUMFLEX ACCENT
+S-<dead-circumflex> +		⁺	SUPERSCRIPT PLUS SIGN
+S-<dead-circumflex> -		⁻	SUPERSCRIPT MINUS
+S-<dead-circumflex> 0		⁰	SUPERSCRIPT ZERO
+S-<dead-circumflex> 1		¹	SUPERSCRIPT ONE
+S-<dead-circumflex> 2		²	SUPERSCRIPT TWO
+S-<dead-circumflex> 3		³	SUPERSCRIPT THREE
+S-<dead-circumflex> 4		⁴	SUPERSCRIPT FOUR
+S-<dead-circumflex> 5		⁵	SUPERSCRIPT FIVE
+S-<dead-circumflex> 6		⁶	SUPERSCRIPT SIX
+S-<dead-circumflex> 7		⁷	SUPERSCRIPT SEVEN
+S-<dead-circumflex> 8		⁸	SUPERSCRIPT EIGHT
+S-<dead-circumflex> 9		⁹	SUPERSCRIPT NINE
+S-<dead-circumflex> A		Â	LATIN CAPITAL LETTER A WITH CIRCUMFLEX
+S-<dead-circumflex> E		Ê	LATIN CAPITAL LETTER E WITH CIRCUMFLEX
+S-<dead-circumflex> I		Î	LATIN CAPITAL LETTER I WITH CIRCUMFLEX
+S-<dead-circumflex> O		Ô	LATIN CAPITAL LETTER O WITH CIRCUMFLEX
+S-<dead-circumflex> U		Û	LATIN CAPITAL LETTER U WITH CIRCUMFLEX
+S-<dead-circumflex> W		Ŵ	LATIN CAPITAL LETTER W WITH CIRCUMFLEX
+S-<dead-circumflex> Y		Ŷ	LATIN CAPITAL LETTER Y WITH CIRCUMFLEX
+S-<dead-circumflex> a		â	LATIN SMALL LETTER A WITH CIRCUMFLEX
+S-<dead-circumflex> e		ê	LATIN SMALL LETTER E WITH CIRCUMFLEX
+S-<dead-circumflex> i		î	LATIN SMALL LETTER I WITH CIRCUMFLEX
+S-<dead-circumflex> o		ô	LATIN SMALL LETTER O WITH CIRCUMFLEX
+S-<dead-circumflex> u		û	LATIN SMALL LETTER U WITH CIRCUMFLEX
+S-<dead-circumflex> w		ŵ	LATIN SMALL LETTER W WITH CIRCUMFLEX
+S-<dead-circumflex> y		ŷ	LATIN SMALL LETTER Y WITH CIRCUMFLEX
+
+S-<dead-circum> SPC			^	CIRCUMFLEX ACCENT
+S-<dead-circum> +				⁺	SUPERSCRIPT PLUS SIGN
+S-<dead-circum> -				⁻	SUPERSCRIPT MINUS
+S-<dead-circum> 0				⁰	SUPERSCRIPT ZERO
+S-<dead-circum> 1				¹	SUPERSCRIPT ONE
+S-<dead-circum> 2				²	SUPERSCRIPT TWO
+S-<dead-circum> 3				³	SUPERSCRIPT THREE
+S-<dead-circum> 4				⁴	SUPERSCRIPT FOUR
+S-<dead-circum> 5				⁵	SUPERSCRIPT FIVE
+S-<dead-circum> 6				⁶	SUPERSCRIPT SIX
+S-<dead-circum> 7				⁷	SUPERSCRIPT SEVEN
+S-<dead-circum> 8				⁸	SUPERSCRIPT EIGHT
+S-<dead-circum> 9				⁹	SUPERSCRIPT NINE
+S-<dead-circum> A				Â	LATIN CAPITAL LETTER A WITH CIRCUMFLEX
+S-<dead-circum> E				Ê	LATIN CAPITAL LETTER E WITH CIRCUMFLEX
+S-<dead-circum> I				Î	LATIN CAPITAL LETTER I WITH CIRCUMFLEX
+S-<dead-circum> O				Ô	LATIN CAPITAL LETTER O WITH CIRCUMFLEX
+S-<dead-circum> U				Û	LATIN CAPITAL LETTER U WITH CIRCUMFLEX
+S-<dead-circum> W				Ŵ	LATIN CAPITAL LETTER W WITH CIRCUMFLEX
+S-<dead-circum> Y				Ŷ	LATIN CAPITAL LETTER Y WITH CIRCUMFLEX
+S-<dead-circum> a				â	LATIN SMALL LETTER A WITH CIRCUMFLEX
+S-<dead-circum> e				ê	LATIN SMALL LETTER E WITH CIRCUMFLEX
+S-<dead-circum> i				î	LATIN SMALL LETTER I WITH CIRCUMFLEX
+S-<dead-circum> o				ô	LATIN SMALL LETTER O WITH CIRCUMFLEX
+S-<dead-circum> u				û	LATIN SMALL LETTER U WITH CIRCUMFLEX
+S-<dead-circum> w				ŵ	LATIN SMALL LETTER W WITH CIRCUMFLEX
+S-<dead-circum> y				ŷ	LATIN SMALL LETTER Y WITH CIRCUMFLEX
+
+S-<dead-asciicircum> SPC				^	CIRCUMFLEX ACCENT
+S-<dead-asciicircum> +					⁺	SUPERSCRIPT PLUS SIGN
+S-<dead-asciicircum> -					⁻	SUPERSCRIPT MINUS
+S-<dead-asciicircum> 0					⁰	SUPERSCRIPT ZERO
+S-<dead-asciicircum> 1					¹	SUPERSCRIPT ONE
+S-<dead-asciicircum> 2					²	SUPERSCRIPT TWO
+S-<dead-asciicircum> 3					³	SUPERSCRIPT THREE
+S-<dead-asciicircum> 4					⁴	SUPERSCRIPT FOUR
+S-<dead-asciicircum> 5					⁵	SUPERSCRIPT FIVE
+S-<dead-asciicircum> 6					⁶	SUPERSCRIPT SIX
+S-<dead-asciicircum> 7					⁷	SUPERSCRIPT SEVEN
+S-<dead-asciicircum> 8					⁸	SUPERSCRIPT EIGHT
+S-<dead-asciicircum> 9					⁹	SUPERSCRIPT NINE
+S-<dead-asciicircum> A					Â	LATIN CAPITAL LETTER A WITH CIRCUMFLEX
+S-<dead-asciicircum> E					Ê	LATIN CAPITAL LETTER E WITH CIRCUMFLEX
+S-<dead-asciicircum> I					Î	LATIN CAPITAL LETTER I WITH CIRCUMFLEX
+S-<dead-asciicircum> O					Ô	LATIN CAPITAL LETTER O WITH CIRCUMFLEX
+S-<dead-asciicircum> U					Û	LATIN CAPITAL LETTER U WITH CIRCUMFLEX
+S-<dead-asciicircum> W					Ŵ	LATIN CAPITAL LETTER W WITH CIRCUMFLEX
+S-<dead-asciicircum> Y					Ŷ	LATIN CAPITAL LETTER Y WITH CIRCUMFLEX
+S-<dead-asciicircum> a					â	LATIN SMALL LETTER A WITH CIRCUMFLEX
+S-<dead-asciicircum> e					ê	LATIN SMALL LETTER E WITH CIRCUMFLEX
+S-<dead-asciicircum> i					î	LATIN SMALL LETTER I WITH CIRCUMFLEX
+S-<dead-asciicircum> o					ô	LATIN SMALL LETTER O WITH CIRCUMFLEX
+S-<dead-asciicircum> u					û	LATIN SMALL LETTER U WITH CIRCUMFLEX
+S-<dead-asciicircum> w					ŵ	LATIN SMALL LETTER W WITH CIRCUMFLEX
+S-<dead-asciicircum> y					ŷ	LATIN SMALL LETTER Y WITH CIRCUMFLEX
+
+<dead-circumflex> SPC		^	CIRCUMFLEX ACCENT
+<dead-circumflex> +			⁺	SUPERSCRIPT PLUS SIGN
+<dead-circumflex> -			⁻	SUPERSCRIPT MINUS
+<dead-circumflex> 0			⁰	SUPERSCRIPT ZERO
+<dead-circumflex> 1			¹	SUPERSCRIPT ONE
+<dead-circumflex> 2			²	SUPERSCRIPT TWO
+<dead-circumflex> 3			³	SUPERSCRIPT THREE
+<dead-circumflex> 4			⁴	SUPERSCRIPT FOUR
+<dead-circumflex> 5			⁵	SUPERSCRIPT FIVE
+<dead-circumflex> 6			⁶	SUPERSCRIPT SIX
+<dead-circumflex> 7			⁷	SUPERSCRIPT SEVEN
+<dead-circumflex> 8			⁸	SUPERSCRIPT EIGHT
+<dead-circumflex> 9			⁹	SUPERSCRIPT NINE
+<dead-circumflex> A			Â	LATIN CAPITAL LETTER A WITH CIRCUMFLEX
+<dead-circumflex> E			Ê	LATIN CAPITAL LETTER E WITH CIRCUMFLEX
+<dead-circumflex> I			Î	LATIN CAPITAL LETTER I WITH CIRCUMFLEX
+<dead-circumflex> O			Ô	LATIN CAPITAL LETTER O WITH CIRCUMFLEX
+<dead-circumflex> U			Û	LATIN CAPITAL LETTER U WITH CIRCUMFLEX
+<dead-circumflex> W			Ŵ	LATIN CAPITAL LETTER W WITH CIRCUMFLEX
+<dead-circumflex> Y			Ŷ	LATIN CAPITAL LETTER Y WITH CIRCUMFLEX
+<dead-circumflex> a			â	LATIN SMALL LETTER A WITH CIRCUMFLEX
+<dead-circumflex> e			ê	LATIN SMALL LETTER E WITH CIRCUMFLEX
+<dead-circumflex> i			î	LATIN SMALL LETTER I WITH CIRCUMFLEX
+<dead-circumflex> o			ô	LATIN SMALL LETTER O WITH CIRCUMFLEX
+<dead-circumflex> u			û	LATIN SMALL LETTER U WITH CIRCUMFLEX
+<dead-circumflex> w			ŵ	LATIN SMALL LETTER W WITH CIRCUMFLEX
+<dead-circumflex> y			ŷ	LATIN SMALL LETTER Y WITH CIRCUMFLEX
+
+<dead-circum> SPC				^	CIRCUMFLEX ACCENT
+<dead-circum> +					⁺	SUPERSCRIPT PLUS SIGN
+<dead-circum> -					⁻	SUPERSCRIPT MINUS
+<dead-circum> 0					⁰	SUPERSCRIPT ZERO
+<dead-circum> 1					¹	SUPERSCRIPT ONE
+<dead-circum> 2					²	SUPERSCRIPT TWO
+<dead-circum> 3					³	SUPERSCRIPT THREE
+<dead-circum> 4					⁴	SUPERSCRIPT FOUR
+<dead-circum> 5					⁵	SUPERSCRIPT FIVE
+<dead-circum> 6					⁶	SUPERSCRIPT SIX
+<dead-circum> 7					⁷	SUPERSCRIPT SEVEN
+<dead-circum> 8					⁸	SUPERSCRIPT EIGHT
+<dead-circum> 9					⁹	SUPERSCRIPT NINE
+<dead-circum> A					Â	LATIN CAPITAL LETTER A WITH CIRCUMFLEX
+<dead-circum> E					Ê	LATIN CAPITAL LETTER E WITH CIRCUMFLEX
+<dead-circum> I					Î	LATIN CAPITAL LETTER I WITH CIRCUMFLEX
+<dead-circum> O					Ô	LATIN CAPITAL LETTER O WITH CIRCUMFLEX
+<dead-circum> U					Û	LATIN CAPITAL LETTER U WITH CIRCUMFLEX
+<dead-circum> W					Ŵ	LATIN CAPITAL LETTER W WITH CIRCUMFLEX
+<dead-circum> Y					Ŷ	LATIN CAPITAL LETTER Y WITH CIRCUMFLEX
+<dead-circum> a					â	LATIN SMALL LETTER A WITH CIRCUMFLEX
+<dead-circum> e					ê	LATIN SMALL LETTER E WITH CIRCUMFLEX
+<dead-circum> i					î	LATIN SMALL LETTER I WITH CIRCUMFLEX
+<dead-circum> o					ô	LATIN SMALL LETTER O WITH CIRCUMFLEX
+<dead-circum> u					û	LATIN SMALL LETTER U WITH CIRCUMFLEX
+<dead-circum> w					ŵ	LATIN SMALL LETTER W WITH CIRCUMFLEX
+<dead-circum> y					ŷ	LATIN SMALL LETTER Y WITH CIRCUMFLEX
+
+<dead-asciicircum> SPC	^	CIRCUMFLEX ACCENT
+<dead-asciicircum> +		⁺	SUPERSCRIPT PLUS SIGN
+<dead-asciicircum> -		⁻	SUPERSCRIPT MINUS
+<dead-asciicircum> 0		⁰	SUPERSCRIPT ZERO
+<dead-asciicircum> 1		¹	SUPERSCRIPT ONE
+<dead-asciicircum> 2		²	SUPERSCRIPT TWO
+<dead-asciicircum> 3		³	SUPERSCRIPT THREE
+<dead-asciicircum> 4		⁴	SUPERSCRIPT FOUR
+<dead-asciicircum> 5		⁵	SUPERSCRIPT FIVE
+<dead-asciicircum> 6		⁶	SUPERSCRIPT SIX
+<dead-asciicircum> 7		⁷	SUPERSCRIPT SEVEN
+<dead-asciicircum> 8		⁸	SUPERSCRIPT EIGHT
+<dead-asciicircum> 9		⁹	SUPERSCRIPT NINE
+<dead-asciicircum> A		Â	LATIN CAPITAL LETTER A WITH CIRCUMFLEX
+<dead-asciicircum> E		Ê	LATIN CAPITAL LETTER E WITH CIRCUMFLEX
+<dead-asciicircum> I		Î	LATIN CAPITAL LETTER I WITH CIRCUMFLEX
+<dead-asciicircum> O		Ô	LATIN CAPITAL LETTER O WITH CIRCUMFLEX
+<dead-asciicircum> U		Û	LATIN CAPITAL LETTER U WITH CIRCUMFLEX
+<dead-asciicircum> W		Ŵ	LATIN CAPITAL LETTER W WITH CIRCUMFLEX
+<dead-asciicircum> Y		Ŷ	LATIN CAPITAL LETTER Y WITH CIRCUMFLEX
+<dead-asciicircum> a		â	LATIN SMALL LETTER A WITH CIRCUMFLEX
+<dead-asciicircum> e		ê	LATIN SMALL LETTER E WITH CIRCUMFLEX
+<dead-asciicircum> i		î	LATIN SMALL LETTER I WITH CIRCUMFLEX
+<dead-asciicircum> o		ô	LATIN SMALL LETTER O WITH CIRCUMFLEX
+<dead-asciicircum> u		û	LATIN SMALL LETTER U WITH CIRCUMFLEX
+<dead-asciicircum> w		ŵ	LATIN SMALL LETTER W WITH CIRCUMFLEX
+<dead-asciicircum> y		ŷ	LATIN SMALL LETTER Y WITH CIRCUMFLEX
+
+<mute-asciicircum> SPC	^	CIRCUMFLEX ACCENT
+<mute-asciicircum> +		⁺	SUPERSCRIPT PLUS SIGN
+<mute-asciicircum> -		⁻	SUPERSCRIPT MINUS
+<mute-asciicircum> 0		⁰	SUPERSCRIPT ZERO
+<mute-asciicircum> 1		¹	SUPERSCRIPT ONE
+<mute-asciicircum> 2		²	SUPERSCRIPT TWO
+<mute-asciicircum> 3		³	SUPERSCRIPT THREE
+<mute-asciicircum> 4		⁴	SUPERSCRIPT FOUR
+<mute-asciicircum> 5		⁵	SUPERSCRIPT FIVE
+<mute-asciicircum> 6		⁶	SUPERSCRIPT SIX
+<mute-asciicircum> 7		⁷	SUPERSCRIPT SEVEN
+<mute-asciicircum> 8		⁸	SUPERSCRIPT EIGHT
+<mute-asciicircum> 9		⁹	SUPERSCRIPT NINE
+<mute-asciicircum> A		Â	LATIN CAPITAL LETTER A WITH CIRCUMFLEX
+<mute-asciicircum> E		Ê	LATIN CAPITAL LETTER E WITH CIRCUMFLEX
+<mute-asciicircum> I		Î	LATIN CAPITAL LETTER I WITH CIRCUMFLEX
+<mute-asciicircum> O		Ô	LATIN CAPITAL LETTER O WITH CIRCUMFLEX
+<mute-asciicircum> U		Û	LATIN CAPITAL LETTER U WITH CIRCUMFLEX
+<mute-asciicircum> W		Ŵ	LATIN CAPITAL LETTER W WITH CIRCUMFLEX
+<mute-asciicircum> Y		Ŷ	LATIN CAPITAL LETTER Y WITH CIRCUMFLEX
+<mute-asciicircum> a		â	LATIN SMALL LETTER A WITH CIRCUMFLEX
+<mute-asciicircum> e		ê	LATIN SMALL LETTER E WITH CIRCUMFLEX
+<mute-asciicircum> i		î	LATIN SMALL LETTER I WITH CIRCUMFLEX
+<mute-asciicircum> o		ô	LATIN SMALL LETTER O WITH CIRCUMFLEX
+<mute-asciicircum> u		û	LATIN SMALL LETTER U WITH CIRCUMFLEX
+<mute-asciicircum> w		ŵ	LATIN SMALL LETTER W WITH CIRCUMFLEX
+<mute-asciicircum> y		ŷ	LATIN SMALL LETTER Y WITH CIRCUMFLEX
+
+A-^ SPC					^	CIRCUMFLEX ACCENT
+A-^ +						⁺	SUPERSCRIPT PLUS SIGN
+A-^ -						⁻	SUPERSCRIPT MINUS
+A-^ 0						⁰	SUPERSCRIPT ZERO
+A-^ 1						¹	SUPERSCRIPT ONE
+A-^ 2						²	SUPERSCRIPT TWO
+A-^ 3						³	SUPERSCRIPT THREE
+A-^ 4						⁴	SUPERSCRIPT FOUR
+A-^ 5						⁵	SUPERSCRIPT FIVE
+A-^ 6						⁶	SUPERSCRIPT SIX
+A-^ 7						⁷	SUPERSCRIPT SEVEN
+A-^ 8						⁸	SUPERSCRIPT EIGHT
+A-^ 9						⁹	SUPERSCRIPT NINE
+A-^ A						Â	LATIN CAPITAL LETTER A WITH CIRCUMFLEX
+A-^ E						Ê	LATIN CAPITAL LETTER E WITH CIRCUMFLEX
+A-^ I						Î	LATIN CAPITAL LETTER I WITH CIRCUMFLEX
+A-^ O						Ô	LATIN CAPITAL LETTER O WITH CIRCUMFLEX
+A-^ U						Û	LATIN CAPITAL LETTER U WITH CIRCUMFLEX
+A-^ W						Ŵ	LATIN CAPITAL LETTER W WITH CIRCUMFLEX
+A-^ Y						Ŷ	LATIN CAPITAL LETTER Y WITH CIRCUMFLEX
+A-^ a						â	LATIN SMALL LETTER A WITH CIRCUMFLEX
+A-^ e						ê	LATIN SMALL LETTER E WITH CIRCUMFLEX
+A-^ i						î	LATIN SMALL LETTER I WITH CIRCUMFLEX
+A-^ o						ô	LATIN SMALL LETTER O WITH CIRCUMFLEX
+A-^ u						û	LATIN SMALL LETTER U WITH CIRCUMFLEX
+A-^ w						ŵ	LATIN SMALL LETTER W WITH CIRCUMFLEX
+A-^ y						ŷ	LATIN SMALL LETTER Y WITH CIRCUMFLEX
+
+A-= =						¯	MACRON
+A-= A						Ā	LATIN CAPITAL LETTER A WITH MACRON
+A-= E						Ē	LATIN CAPITAL LETTER E WITH MACRON
+A-= G						Ḡ	LATIN CAPITAL LETTER G WITH MACRON
+A-= I						Ī	LATIN CAPITAL LETTER I WITH MACRON
+A-= O						Ō	LATIN CAPITAL LETTER O WITH MACRON
+A-= U						Ū	LATIN CAPITAL LETTER U WITH MACRON
+A-= Y						Ȳ	LATIN CAPITAL LETTER Y WITH MACRON
+A-= a						ā	LATIN SMALL LETTER A WITH MACRON
+A-= e						ē	LATIN SMALL LETTER E WITH MACRON
+A-= g						ḡ	LATIN SMALL LETTER G WITH MACRON
+A-= i						ī	LATIN SMALL LETTER I WITH MACRON
+A-= o						ō	LATIN SMALL LETTER O WITH MACRON
+A-= u						ū	LATIN SMALL LETTER U WITH MACRON
+A-= y						ȳ	LATIN SMALL LETTER Y WITH MACRON
+
+A-1 +						†	DAGGER
+
+A-/ /						÷	DIVISION SIGN
+A-/ =						≠	NOT EQUAL TO
+A-/ A						Å	LATIN CAPITAL LETTER A WITH RING ABOVE
+A-/ E						Æ	LATIN CAPITAL LETTER AE
+A-/ L						Ł	LATIN CAPITAL LETTER L WITH STROKE
+A-/ O						Ø	LATIN CAPITAL LETTER O WITH STROKE
+A-/ a						å	LATIN SMALL LETTER A WITH RING ABOVE
+A-/ e						æ	LATIN SMALL LETTER AE
+A-/ l						ł	LATIN SMALL LETTER L WITH STROKE
+A-/ o						ø	LATIN SMALL LETTER O WITH STROKE
+
+A-. .						·	MIDDLE DOT
+A-. z						ż	LATIN SMALL LETTER Z WITH DOT ABOVE
+
+A-, "						„	DOUBLE LOW-9 QUOTATION MARK
+A-, '						‚	SINGLE LOW-9 QUOTATION MARK
+A-, ,						¸	CEDILLA
+A-, A						Ą	LATIN CAPITAL LETTER A WITH OGONEK
+A-, C						Ç	LATIN CAPITAL LETTER C WITH CEDILLA
+A-, N						Ņ	LATIN CAPITAL LETTER N WITH CEDILLA
+A-, S						Ş	LATIN CAPITAL LETTER S WITH CEDILLA
+A-, a						ą	LATIN SMALL LETTER A WITH OGONEK
+A-, c						ç	LATIN SMALL LETTER C WITH CEDILLA
+A-, n						ņ	LATIN SMALL LETTER N WITH CEDILLA
+A-, s						ş	LATIN SMALL LETTER S WITH CEDILLA
+
+S-<dead-acute> SPC			'	APOSTROPHE
+S-<dead-acute> '				´	ACUTE ACCENT
+S-<dead-acute> A				Á	LATIN CAPITAL LETTER A WITH ACUTE
+S-<dead-acute> C				Ć	LATIN CAPITAL LETTER C WITH ACUTE
+S-<dead-acute> E				É	LATIN CAPITAL LETTER E WITH ACUTE
+S-<dead-acute> I				Í	LATIN CAPITAL LETTER I WITH ACUTE
+S-<dead-acute> N				Ń	LATIN CAPITAL LETTER N WITH ACUTE
+S-<dead-acute> O				Ó	LATIN CAPITAL LETTER O WITH ACUTE
+S-<dead-acute> S				Ś	LATIN CAPITAL LETTER S WITH ACUTE
+S-<dead-acute> U				Ú	LATIN CAPITAL LETTER U WITH ACUTE
+S-<dead-acute> Y				Ý	LATIN CAPITAL LETTER Y WITH ACUTE
+S-<dead-acute> Z				Ź	LATIN CAPITAL LETTER Z WITH ACUTE
+S-<dead-acute> a				á	LATIN SMALL LETTER A WITH ACUTE
+S-<dead-acute> c				ć	LATIN SMALL LETTER C WITH ACUTE
+S-<dead-acute> e				é	LATIN SMALL LETTER E WITH ACUTE
+S-<dead-acute> i				í	LATIN SMALL LETTER I WITH ACUTE
+S-<dead-acute> n				ń	LATIN SMALL LETTER N WITH ACUTE
+S-<dead-acute> o				ó	LATIN SMALL LETTER O WITH ACUTE
+S-<dead-acute> s				ś	LATIN SMALL LETTER S WITH ACUTE
+S-<dead-acute> u				ú	LATIN SMALL LETTER U WITH ACUTE
+S-<dead-acute> y				ý	LATIN SMALL LETTER Y WITH ACUTE
+S-<dead-acute> z				ź	LATIN SMALL LETTER Z WITH ACUTE
+
+<dead-acute> SPC				'	APOSTROPHE
+<dead-acute> '					´	ACUTE ACCENT
+<dead-acute> A					Á	LATIN CAPITAL LETTER A WITH ACUTE
+<dead-acute> C					Ć	LATIN CAPITAL LETTER C WITH ACUTE
+<dead-acute> E					É	LATIN CAPITAL LETTER E WITH ACUTE
+<dead-acute> I					Í	LATIN CAPITAL LETTER I WITH ACUTE
+<dead-acute> N					Ń	LATIN CAPITAL LETTER N WITH ACUTE
+<dead-acute> O					Ó	LATIN CAPITAL LETTER O WITH ACUTE
+<dead-acute> S					Ś	LATIN CAPITAL LETTER S WITH ACUTE
+<dead-acute> U					Ú	LATIN CAPITAL LETTER U WITH ACUTE
+<dead-acute> Y					Ý	LATIN CAPITAL LETTER Y WITH ACUTE
+<dead-acute> Z					Ź	LATIN CAPITAL LETTER Z WITH ACUTE
+<dead-acute> a					á	LATIN SMALL LETTER A WITH ACUTE
+<dead-acute> c					ć	LATIN SMALL LETTER C WITH ACUTE
+<dead-acute> e					é	LATIN SMALL LETTER E WITH ACUTE
+<dead-acute> i					í	LATIN SMALL LETTER I WITH ACUTE
+<dead-acute> n					ń	LATIN SMALL LETTER N WITH ACUTE
+<dead-acute> o					ó	LATIN SMALL LETTER O WITH ACUTE
+<dead-acute> s					ś	LATIN SMALL LETTER S WITH ACUTE
+<dead-acute> u					ú	LATIN SMALL LETTER U WITH ACUTE
+<dead-acute> y					ý	LATIN SMALL LETTER Y WITH ACUTE
+<dead-acute> z					ź	LATIN SMALL LETTER Z WITH ACUTE
+
+<mute-acute> SPC				'	APOSTROPHE
+<mute-acute> '					´	ACUTE ACCENT
+<mute-acute> A					Á	LATIN CAPITAL LETTER A WITH ACUTE
+<mute-acute> C					Ć	LATIN CAPITAL LETTER C WITH ACUTE
+<mute-acute> E					É	LATIN CAPITAL LETTER E WITH ACUTE
+<mute-acute> I					Í	LATIN CAPITAL LETTER I WITH ACUTE
+<mute-acute> N					Ń	LATIN CAPITAL LETTER N WITH ACUTE
+<mute-acute> O					Ó	LATIN CAPITAL LETTER O WITH ACUTE
+<mute-acute> S					Ś	LATIN CAPITAL LETTER S WITH ACUTE
+<mute-acute> U					Ú	LATIN CAPITAL LETTER U WITH ACUTE
+<mute-acute> Y					Ý	LATIN CAPITAL LETTER Y WITH ACUTE
+<mute-acute> Z					Ź	LATIN CAPITAL LETTER Z WITH ACUTE
+<mute-acute> a					á	LATIN SMALL LETTER A WITH ACUTE
+<mute-acute> c					ć	LATIN SMALL LETTER C WITH ACUTE
+<mute-acute> e					é	LATIN SMALL LETTER E WITH ACUTE
+<mute-acute> i					í	LATIN SMALL LETTER I WITH ACUTE
+<mute-acute> n					ń	LATIN SMALL LETTER N WITH ACUTE
+<mute-acute> o					ó	LATIN SMALL LETTER O WITH ACUTE
+<mute-acute> s					ś	LATIN SMALL LETTER S WITH ACUTE
+<mute-acute> u					ú	LATIN SMALL LETTER U WITH ACUTE
+<mute-acute> y					ý	LATIN SMALL LETTER Y WITH ACUTE
+<mute-acute> z					ź	LATIN SMALL LETTER Z WITH ACUTE
+
+A-' SPC					'	APOSTROPHE
+A-' '						´	ACUTE ACCENT
+A-' A						Á	LATIN CAPITAL LETTER A WITH ACUTE
+A-' C						Ć	LATIN CAPITAL LETTER C WITH ACUTE
+A-' E						É	LATIN CAPITAL LETTER E WITH ACUTE
+A-' I						Í	LATIN CAPITAL LETTER I WITH ACUTE
+A-' N						Ń	LATIN CAPITAL LETTER N WITH ACUTE
+A-' O						Ó	LATIN CAPITAL LETTER O WITH ACUTE
+A-' S						Ś	LATIN CAPITAL LETTER S WITH ACUTE
+A-' U						Ú	LATIN CAPITAL LETTER U WITH ACUTE
+A-' Y						Ý	LATIN CAPITAL LETTER Y WITH ACUTE
+A-' Z						Ź	LATIN CAPITAL LETTER Z WITH ACUTE
+A-' a						á	LATIN SMALL LETTER A WITH ACUTE
+A-' c						ć	LATIN SMALL LETTER C WITH ACUTE
+A-' e						é	LATIN SMALL LETTER E WITH ACUTE
+A-' i						í	LATIN SMALL LETTER I WITH ACUTE
+A-' n						ń	LATIN SMALL LETTER N WITH ACUTE
+A-' o						ó	LATIN SMALL LETTER O WITH ACUTE
+A-' s						ś	LATIN SMALL LETTER S WITH ACUTE
+A-' u						ú	LATIN SMALL LETTER U WITH ACUTE
+A-' y						ý	LATIN SMALL LETTER Y WITH ACUTE
+A-' z						ź	LATIN SMALL LETTER Z WITH ACUTE
+
+S-<dead-diaeresis> SPC	"	QUOTATION MARK
+S-<dead-diaeresis> "		¨	DIAERESIS
+S-<dead-diaeresis> A		Ä	LATIN CAPITAL LETTER A WITH DIAERESIS
+S-<dead-diaeresis> E		Ë	LATIN CAPITAL LETTER E WITH DIAERESIS
+S-<dead-diaeresis> I		Ï	LATIN CAPITAL LETTER I WITH DIAERESIS
+S-<dead-diaeresis> O		Ö	LATIN CAPITAL LETTER O WITH DIAERESIS
+S-<dead-diaeresis> S		ẞ	LATIN CAPITAL LETTER SHARP S
+S-<dead-diaeresis> U		Ü	LATIN CAPITAL LETTER U WITH DIAERESIS
+S-<dead-diaeresis> a		ä	LATIN SMALL LETTER A WITH DIAERESIS
+S-<dead-diaeresis> e		ë	LATIN SMALL LETTER E WITH DIAERESIS
+S-<dead-diaeresis> i		ï	LATIN SMALL LETTER I WITH DIAERESIS
+S-<dead-diaeresis> o		ö	LATIN SMALL LETTER O WITH DIAERESIS
+S-<dead-diaeresis> s		ß	LATIN SMALL LETTER SHARP S
+S-<dead-diaeresis> u		ü	LATIN SMALL LETTER U WITH DIAERESIS
+S-<dead-diaeresis> y		ÿ	LATIN SMALL LETTER Y WITH DIAERESIS
+
+<dead-diaeresis> SPC		"	QUOTATION MARK
+<dead-diaeresis> "			¨	DIAERESIS
+<dead-diaeresis> A			Ä	LATIN CAPITAL LETTER A WITH DIAERESIS
+<dead-diaeresis> E			Ë	LATIN CAPITAL LETTER E WITH DIAERESIS
+<dead-diaeresis> I			Ï	LATIN CAPITAL LETTER I WITH DIAERESIS
+<dead-diaeresis> O			Ö	LATIN CAPITAL LETTER O WITH DIAERESIS
+<dead-diaeresis> S			ẞ	LATIN CAPITAL LETTER SHARP S
+<dead-diaeresis> U			Ü	LATIN CAPITAL LETTER U WITH DIAERESIS
+<dead-diaeresis> a			ä	LATIN SMALL LETTER A WITH DIAERESIS
+<dead-diaeresis> e			ë	LATIN SMALL LETTER E WITH DIAERESIS
+<dead-diaeresis> i			ï	LATIN SMALL LETTER I WITH DIAERESIS
+<dead-diaeresis> o			ö	LATIN SMALL LETTER O WITH DIAERESIS
+<dead-diaeresis> s			ß	LATIN SMALL LETTER SHARP S
+<dead-diaeresis> u			ü	LATIN SMALL LETTER U WITH DIAERESIS
+<dead-diaeresis> y			ÿ	LATIN SMALL LETTER Y WITH DIAERESIS
+
+<mute-diaeresis> SPC		"	QUOTATION MARK
+<mute-diaeresis> "			¨	DIAERESIS
+<mute-diaeresis> A			Ä	LATIN CAPITAL LETTER A WITH DIAERESIS
+<mute-diaeresis> E			Ë	LATIN CAPITAL LETTER E WITH DIAERESIS
+<mute-diaeresis> I			Ï	LATIN CAPITAL LETTER I WITH DIAERESIS
+<mute-diaeresis> O			Ö	LATIN CAPITAL LETTER O WITH DIAERESIS
+<mute-diaeresis> S			ẞ	LATIN CAPITAL LETTER SHARP S
+<mute-diaeresis> U			Ü	LATIN CAPITAL LETTER U WITH DIAERESIS
+<mute-diaeresis> a			ä	LATIN SMALL LETTER A WITH DIAERESIS
+<mute-diaeresis> e			ë	LATIN SMALL LETTER E WITH DIAERESIS
+<mute-diaeresis> i			ï	LATIN SMALL LETTER I WITH DIAERESIS
+<mute-diaeresis> o			ö	LATIN SMALL LETTER O WITH DIAERESIS
+<mute-diaeresis> s			ß	LATIN SMALL LETTER SHARP S
+<mute-diaeresis> u			ü	LATIN SMALL LETTER U WITH DIAERESIS
+<mute-diaeresis> y			ÿ	LATIN SMALL LETTER Y WITH DIAERESIS
+
+A-" SPC					"	QUOTATION MARK
+A-" "						¨	DIAERESIS
+A-" A						Ä	LATIN CAPITAL LETTER A WITH DIAERESIS
+A-" E						Ë	LATIN CAPITAL LETTER E WITH DIAERESIS
+A-" I						Ï	LATIN CAPITAL LETTER I WITH DIAERESIS
+A-" O						Ö	LATIN CAPITAL LETTER O WITH DIAERESIS
+A-" S						ẞ	LATIN CAPITAL LETTER SHARP S
+A-" U						Ü	LATIN CAPITAL LETTER U WITH DIAERESIS
+A-" a						ä	LATIN SMALL LETTER A WITH DIAERESIS
+A-" e						ë	LATIN SMALL LETTER E WITH DIAERESIS
+A-" i						ï	LATIN SMALL LETTER I WITH DIAERESIS
+A-" o						ö	LATIN SMALL LETTER O WITH DIAERESIS
+A-" s						ß	LATIN SMALL LETTER SHARP S
+A-" u						ü	LATIN SMALL LETTER U WITH DIAERESIS
+A-" y						ÿ	LATIN SMALL LETTER Y WITH DIAERESIS
+
+A-* SPC					 	NO-BREAK SPACE
+A-* !						¡	INVERTED EXCLAMATION MARK
+A-* "						″	DOUBLE PRIME
+A-* $						¤	CURRENCY SIGN
+A-* '						′	PRIME
+A-* *						•	BULLET
+A-* +						±	PLUS-MINUS SIGN
+A-* -						­	SOFT HYPHEN
+A-* .						·	MIDDLE DOT
+A-* <						«	LEFT-POINTING DOUBLE ANGLE QUOTATION MARK
+A-* =						¯	MACRON
+A-* >						»	RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK
+A-* ?						¿	INVERTED QUESTION MARK
+A-* C						©	COPYRIGHT SIGN
+A-* E						€	EURO SIGN
+A-* L						£	POUND SIGN
+A-* P						¶	PILCROW SIGN
+A-* R						®	REGISTERED SIGN
+A-* S						§	SECTION SIGN
+A-* T						™	TRADE MARK SIGN
+A-* Y						¥	YEN SIGN
+A-* c						¢	CENT SIGN
+A-* m						μ	GREEK SMALL LETTER MU
+A-* o						°	DEGREE SIGN
+A-* u						μ	GREEK SMALL LETTER MU
+A-* x						×	MULTIPLICATION SIGN
+A-* |						¦	BROKEN BAR
+
+S-<dead-circumflex> ^ A	Ǎ	LATIN CAPITAL LETTER A WITH CARON
+S-<dead-circumflex> ^ C	Č	LATIN CAPITAL LETTER C WITH CARON
+S-<dead-circumflex> ^ E	Ě	LATIN CAPITAL LETTER E WITH CARON
+S-<dead-circumflex> ^ G	Ǧ	LATIN CAPITAL LETTER G WITH CARON
+S-<dead-circumflex> ^ I	Ǐ	LATIN CAPITAL LETTER I WITH CARON
+S-<dead-circumflex> ^ K	Ǩ	LATIN CAPITAL LETTER K WITH CARON
+S-<dead-circumflex> ^ N	Ň	LATIN CAPITAL LETTER N WITH CARON
+S-<dead-circumflex> ^ O	Ǒ	LATIN CAPITAL LETTER O WITH CARON
+S-<dead-circumflex> ^ R	Ř	LATIN CAPITAL LETTER R WITH CARON
+S-<dead-circumflex> ^ S	Š	LATIN CAPITAL LETTER S WITH CARON
+S-<dead-circumflex> ^ U	Ǔ	LATIN CAPITAL LETTER U WITH CARON
+S-<dead-circumflex> ^ Z	Ž	LATIN CAPITAL LETTER Z WITH CARON
+S-<dead-circumflex> ^ a	ǎ	LATIN SMALL LETTER A WITH CARON
+S-<dead-circumflex> ^ c	č	LATIN SMALL LETTER C WITH CARON
+S-<dead-circumflex> ^ e	ě	LATIN SMALL LETTER E WITH CARON
+S-<dead-circumflex> ^ g	ǧ	LATIN SMALL LETTER G WITH CARON
+S-<dead-circumflex> ^ i	ǐ	LATIN SMALL LETTER I WITH CARON
+S-<dead-circumflex> ^ k	ǩ	LATIN SMALL LETTER K WITH CARON
+S-<dead-circumflex> ^ n	ň	LATIN SMALL LETTER N WITH CARON
+S-<dead-circumflex> ^ o	ǒ	LATIN SMALL LETTER O WITH CARON
+S-<dead-circumflex> ^ r	ř	LATIN SMALL LETTER R WITH CARON
+S-<dead-circumflex> ^ s	š	LATIN SMALL LETTER S WITH CARON
+S-<dead-circumflex> ^ u	ǔ	LATIN SMALL LETTER U WITH CARON
+S-<dead-circumflex> ^ z	ž	LATIN SMALL LETTER Z WITH CARON
+
+S-<dead-circum> ^ A			Ǎ	LATIN CAPITAL LETTER A WITH CARON
+S-<dead-circum> ^ C			Č	LATIN CAPITAL LETTER C WITH CARON
+S-<dead-circum> ^ E			Ě	LATIN CAPITAL LETTER E WITH CARON
+S-<dead-circum> ^ G			Ǧ	LATIN CAPITAL LETTER G WITH CARON
+S-<dead-circum> ^ I			Ǐ	LATIN CAPITAL LETTER I WITH CARON
+S-<dead-circum> ^ K			Ǩ	LATIN CAPITAL LETTER K WITH CARON
+S-<dead-circum> ^ N			Ň	LATIN CAPITAL LETTER N WITH CARON
+S-<dead-circum> ^ O			Ǒ	LATIN CAPITAL LETTER O WITH CARON
+S-<dead-circum> ^ R			Ř	LATIN CAPITAL LETTER R WITH CARON
+S-<dead-circum> ^ S			Š	LATIN CAPITAL LETTER S WITH CARON
+S-<dead-circum> ^ U			Ǔ	LATIN CAPITAL LETTER U WITH CARON
+S-<dead-circum> ^ Z			Ž	LATIN CAPITAL LETTER Z WITH CARON
+S-<dead-circum> ^ a			ǎ	LATIN SMALL LETTER A WITH CARON
+S-<dead-circum> ^ c			č	LATIN SMALL LETTER C WITH CARON
+S-<dead-circum> ^ e			ě	LATIN SMALL LETTER E WITH CARON
+S-<dead-circum> ^ g			ǧ	LATIN SMALL LETTER G WITH CARON
+S-<dead-circum> ^ i			ǐ	LATIN SMALL LETTER I WITH CARON
+S-<dead-circum> ^ k			ǩ	LATIN SMALL LETTER K WITH CARON
+S-<dead-circum> ^ n			ň	LATIN SMALL LETTER N WITH CARON
+S-<dead-circum> ^ o			ǒ	LATIN SMALL LETTER O WITH CARON
+S-<dead-circum> ^ r			ř	LATIN SMALL LETTER R WITH CARON
+S-<dead-circum> ^ s			š	LATIN SMALL LETTER S WITH CARON
+S-<dead-circum> ^ u			ǔ	LATIN SMALL LETTER U WITH CARON
+S-<dead-circum> ^ z			ž	LATIN SMALL LETTER Z WITH CARON
+
+S-<dead-asciicircum> ^ A				Ǎ	LATIN CAPITAL LETTER A WITH CARON
+S-<dead-asciicircum> ^ C				Č	LATIN CAPITAL LETTER C WITH CARON
+S-<dead-asciicircum> ^ E				Ě	LATIN CAPITAL LETTER E WITH CARON
+S-<dead-asciicircum> ^ G				Ǧ	LATIN CAPITAL LETTER G WITH CARON
+S-<dead-asciicircum> ^ I				Ǐ	LATIN CAPITAL LETTER I WITH CARON
+S-<dead-asciicircum> ^ K				Ǩ	LATIN CAPITAL LETTER K WITH CARON
+S-<dead-asciicircum> ^ N				Ň	LATIN CAPITAL LETTER N WITH CARON
+S-<dead-asciicircum> ^ O				Ǒ	LATIN CAPITAL LETTER O WITH CARON
+S-<dead-asciicircum> ^ R				Ř	LATIN CAPITAL LETTER R WITH CARON
+S-<dead-asciicircum> ^ S				Š	LATIN CAPITAL LETTER S WITH CARON
+S-<dead-asciicircum> ^ U				Ǔ	LATIN CAPITAL LETTER U WITH CARON
+S-<dead-asciicircum> ^ Z				Ž	LATIN CAPITAL LETTER Z WITH CARON
+S-<dead-asciicircum> ^ a				ǎ	LATIN SMALL LETTER A WITH CARON
+S-<dead-asciicircum> ^ c				č	LATIN SMALL LETTER C WITH CARON
+S-<dead-asciicircum> ^ e				ě	LATIN SMALL LETTER E WITH CARON
+S-<dead-asciicircum> ^ g				ǧ	LATIN SMALL LETTER G WITH CARON
+S-<dead-asciicircum> ^ i				ǐ	LATIN SMALL LETTER I WITH CARON
+S-<dead-asciicircum> ^ k				ǩ	LATIN SMALL LETTER K WITH CARON
+S-<dead-asciicircum> ^ n				ň	LATIN SMALL LETTER N WITH CARON
+S-<dead-asciicircum> ^ o				ǒ	LATIN SMALL LETTER O WITH CARON
+S-<dead-asciicircum> ^ r				ř	LATIN SMALL LETTER R WITH CARON
+S-<dead-asciicircum> ^ s				š	LATIN SMALL LETTER S WITH CARON
+S-<dead-asciicircum> ^ u				ǔ	LATIN SMALL LETTER U WITH CARON
+S-<dead-asciicircum> ^ z				ž	LATIN SMALL LETTER Z WITH CARON
+
+<dead-circumflex> ^ A		Ǎ	LATIN CAPITAL LETTER A WITH CARON
+<dead-circumflex> ^ C		Č	LATIN CAPITAL LETTER C WITH CARON
+<dead-circumflex> ^ E		Ě	LATIN CAPITAL LETTER E WITH CARON
+<dead-circumflex> ^ G		Ǧ	LATIN CAPITAL LETTER G WITH CARON
+<dead-circumflex> ^ I		Ǐ	LATIN CAPITAL LETTER I WITH CARON
+<dead-circumflex> ^ K		Ǩ	LATIN CAPITAL LETTER K WITH CARON
+<dead-circumflex> ^ N		Ň	LATIN CAPITAL LETTER N WITH CARON
+<dead-circumflex> ^ O		Ǒ	LATIN CAPITAL LETTER O WITH CARON
+<dead-circumflex> ^ R		Ř	LATIN CAPITAL LETTER R WITH CARON
+<dead-circumflex> ^ S		Š	LATIN CAPITAL LETTER S WITH CARON
+<dead-circumflex> ^ U		Ǔ	LATIN CAPITAL LETTER U WITH CARON
+<dead-circumflex> ^ Z		Ž	LATIN CAPITAL LETTER Z WITH CARON
+<dead-circumflex> ^ a		ǎ	LATIN SMALL LETTER A WITH CARON
+<dead-circumflex> ^ c		č	LATIN SMALL LETTER C WITH CARON
+<dead-circumflex> ^ e		ě	LATIN SMALL LETTER E WITH CARON
+<dead-circumflex> ^ g		ǧ	LATIN SMALL LETTER G WITH CARON
+<dead-circumflex> ^ i		ǐ	LATIN SMALL LETTER I WITH CARON
+<dead-circumflex> ^ k		ǩ	LATIN SMALL LETTER K WITH CARON
+<dead-circumflex> ^ n		ň	LATIN SMALL LETTER N WITH CARON
+<dead-circumflex> ^ o		ǒ	LATIN SMALL LETTER O WITH CARON
+<dead-circumflex> ^ r		ř	LATIN SMALL LETTER R WITH CARON
+<dead-circumflex> ^ s		š	LATIN SMALL LETTER S WITH CARON
+<dead-circumflex> ^ u		ǔ	LATIN SMALL LETTER U WITH CARON
+<dead-circumflex> ^ z		ž	LATIN SMALL LETTER Z WITH CARON
+
+<dead-circum> ^ A				Ǎ	LATIN CAPITAL LETTER A WITH CARON
+<dead-circum> ^ C				Č	LATIN CAPITAL LETTER C WITH CARON
+<dead-circum> ^ E				Ě	LATIN CAPITAL LETTER E WITH CARON
+<dead-circum> ^ G				Ǧ	LATIN CAPITAL LETTER G WITH CARON
+<dead-circum> ^ I				Ǐ	LATIN CAPITAL LETTER I WITH CARON
+<dead-circum> ^ K				Ǩ	LATIN CAPITAL LETTER K WITH CARON
+<dead-circum> ^ N				Ň	LATIN CAPITAL LETTER N WITH CARON
+<dead-circum> ^ O				Ǒ	LATIN CAPITAL LETTER O WITH CARON
+<dead-circum> ^ R				Ř	LATIN CAPITAL LETTER R WITH CARON
+<dead-circum> ^ S				Š	LATIN CAPITAL LETTER S WITH CARON
+<dead-circum> ^ U				Ǔ	LATIN CAPITAL LETTER U WITH CARON
+<dead-circum> ^ Z				Ž	LATIN CAPITAL LETTER Z WITH CARON
+<dead-circum> ^ a				ǎ	LATIN SMALL LETTER A WITH CARON
+<dead-circum> ^ c				č	LATIN SMALL LETTER C WITH CARON
+<dead-circum> ^ e				ě	LATIN SMALL LETTER E WITH CARON
+<dead-circum> ^ g				ǧ	LATIN SMALL LETTER G WITH CARON
+<dead-circum> ^ i				ǐ	LATIN SMALL LETTER I WITH CARON
+<dead-circum> ^ k				ǩ	LATIN SMALL LETTER K WITH CARON
+<dead-circum> ^ n				ň	LATIN SMALL LETTER N WITH CARON
+<dead-circum> ^ o				ǒ	LATIN SMALL LETTER O WITH CARON
+<dead-circum> ^ r				ř	LATIN SMALL LETTER R WITH CARON
+<dead-circum> ^ s				š	LATIN SMALL LETTER S WITH CARON
+<dead-circum> ^ u				ǔ	LATIN SMALL LETTER U WITH CARON
+<dead-circum> ^ z				ž	LATIN SMALL LETTER Z WITH CARON
+
+<dead-asciicircum> ^ A	Ǎ	LATIN CAPITAL LETTER A WITH CARON
+<dead-asciicircum> ^ C	Č	LATIN CAPITAL LETTER C WITH CARON
+<dead-asciicircum> ^ E	Ě	LATIN CAPITAL LETTER E WITH CARON
+<dead-asciicircum> ^ G	Ǧ	LATIN CAPITAL LETTER G WITH CARON
+<dead-asciicircum> ^ I	Ǐ	LATIN CAPITAL LETTER I WITH CARON
+<dead-asciicircum> ^ K	Ǩ	LATIN CAPITAL LETTER K WITH CARON
+<dead-asciicircum> ^ N	Ň	LATIN CAPITAL LETTER N WITH CARON
+<dead-asciicircum> ^ O	Ǒ	LATIN CAPITAL LETTER O WITH CARON
+<dead-asciicircum> ^ R	Ř	LATIN CAPITAL LETTER R WITH CARON
+<dead-asciicircum> ^ S	Š	LATIN CAPITAL LETTER S WITH CARON
+<dead-asciicircum> ^ U	Ǔ	LATIN CAPITAL LETTER U WITH CARON
+<dead-asciicircum> ^ Z	Ž	LATIN CAPITAL LETTER Z WITH CARON
+<dead-asciicircum> ^ a	ǎ	LATIN SMALL LETTER A WITH CARON
+<dead-asciicircum> ^ c	č	LATIN SMALL LETTER C WITH CARON
+<dead-asciicircum> ^ e	ě	LATIN SMALL LETTER E WITH CARON
+<dead-asciicircum> ^ g	ǧ	LATIN SMALL LETTER G WITH CARON
+<dead-asciicircum> ^ i	ǐ	LATIN SMALL LETTER I WITH CARON
+<dead-asciicircum> ^ k	ǩ	LATIN SMALL LETTER K WITH CARON
+<dead-asciicircum> ^ n	ň	LATIN SMALL LETTER N WITH CARON
+<dead-asciicircum> ^ o	ǒ	LATIN SMALL LETTER O WITH CARON
+<dead-asciicircum> ^ r	ř	LATIN SMALL LETTER R WITH CARON
+<dead-asciicircum> ^ s	š	LATIN SMALL LETTER S WITH CARON
+<dead-asciicircum> ^ u	ǔ	LATIN SMALL LETTER U WITH CARON
+<dead-asciicircum> ^ z	ž	LATIN SMALL LETTER Z WITH CARON
+
+<mute-asciicircum> ^ A	Ǎ	LATIN CAPITAL LETTER A WITH CARON
+<mute-asciicircum> ^ C	Č	LATIN CAPITAL LETTER C WITH CARON
+<mute-asciicircum> ^ E	Ě	LATIN CAPITAL LETTER E WITH CARON
+<mute-asciicircum> ^ G	Ǧ	LATIN CAPITAL LETTER G WITH CARON
+<mute-asciicircum> ^ I	Ǐ	LATIN CAPITAL LETTER I WITH CARON
+<mute-asciicircum> ^ K	Ǩ	LATIN CAPITAL LETTER K WITH CARON
+<mute-asciicircum> ^ N	Ň	LATIN CAPITAL LETTER N WITH CARON
+<mute-asciicircum> ^ O	Ǒ	LATIN CAPITAL LETTER O WITH CARON
+<mute-asciicircum> ^ R	Ř	LATIN CAPITAL LETTER R WITH CARON
+<mute-asciicircum> ^ S	Š	LATIN CAPITAL LETTER S WITH CARON
+<mute-asciicircum> ^ U	Ǔ	LATIN CAPITAL LETTER U WITH CARON
+<mute-asciicircum> ^ Z	Ž	LATIN CAPITAL LETTER Z WITH CARON
+<mute-asciicircum> ^ a	ǎ	LATIN SMALL LETTER A WITH CARON
+<mute-asciicircum> ^ c	č	LATIN SMALL LETTER C WITH CARON
+<mute-asciicircum> ^ e	ě	LATIN SMALL LETTER E WITH CARON
+<mute-asciicircum> ^ g	ǧ	LATIN SMALL LETTER G WITH CARON
+<mute-asciicircum> ^ i	ǐ	LATIN SMALL LETTER I WITH CARON
+<mute-asciicircum> ^ k	ǩ	LATIN SMALL LETTER K WITH CARON
+<mute-asciicircum> ^ n	ň	LATIN SMALL LETTER N WITH CARON
+<mute-asciicircum> ^ o	ǒ	LATIN SMALL LETTER O WITH CARON
+<mute-asciicircum> ^ r	ř	LATIN SMALL LETTER R WITH CARON
+<mute-asciicircum> ^ s	š	LATIN SMALL LETTER S WITH CARON
+<mute-asciicircum> ^ u	ǔ	LATIN SMALL LETTER U WITH CARON
+<mute-asciicircum> ^ z	ž	LATIN SMALL LETTER Z WITH CARON
+
+A-^ ^ A					Ǎ	LATIN CAPITAL LETTER A WITH CARON
+A-^ ^ C					Č	LATIN CAPITAL LETTER C WITH CARON
+A-^ ^ E					Ě	LATIN CAPITAL LETTER E WITH CARON
+A-^ ^ G					Ǧ	LATIN CAPITAL LETTER G WITH CARON
+A-^ ^ I					Ǐ	LATIN CAPITAL LETTER I WITH CARON
+A-^ ^ K					Ǩ	LATIN CAPITAL LETTER K WITH CARON
+A-^ ^ N					Ň	LATIN CAPITAL LETTER N WITH CARON
+A-^ ^ O					Ǒ	LATIN CAPITAL LETTER O WITH CARON
+A-^ ^ R					Ř	LATIN CAPITAL LETTER R WITH CARON
+A-^ ^ S					Š	LATIN CAPITAL LETTER S WITH CARON
+A-^ ^ U					Ǔ	LATIN CAPITAL LETTER U WITH CARON
+A-^ ^ Z					Ž	LATIN CAPITAL LETTER Z WITH CARON
+A-^ ^ a					ǎ	LATIN SMALL LETTER A WITH CARON
+A-^ ^ c					č	LATIN SMALL LETTER C WITH CARON
+A-^ ^ e					ě	LATIN SMALL LETTER E WITH CARON
+A-^ ^ g					ǧ	LATIN SMALL LETTER G WITH CARON
+A-^ ^ i					ǐ	LATIN SMALL LETTER I WITH CARON
+A-^ ^ k					ǩ	LATIN SMALL LETTER K WITH CARON
+A-^ ^ n					ň	LATIN SMALL LETTER N WITH CARON
+A-^ ^ o					ǒ	LATIN SMALL LETTER O WITH CARON
+A-^ ^ r					ř	LATIN SMALL LETTER R WITH CARON
+A-^ ^ s					š	LATIN SMALL LETTER S WITH CARON
+A-^ ^ u					ǔ	LATIN SMALL LETTER U WITH CARON
+A-^ ^ z					ž	LATIN SMALL LETTER Z WITH CARON
+
+A-= / E					Ǣ	LATIN CAPITAL LETTER AE WITH MACRON
+A-= / e					ǣ	LATIN SMALL LETTER AE WITH MACRON
+
+A-3 / 4					¾	VULGAR FRACTION THREE QUARTERS
+
+A-1 / 2					½	VULGAR FRACTION ONE HALF
+A-1 / 4					¼	VULGAR FRACTION ONE QUARTER
+
+C-x 8 SPC				 	NO-BREAK SPACE
+C-x 8 !					¡	INVERTED EXCLAMATION MARK
+C-x 8 $					¤	CURRENCY SIGN
+C-x 8 +					±	PLUS-MINUS SIGN
+C-x 8 -					­	SOFT HYPHEN
+C-x 8 <					«	LEFT-POINTING DOUBLE ANGLE QUOTATION MARK
+C-x 8 >					»	RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK
+C-x 8 ?					¿	INVERTED QUESTION MARK
+C-x 8 C					©	COPYRIGHT SIGN
+C-x 8 E					€	EURO SIGN
+C-x 8 L					£	POUND SIGN
+C-x 8 P					¶	PILCROW SIGN
+C-x 8 R					®	REGISTERED SIGN
+C-x 8 S					§	SECTION SIGN
+C-x 8 T					™	TRADE MARK SIGN
+C-x 8 Y					¥	YEN SIGN
+C-x 8 [					‘	LEFT SINGLE QUOTATION MARK
+C-x 8 ]					’	RIGHT SINGLE QUOTATION MARK
+C-x 8 c					¢	CENT SIGN
+C-x 8 m					μ	GREEK SMALL LETTER MU
+C-x 8 o					°	DEGREE SIGN
+C-x 8 u					μ	GREEK SMALL LETTER MU
+C-x 8 x					×	MULTIPLICATION SIGN
+C-x 8 {					“	LEFT DOUBLE QUOTATION MARK
+C-x 8 |					¦	BROKEN BAR
+C-x 8 }					”	RIGHT DOUBLE QUOTATION MARK
+
+C-x 8 A E				Æ	LATIN CAPITAL LETTER AE
+
+C-x 8 a <				←	LEFTWARDS ARROW
+C-x 8 a =				↔	LEFT RIGHT ARROW
+C-x 8 a >				→	RIGHTWARDS ARROW
+C-x 8 a e				æ	LATIN SMALL LETTER AE
+
+C-x 8 N o				№	NUMERO SIGN
+
+C-x 8 2 +				‡	DOUBLE DAGGER
+
+C-x 8 ~ SPC			~	TILDE
+C-x 8 ~ =				≈	ALMOST EQUAL TO
+C-x 8 ~ A				Ã	LATIN CAPITAL LETTER A WITH TILDE
+C-x 8 ~ D				Ð	LATIN CAPITAL LETTER ETH
+C-x 8 ~ N				Ñ	LATIN CAPITAL LETTER N WITH TILDE
+C-x 8 ~ O				Õ	LATIN CAPITAL LETTER O WITH TILDE
+C-x 8 ~ T				Þ	LATIN CAPITAL LETTER THORN
+C-x 8 ~ a				ã	LATIN SMALL LETTER A WITH TILDE
+C-x 8 ~ d				ð	LATIN SMALL LETTER ETH
+C-x 8 ~ n				ñ	LATIN SMALL LETTER N WITH TILDE
+C-x 8 ~ o				õ	LATIN SMALL LETTER O WITH TILDE
+C-x 8 ~ t				þ	LATIN SMALL LETTER THORN
+C-x 8 ~ ~				¬	NOT SIGN
+
+C-x 8 O E				Œ	LATIN CAPITAL LIGATURE OE
+C-x 8 O e				œ	LATIN SMALL LIGATURE OE
+
+C-x 8 ` SPC			`	GRAVE ACCENT
+C-x 8 ` A				À	LATIN CAPITAL LETTER A WITH GRAVE
+C-x 8 ` E				È	LATIN CAPITAL LETTER E WITH GRAVE
+C-x 8 ` I				Ì	LATIN CAPITAL LETTER I WITH GRAVE
+C-x 8 ` O				Ò	LATIN CAPITAL LETTER O WITH GRAVE
+C-x 8 ` U				Ù	LATIN CAPITAL LETTER U WITH GRAVE
+C-x 8 ` a				à	LATIN SMALL LETTER A WITH GRAVE
+C-x 8 ` e				è	LATIN SMALL LETTER E WITH GRAVE
+C-x 8 ` i				ì	LATIN SMALL LETTER I WITH GRAVE
+C-x 8 ` o				ò	LATIN SMALL LETTER O WITH GRAVE
+C-x 8 ` u				ù	LATIN SMALL LETTER U WITH GRAVE
+
+C-x 8 _ +				₊	SUBSCRIPT PLUS SIGN
+C-x 8 _ -				−	MINUS SIGN
+C-x 8 _ 0				₀	SUBSCRIPT ZERO
+C-x 8 _ 1				₁	SUBSCRIPT ONE
+C-x 8 _ 2				₂	SUBSCRIPT TWO
+C-x 8 _ 3				₃	SUBSCRIPT THREE
+C-x 8 _ 4				₄	SUBSCRIPT FOUR
+C-x 8 _ 5				₅	SUBSCRIPT FIVE
+C-x 8 _ 6				₆	SUBSCRIPT SIX
+C-x 8 _ 7				₇	SUBSCRIPT SEVEN
+C-x 8 _ 8				₈	SUBSCRIPT EIGHT
+C-x 8 _ 9				₉	SUBSCRIPT NINE
+C-x 8 _ <				≤	LESS-THAN OR EQUAL TO
+C-x 8 _ >				≥	GREATER-THAN OR EQUAL TO
+C-x 8 _ H				‑	NON-BREAKING HYPHEN
+C-x 8 _ a				ª	FEMININE ORDINAL INDICATOR
+C-x 8 _ f				‒	FIGURE DASH
+C-x 8 _ h				‐	HYPHEN
+C-x 8 _ m				—	EM DASH
+C-x 8 _ n				–	EN DASH
+C-x 8 _ o				º	MASCULINE ORDINAL INDICATOR
+C-x 8 _ q				―	HORIZONTAL BAR
+
+C-x 8 ^ SPC			^	CIRCUMFLEX ACCENT
+C-x 8 ^ +				⁺	SUPERSCRIPT PLUS SIGN
+C-x 8 ^ -				⁻	SUPERSCRIPT MINUS
+C-x 8 ^ 0				⁰	SUPERSCRIPT ZERO
+C-x 8 ^ 1				¹	SUPERSCRIPT ONE
+C-x 8 ^ 2				²	SUPERSCRIPT TWO
+C-x 8 ^ 3				³	SUPERSCRIPT THREE
+C-x 8 ^ 4				⁴	SUPERSCRIPT FOUR
+C-x 8 ^ 5				⁵	SUPERSCRIPT FIVE
+C-x 8 ^ 6				⁶	SUPERSCRIPT SIX
+C-x 8 ^ 7				⁷	SUPERSCRIPT SEVEN
+C-x 8 ^ 8				⁸	SUPERSCRIPT EIGHT
+C-x 8 ^ 9				⁹	SUPERSCRIPT NINE
+C-x 8 ^ A				Â	LATIN CAPITAL LETTER A WITH CIRCUMFLEX
+C-x 8 ^ E				Ê	LATIN CAPITAL LETTER E WITH CIRCUMFLEX
+C-x 8 ^ I				Î	LATIN CAPITAL LETTER I WITH CIRCUMFLEX
+C-x 8 ^ O				Ô	LATIN CAPITAL LETTER O WITH CIRCUMFLEX
+C-x 8 ^ U				Û	LATIN CAPITAL LETTER U WITH CIRCUMFLEX
+C-x 8 ^ W				Ŵ	LATIN CAPITAL LETTER W WITH CIRCUMFLEX
+C-x 8 ^ Y				Ŷ	LATIN CAPITAL LETTER Y WITH CIRCUMFLEX
+C-x 8 ^ a				â	LATIN SMALL LETTER A WITH CIRCUMFLEX
+C-x 8 ^ e				ê	LATIN SMALL LETTER E WITH CIRCUMFLEX
+C-x 8 ^ i				î	LATIN SMALL LETTER I WITH CIRCUMFLEX
+C-x 8 ^ o				ô	LATIN SMALL LETTER O WITH CIRCUMFLEX
+C-x 8 ^ u				û	LATIN SMALL LETTER U WITH CIRCUMFLEX
+C-x 8 ^ w				ŵ	LATIN SMALL LETTER W WITH CIRCUMFLEX
+C-x 8 ^ y				ŷ	LATIN SMALL LETTER Y WITH CIRCUMFLEX
+
+C-x 8 = =				¯	MACRON
+C-x 8 = A				Ā	LATIN CAPITAL LETTER A WITH MACRON
+C-x 8 = E				Ē	LATIN CAPITAL LETTER E WITH MACRON
+C-x 8 = G				Ḡ	LATIN CAPITAL LETTER G WITH MACRON
+C-x 8 = I				Ī	LATIN CAPITAL LETTER I WITH MACRON
+C-x 8 = O				Ō	LATIN CAPITAL LETTER O WITH MACRON
+C-x 8 = U				Ū	LATIN CAPITAL LETTER U WITH MACRON
+C-x 8 = Y				Ȳ	LATIN CAPITAL LETTER Y WITH MACRON
+C-x 8 = a				ā	LATIN SMALL LETTER A WITH MACRON
+C-x 8 = e				ē	LATIN SMALL LETTER E WITH MACRON
+C-x 8 = g				ḡ	LATIN SMALL LETTER G WITH MACRON
+C-x 8 = i				ī	LATIN SMALL LETTER I WITH MACRON
+C-x 8 = o				ō	LATIN SMALL LETTER O WITH MACRON
+C-x 8 = u				ū	LATIN SMALL LETTER U WITH MACRON
+C-x 8 = y				ȳ	LATIN SMALL LETTER Y WITH MACRON
+
+C-x 8 1 +				†	DAGGER
+
+C-x 8 / /				÷	DIVISION SIGN
+C-x 8 / =				≠	NOT EQUAL TO
+C-x 8 / A				Å	LATIN CAPITAL LETTER A WITH RING ABOVE
+C-x 8 / E				Æ	LATIN CAPITAL LETTER AE
+C-x 8 / L				Ł	LATIN CAPITAL LETTER L WITH STROKE
+C-x 8 / O				Ø	LATIN CAPITAL LETTER O WITH STROKE
+C-x 8 / a				å	LATIN SMALL LETTER A WITH RING ABOVE
+C-x 8 / e				æ	LATIN SMALL LETTER AE
+C-x 8 / l				ł	LATIN SMALL LETTER L WITH STROKE
+C-x 8 / o				ø	LATIN SMALL LETTER O WITH STROKE
+
+C-x 8 . .				·	MIDDLE DOT
+C-x 8 . z				ż	LATIN SMALL LETTER Z WITH DOT ABOVE
+
+C-x 8 , "				„	DOUBLE LOW-9 QUOTATION MARK
+C-x 8 , '				‚	SINGLE LOW-9 QUOTATION MARK
+C-x 8 , ,				¸	CEDILLA
+C-x 8 , A				Ą	LATIN CAPITAL LETTER A WITH OGONEK
+C-x 8 , C				Ç	LATIN CAPITAL LETTER C WITH CEDILLA
+C-x 8 , N				Ņ	LATIN CAPITAL LETTER N WITH CEDILLA
+C-x 8 , S				Ş	LATIN CAPITAL LETTER S WITH CEDILLA
+C-x 8 , a				ą	LATIN SMALL LETTER A WITH OGONEK
+C-x 8 , c				ç	LATIN SMALL LETTER C WITH CEDILLA
+C-x 8 , n				ņ	LATIN SMALL LETTER N WITH CEDILLA
+C-x 8 , s				ş	LATIN SMALL LETTER S WITH CEDILLA
+
+C-x 8 ' SPC			'	APOSTROPHE
+C-x 8 ' '				´	ACUTE ACCENT
+C-x 8 ' A				Á	LATIN CAPITAL LETTER A WITH ACUTE
+C-x 8 ' C				Ć	LATIN CAPITAL LETTER C WITH ACUTE
+C-x 8 ' E				É	LATIN CAPITAL LETTER E WITH ACUTE
+C-x 8 ' I				Í	LATIN CAPITAL LETTER I WITH ACUTE
+C-x 8 ' N				Ń	LATIN CAPITAL LETTER N WITH ACUTE
+C-x 8 ' O				Ó	LATIN CAPITAL LETTER O WITH ACUTE
+C-x 8 ' S				Ś	LATIN CAPITAL LETTER S WITH ACUTE
+C-x 8 ' U				Ú	LATIN CAPITAL LETTER U WITH ACUTE
+C-x 8 ' Y				Ý	LATIN CAPITAL LETTER Y WITH ACUTE
+C-x 8 ' Z				Ź	LATIN CAPITAL LETTER Z WITH ACUTE
+C-x 8 ' a				á	LATIN SMALL LETTER A WITH ACUTE
+C-x 8 ' c				ć	LATIN SMALL LETTER C WITH ACUTE
+C-x 8 ' e				é	LATIN SMALL LETTER E WITH ACUTE
+C-x 8 ' i				í	LATIN SMALL LETTER I WITH ACUTE
+C-x 8 ' n				ń	LATIN SMALL LETTER N WITH ACUTE
+C-x 8 ' o				ó	LATIN SMALL LETTER O WITH ACUTE
+C-x 8 ' s				ś	LATIN SMALL LETTER S WITH ACUTE
+C-x 8 ' u				ú	LATIN SMALL LETTER U WITH ACUTE
+C-x 8 ' y				ý	LATIN SMALL LETTER Y WITH ACUTE
+C-x 8 ' z				ź	LATIN SMALL LETTER Z WITH ACUTE
+
+C-x 8 " SPC			"	QUOTATION MARK
+C-x 8 " "				¨	DIAERESIS
+C-x 8 " A				Ä	LATIN CAPITAL LETTER A WITH DIAERESIS
+C-x 8 " E				Ë	LATIN CAPITAL LETTER E WITH DIAERESIS
+C-x 8 " I				Ï	LATIN CAPITAL LETTER I WITH DIAERESIS
+C-x 8 " O				Ö	LATIN CAPITAL LETTER O WITH DIAERESIS
+C-x 8 " S				ẞ	LATIN CAPITAL LETTER SHARP S
+C-x 8 " U				Ü	LATIN CAPITAL LETTER U WITH DIAERESIS
+C-x 8 " a				ä	LATIN SMALL LETTER A WITH DIAERESIS
+C-x 8 " e				ë	LATIN SMALL LETTER E WITH DIAERESIS
+C-x 8 " i				ï	LATIN SMALL LETTER I WITH DIAERESIS
+C-x 8 " o				ö	LATIN SMALL LETTER O WITH DIAERESIS
+C-x 8 " s				ß	LATIN SMALL LETTER SHARP S
+C-x 8 " u				ü	LATIN SMALL LETTER U WITH DIAERESIS
+C-x 8 " y				ÿ	LATIN SMALL LETTER Y WITH DIAERESIS
+
+C-x 8 * SPC			 	NO-BREAK SPACE
+C-x 8 * !				¡	INVERTED EXCLAMATION MARK
+C-x 8 * "				″	DOUBLE PRIME
+C-x 8 * $				¤	CURRENCY SIGN
+C-x 8 * '				′	PRIME
+C-x 8 * *				•	BULLET
+C-x 8 * +				±	PLUS-MINUS SIGN
+C-x 8 * -				­	SOFT HYPHEN
+C-x 8 * .				·	MIDDLE DOT
+C-x 8 * <				«	LEFT-POINTING DOUBLE ANGLE QUOTATION MARK
+C-x 8 * =				¯	MACRON
+C-x 8 * >				»	RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK
+C-x 8 * ?				¿	INVERTED QUESTION MARK
+C-x 8 * C				©	COPYRIGHT SIGN
+C-x 8 * E				€	EURO SIGN
+C-x 8 * L				£	POUND SIGN
+C-x 8 * P				¶	PILCROW SIGN
+C-x 8 * R				®	REGISTERED SIGN
+C-x 8 * S				§	SECTION SIGN
+C-x 8 * T				™	TRADE MARK SIGN
+C-x 8 * Y				¥	YEN SIGN
+C-x 8 * c				¢	CENT SIGN
+C-x 8 * m				μ	GREEK SMALL LETTER MU
+C-x 8 * o				°	DEGREE SIGN
+C-x 8 * u				μ	GREEK SMALL LETTER MU
+C-x 8 * x				×	MULTIPLICATION SIGN
+C-x 8 * |				¦	BROKEN BAR
+
+C-x 8 ^ ^ A			Ǎ	LATIN CAPITAL LETTER A WITH CARON
+C-x 8 ^ ^ C			Č	LATIN CAPITAL LETTER C WITH CARON
+C-x 8 ^ ^ E			Ě	LATIN CAPITAL LETTER E WITH CARON
+C-x 8 ^ ^ G			Ǧ	LATIN CAPITAL LETTER G WITH CARON
+C-x 8 ^ ^ I			Ǐ	LATIN CAPITAL LETTER I WITH CARON
+C-x 8 ^ ^ K			Ǩ	LATIN CAPITAL LETTER K WITH CARON
+C-x 8 ^ ^ N			Ň	LATIN CAPITAL LETTER N WITH CARON
+C-x 8 ^ ^ O			Ǒ	LATIN CAPITAL LETTER O WITH CARON
+C-x 8 ^ ^ R			Ř	LATIN CAPITAL LETTER R WITH CARON
+C-x 8 ^ ^ S			Š	LATIN CAPITAL LETTER S WITH CARON
+C-x 8 ^ ^ U			Ǔ	LATIN CAPITAL LETTER U WITH CARON
+C-x 8 ^ ^ Z			Ž	LATIN CAPITAL LETTER Z WITH CARON
+C-x 8 ^ ^ a			ǎ	LATIN SMALL LETTER A WITH CARON
+C-x 8 ^ ^ c			č	LATIN SMALL LETTER C WITH CARON
+C-x 8 ^ ^ e			ě	LATIN SMALL LETTER E WITH CARON
+C-x 8 ^ ^ g			ǧ	LATIN SMALL LETTER G WITH CARON
+C-x 8 ^ ^ i			ǐ	LATIN SMALL LETTER I WITH CARON
+C-x 8 ^ ^ k			ǩ	LATIN SMALL LETTER K WITH CARON
+C-x 8 ^ ^ n			ň	LATIN SMALL LETTER N WITH CARON
+C-x 8 ^ ^ o			ǒ	LATIN SMALL LETTER O WITH CARON
+C-x 8 ^ ^ r			ř	LATIN SMALL LETTER R WITH CARON
+C-x 8 ^ ^ s			š	LATIN SMALL LETTER S WITH CARON
+C-x 8 ^ ^ u			ǔ	LATIN SMALL LETTER U WITH CARON
+C-x 8 ^ ^ z			ž	LATIN SMALL LETTER Z WITH CARON
+
+C-x 8 = / E			Ǣ	LATIN CAPITAL LETTER AE WITH MACRON
+C-x 8 = / e			ǣ	LATIN SMALL LETTER AE WITH MACRON
+
+C-x 8 3 / 4			¾	VULGAR FRACTION THREE QUARTERS
+
+C-x 8 1 / 2			½	VULGAR FRACTION ONE HALF
+C-x 8 1 / 4			¼	VULGAR FRACTION ONE QUARTER
+
+  `winner-mode' Minor Mode Bindings:
+
+Key             Binding
+
+C-c <left>			winner-undo
+C-c <right>			winner-redo
+
+  `emacs-lisp-mode' Major Mode Bindings:
+
+Key             Binding
+
+DEL							backward-delete-char-untabify
+
+C-c C-b					elisp-byte-compile-buffer
+C-c C-e					elisp-eval-region-or-buffer
+C-c C-f					elisp-byte-compile-file
+
+C-M-i						completion-at-point
+C-M-q						indent-pp-sexp
+C-M-x						eval-defun
+
+M-q							prog-fill-reindent-defun
+
+  Global Bindings:
+
+Key             Binding
+
+SPC .. ~				self-insert-command
+ .. �����				self-insert-command
+� .. �		self-insert-command
+
+C-@											set-mark-command
+C-a											move-beginning-of-line
+C-b											backward-char
+C-d											delete-char
+C-e											move-end-of-line
+C-f											forward-char
+C-g											keyboard-quit
+TAB											indent-for-tab-command
+C-j											electric-newline-and-maybe-indent
+C-k											kill-line
+C-l											recenter-top-bottom
+RET											newline
+C-n											next-line
+C-o											open-line
+C-p											previous-line
+C-q											quoted-insert
+C-r											isearch-backward
+C-s											isearch-forward
+C-t											transpose-chars
+C-u											universal-argument
+C-v											scroll-up-command
+C-w											kill-region
+C-y											yank
+C-z											suspend-frame
+C-\											toggle-input-method
+C-]											abort-recursive-edit
+C-_											undo
+s-&											kill-current-buffer
+s-'											next-window-any-frame
+s-+											text-scale-adjust
+s-,											customize
+s--											text-scale-adjust
+s-0											text-scale-adjust
+s-:											ispell
+s-=											text-scale-adjust
+s-?											info
+s-C											ns-popup-color-panel
+s-D											dired
+s-E											edit-abbrevs
+s-F											isearch-backward
+s-H											ns-do-hide-others
+s-L											shell-command
+s-M											manual-entry
+s-S											ns-write-file-using-panel
+s-^											kill-some-buffers
+s-`											other-frame
+s-a											mark-whole-buffer
+s-c											ns-copy-including-secondary
+s-d											isearch-repeat-backward
+s-e											isearch-yank-kill
+s-f											isearch-forward
+s-g											isearch-repeat-forward
+s-h											ns-do-hide-emacs
+s-j											exchange-point-and-mark
+s-k											kill-current-buffer
+s-l											goto-line
+s-m											iconify-frame
+s-n											make-frame
+s-o											ns-open-file-using-panel
+s-p											ns-print-buffer
+s-q											save-buffers-kill-emacs
+s-s											save-buffer
+s-t											menu-set-font
+s-u											revert-buffer
+s-v											yank
+s-w											delete-frame
+s-x											kill-region
+s-y											ns-paste-secondary
+s-z											undo
+s-|											shell-command-on-region
+s-~											ns-prev-frame
+C-SPC										set-mark-command
+C--											er/contract-region
+C-/											undo
+C-0 .. C-9							digit-argument
+C-<											mc/mark-previous-like-this
+C-=											er/expand-region
+C->											mc/mark-next-like-this
+C-?											undo-redo
+C-s-SPC									ns-do-show-character-palette
+C-M-<backspace>					backward-kill-sexp
+C-M-<delete>						backward-kill-sexp
+C-M-<down>							down-list
+C-M-<down-mouse-1>			mouse-drag-region-rectangle
+C-M-<drag-mouse-1>			ignore
+C-M-<end>								end-of-defun
+C-M-<home>							beginning-of-defun
+C-M-<left>							backward-sexp
+C-M-<mouse-1>						mouse-set-point
+C-M-<mouse-4>						mouse-wheel-global-text-scale
+C-M-<mouse-5>						mouse-wheel-global-text-scale
+C-M-<right>							forward-sexp
+C-M-<up>								backward-up-list
+C-M-<wheel-down>				mouse-wheel-global-text-scale
+C-M-<wheel-up>					mouse-wheel-global-text-scale
+C-S-<backspace>					kill-whole-line
+C-<backspace>						backward-kill-word
+C-<delete>							kill-word
+C-<down>								forward-paragraph
+C-<down-mouse-1>				mouse-buffer-menu
+C-<end>									end-of-buffer
+C-<f10>									buffer-menu-open
+C-<home>								beginning-of-buffer
+C-<insert>							kill-ring-save
+C-<insertchar>					kill-ring-save
+C-<left>								left-word
+C-<mouse-4>							mouse-wheel-text-scale
+C-<mouse-5>							mouse-wheel-text-scale
+C-<next>								scroll-left
+C-<prior>								scroll-right
+C-<right>								right-word
+C-<up>									backward-paragraph
+C-<wheel-down>					mouse-wheel-text-scale
+C-<wheel-up>						mouse-wheel-text-scale
+M-<begin>								beginning-of-buffer-other-window
+M-<down-mouse-1>				mouse-drag-secondary
+M-<drag-mouse-1>				mouse-set-secondary
+M-<end>									end-of-buffer-other-window
+M-<f10>									toggle-frame-maximized
+M-<home>								beginning-of-buffer-other-window
+M-<left>								left-word
+M-<mouse-1>							mouse-start-secondary
+M-<mouse-2>							mouse-yank-secondary
+M-<mouse-3>							mouse-secondary-save-then-kill
+M-<mouse-4>							mwheel-scroll
+M-<mouse-5>							mwheel-scroll
+M-<mouse-6>							mwheel-scroll
+M-<mouse-7>							mwheel-scroll
+M-<next>								scroll-other-window
+M-<prior>								scroll-other-window-down
+M-<right>								right-word
+M-<wheel-down>					mwheel-scroll
+M-<wheel-left>					mwheel-scroll
+M-<wheel-right>					mwheel-scroll
+M-<wheel-up>						mwheel-scroll
+<Scroll_Lock>						scroll-lock-mode
+S-<delete>							kill-region
+S-<f10>									context-menu-open
+S-<insert>							yank
+S-<insertchar>					yank
+S-<mouse-1>							mouse-save-then-kill
+S-<mouse-3>							kmacro-end-call-mouse
+S-<mouse-4>							mwheel-scroll
+S-<mouse-5>							mwheel-scroll
+S-<mouse-6>							mwheel-scroll
+S-<mouse-7>							mwheel-scroll
+S-<wheel-down>					mwheel-scroll
+S-<wheel-left>					mwheel-scroll
+S-<wheel-right>					mwheel-scroll
+S-<wheel-up>						mwheel-scroll
+<XF86Back>							previous-buffer
+<XF86Forward>						next-buffer
+<again>									repeat-complex-command
+<begin>									beginning-of-buffer
+<compose-last-chars>		compose-last-chars
+<copy>									kill-ring-save
+<cut>										kill-region
+<deletechar>						delete-forward-char
+<deleteline>						kill-line
+<delete-frame>					handle-delete-frame
+<down>									next-line
+<down-mouse-1>					mouse-drag-region
+<drag-mouse-1>					mouse-set-region
+<drag-n-drop>						ns-drag-n-drop
+<end>										end-of-buffer
+<execute>								execute-extended-command
+<f3>										kmacro-start-macro-or-insert-counter
+<f4>										kmacro-end-or-call-macro
+<f10>										menu-bar-open
+<f11>										toggle-frame-fullscreen
+<find>									search-forward
+<home>									beginning-of-buffer
+<iconify-frame>					ignore
+<insert>								overwrite-mode
+<insertchar>						overwrite-mode
+<insertline>						open-line
+<kp-end>								end-of-buffer
+<kp-home>								beginning-of-buffer
+<kp-next>								scroll-up-command
+<kp-prior>							scroll-down-command
+<left>									left-char
+<make-frame-visible>		ignore
+<menu>									execute-extended-command
+<mouse-1>								mouse-set-point
+<mouse-2>								mouse-yank-primary
+<mouse-3>								mouse-save-then-kill
+<mouse-4>								mwheel-scroll
+<mouse-5>								mwheel-scroll
+<mouse-6>								mwheel-scroll
+<mouse-7>								mwheel-scroll
+<mouse-movement>				ignore-preserving-kill-region
+<next>									scroll-up-command
+<ns-new-frame>					make-frame
+<ns-open-file>					ns-find-file
+<ns-open-file-line>			ns-open-file-select-line
+<ns-open-temp-file>			Keyboard Macro
+<ns-power-off>					save-buffers-kill-emacs
+<ns-show-prefs>					customize
+<ns-spi-service-call>		ns-spi-service-call
+<ns-toggle-toolbar>			ns-toggle-toolbar
+<open>									find-file
+<paste>									yank
+<pinch>									text-scale-pinch
+<prior>									scroll-down-command
+<redo>									repeat-complex-command
+<right>									right-char
+<select-window>					handle-select-window
+<switch-frame>					handle-switch-frame
+s-<kp-bar>							shell-command-on-region
+s-<left>								move-beginning-of-line
+s-<right>								move-end-of-line
+<text-conversion>				analyze-text-conversion
+<touch-end>							ignore
+<undo>									undo
+<up>										previous-line
+<wheel-down>						mwheel-scroll
+<wheel-left>						mwheel-scroll
+<wheel-right>						mwheel-scroll
+<wheel-up>							mwheel-scroll
+<xterm-paste>						xterm-paste
+
+C-c E						embark-export
+C-c e						embrace-commander
+C-c r						ranger
+C-c t						vterm
+C-c C-<					mc/mark-all-like-this
+
+C-h C-a					about-emacs
+C-h C-c					describe-copying
+C-h C-d					view-emacs-debugging
+C-h C-e					view-external-packages
+C-h C-f					view-emacs-FAQ
+C-h C-h					help-for-help
+C-h RET					view-order-manuals
+C-h C-n					view-emacs-news
+C-h C-o					describe-distribution
+C-h C-p					view-emacs-problems
+C-h C-q					help-quick-toggle
+C-h C-s					search-forward-help-for-help
+C-h C-t					view-emacs-todo
+C-h C-w					describe-no-warranty
+C-h C-\					describe-input-method
+C-h .						display-local-help
+C-h ?						help-for-help
+C-h C						describe-coding-system
+C-h F						Info-goto-emacs-command-node
+C-h I						describe-input-method
+C-h K						Info-goto-emacs-key-command-node
+C-h L						describe-language-environment
+C-h P						describe-package
+C-h R						info-display-manual
+C-h S						info-lookup-symbol
+C-h a						apropos-command
+C-h b						describe-bindings
+C-h c						describe-key-briefly
+C-h d						apropos-documentation
+C-h e						view-echo-area-messages
+C-h f						describe-function
+C-h g						describe-gnu-project
+C-h h						view-hello-file
+C-h i						info
+C-h k						describe-key
+C-h l						view-lossage
+C-h m						describe-mode
+C-h n						view-emacs-news
+C-h o						describe-symbol
+C-h p						finder-by-keyword
+C-h q						help-quit
+C-h r						info-emacs-manual
+C-h s						describe-syntax
+C-h t						help-with-tutorial
+C-h v						describe-variable
+C-h w						where-is
+C-h x						describe-command
+C-h <f1>				help-for-help
+C-h <help>			help-for-help
+
+C-x C-@					pop-global-mark
+C-x C-b					electric-buffer-list
+C-x C-c					save-buffers-kill-terminal
+C-x C-d					list-directory
+C-x C-e					eval-last-sexp
+C-x C-f					find-file
+C-x TAB					indent-rigidly
+C-x C-j					dired-jump
+C-x C-l					downcase-region
+C-x C-n					set-goal-column
+C-x C-o					delete-blank-lines
+C-x C-p					mark-page
+C-x C-q					read-only-mode
+C-x C-r					find-file-read-only
+C-x C-s					save-buffer
+C-x C-t					transpose-lines
+C-x C-u					upcase-region
+C-x C-v					find-alternate-file
+C-x C-w					write-file
+C-x C-x					exchange-point-and-mark
+C-x C-z					suspend-frame
+C-x SPC					rectangle-mark-mode
+C-x #						server-edit
+C-x $						set-selective-display
+C-x '						expand-abbrev
+C-x (						kmacro-start-macro
+C-x )						kmacro-end-macro
+C-x *						calc-dispatch
+C-x +						balance-windows
+C-x -						shrink-window-if-larger-than-buffer
+C-x .						set-fill-prefix
+C-x 0						delete-window
+C-x 1						delete-other-windows
+C-x 2						split-window-below
+C-x 3						split-window-right
+C-x ;						comment-set-column
+C-x <						scroll-left
+C-x =						what-cursor-position
+C-x >						scroll-right
+C-x [						backward-page
+C-x \						activate-transient-input-method
+C-x ]						forward-page
+C-x ^						enlarge-window
+C-x `						next-error
+C-x b						switch-to-buffer
+C-x d						dired
+C-x e						kmacro-end-and-call-macro
+C-x f						set-fill-column
+C-x h						mark-whole-buffer
+C-x i						insert-file
+C-x k						kill-buffer
+C-x l						count-lines-page
+C-x m						compose-mail
+C-x o						other-window
+C-x q						kbd-macro-query
+C-x s						save-some-buffers
+C-x u						undo
+C-x z						repeat
+C-x {						shrink-window-horizontally
+C-x }						enlarge-window-horizontally
+C-x DEL					backward-kill-sentence
+C-x C-SPC				pop-global-mark
+C-x C-+					text-scale-adjust
+C-x C--					text-scale-adjust
+C-x C-0					text-scale-adjust
+C-x C-;					comment-line
+C-x C-=					text-scale-adjust
+C-x C-<left>		previous-buffer
+C-x C-<right>		next-buffer
+C-x <left>			previous-buffer
+C-x <right>			next-buffer
+
+M-0 .. M-9			digit-argument
+
+C-M-@										mark-sexp
+C-M-a										beginning-of-defun
+C-M-b										backward-sexp
+C-M-c										exit-recursive-edit
+C-M-d										down-list
+C-M-e										end-of-defun
+C-M-f										forward-sexp
+C-M-h										mark-defun
+C-M-j										default-indent-new-line
+C-M-k										kill-sexp
+C-M-l										reposition-window
+C-M-n										forward-list
+C-M-o										split-line
+C-M-p										backward-list
+C-M-r										isearch-backward-regexp
+C-M-s										isearch-forward-regexp
+C-M-t										transpose-sexps
+C-M-u										backward-up-list
+C-M-v										scroll-other-window
+C-M-w										append-next-kill
+C-M-\										indent-region
+C-M-_										undo-redo
+M-SPC										cycle-spacing
+M-!											shell-command
+M-$											ispell-word
+M-%											query-replace
+M-&											async-shell-command
+M-'											abbrev-prefix-mark
+M-(											insert-parentheses
+M-)											move-past-close-and-reindent
+M-,											xref-go-back
+M--											negative-argument
+M-.											xref-find-definitions
+M-/											dabbrev-expand
+M-:											eval-expression
+M-;											comment-dwim
+M-<											beginning-of-buffer
+M-=											count-words-region
+M->											end-of-buffer
+M-?											xref-find-references
+M-@											mark-word
+M-X											execute-extended-command-for-buffer
+M-\											delete-horizontal-space
+M-^											delete-indentation
+M-`											tmm-menubar
+M-a											backward-sentence
+M-b											backward-word
+M-c											capitalize-word
+M-d											kill-word
+M-e											forward-sentence
+M-f											forward-word
+M-h											mark-paragraph
+M-i											change-inner
+M-j											default-indent-new-line
+M-k											kill-sentence
+M-l											downcase-word
+M-m											back-to-indentation
+M-o											change-outer
+M-r											move-to-window-line-top-bottom
+M-t											transpose-words
+M-u											upcase-word
+M-v											scroll-down-command
+M-w											kill-ring-save
+M-x											execute-extended-command
+M-y											yank-pop
+M-z											zap-to-char
+M-{											backward-paragraph
+M-|											shell-command-on-region
+M-}											forward-paragraph
+M-~											not-modified
+M-DEL										backward-kill-word
+M-s-F										isearch-backward-regexp
+M-s-f										isearch-forward-regexp
+M-s-h										ns-do-hide-others
+C-M-S-l									recenter-other-window
+C-M-S-v									scroll-other-window-down
+C-M-SPC									mark-sexp
+C-M-%										query-replace-regexp
+C-M-,										xref-go-forward
+C-M--										negative-argument
+C-M-.										xref-find-apropos
+C-M-/										dabbrev-completion
+C-M-0 .. C-M-9					digit-argument
+ESC C-<backspace>				backward-kill-sexp
+ESC C-<delete>					backward-kill-sexp
+ESC C-<down>						down-list
+ESC C-<end>							end-of-defun
+ESC C-<home>						beginning-of-defun
+ESC C-<left>						backward-sexp
+ESC C-<right>						forward-sexp
+ESC C-<up>							backward-up-list
+ESC <begin>							beginning-of-buffer-other-window
+ESC <end>								end-of-buffer-other-window
+ESC <f10>								toggle-frame-maximized
+ESC <home>							beginning-of-buffer-other-window
+ESC <left>							backward-word
+ESC <next>							scroll-other-window
+ESC <prior>							scroll-other-window-down
+ESC <right>							forward-word
+
+M-s .						isearch-forward-symbol-at-point
+M-s _						isearch-forward-symbol
+M-s f						consult-find
+M-s l						consult-line
+M-s o						occur
+M-s r						consult-ripgrep
+M-s w						isearch-forward-word
+
+M-g TAB					move-to-column
+M-g c						goto-char
+M-g g						goto-line
+M-g i						imenu
+M-g n						next-error
+M-g p						previous-error
+
+M-ESC ESC				keyboard-escape-quit
+M-ESC :					eval-expression
+
+C-S-c C-S-c			mc/edit-lines
+
+<right-fringe> <mouse-4>				mwheel-scroll
+<right-fringe> <mouse-5>				mwheel-scroll
+<right-fringe> <mouse-6>				mwheel-scroll
+<right-fringe> <mouse-7>				mwheel-scroll
+<right-fringe> <wheel-down>			mwheel-scroll
+<right-fringe> <wheel-left>			mwheel-scroll
+<right-fringe> <wheel-right>		mwheel-scroll
+<right-fringe> <wheel-up>				mwheel-scroll
+
+<left-fringe> <mouse-4>					mwheel-scroll
+<left-fringe> <mouse-5>					mwheel-scroll
+<left-fringe> <mouse-6>					mwheel-scroll
+<left-fringe> <mouse-7>					mwheel-scroll
+<left-fringe> <wheel-down>			mwheel-scroll
+<left-fringe> <wheel-left>			mwheel-scroll
+<left-fringe> <wheel-right>			mwheel-scroll
+<left-fringe> <wheel-up>				mwheel-scroll
+
+<right-margin> <mouse-4>				mwheel-scroll
+<right-margin> <mouse-5>				mwheel-scroll
+<right-margin> <mouse-6>				mwheel-scroll
+<right-margin> <mouse-7>				mwheel-scroll
+<right-margin> <wheel-down>			mwheel-scroll
+<right-margin> <wheel-left>			mwheel-scroll
+<right-margin> <wheel-right>		mwheel-scroll
+<right-margin> <wheel-up>				mwheel-scroll
+
+<left-margin> <mouse-4>					mwheel-scroll
+<left-margin> <mouse-5>					mwheel-scroll
+<left-margin> <mouse-6>					mwheel-scroll
+<left-margin> <mouse-7>					mwheel-scroll
+<left-margin> <wheel-down>			mwheel-scroll
+<left-margin> <wheel-left>			mwheel-scroll
+<left-margin> <wheel-right>			mwheel-scroll
+<left-margin> <wheel-up>				mwheel-scroll
+
+<bottom-left-corner> <down-mouse-1>	mouse-drag-bottom-left-corner
+<bottom-left-corner> <mouse-1>			ignore
+
+<bottom-edge> <down-mouse-1>		mouse-drag-bottom-edge
+<bottom-edge> <mouse-1>					ignore
+
+<bottom-right-corner> <down-mouse-1> mouse-drag-bottom-right-corner
+<bottom-right-corner> <mouse-1>			 ignore
+
+<right-edge> <down-mouse-1>			mouse-drag-right-edge
+<right-edge> <mouse-1>					ignore
+
+<top-right-corner> <down-mouse-1>	mouse-drag-top-right-corner
+<top-right-corner> <mouse-1>			ignore
+
+<top-edge> <down-mouse-1>				mouse-drag-top-edge
+<top-edge> <mouse-1>						ignore
+
+<top-left-corner> <down-mouse-1> mouse-drag-top-left-corner
+<top-left-corner> <mouse-1>			 ignore
+
+<left-edge> <down-mouse-1>			mouse-drag-left-edge
+<left-edge> <mouse-1>						ignore
+
+<bottom-divider> C-<mouse-2>		mouse-split-window-horizontally
+<bottom-divider> <down-mouse-1>	mouse-drag-mode-line
+<bottom-divider> <mouse-1>			ignore
+
+<right-divider> C-<mouse-2>			mouse-split-window-vertically
+<right-divider> <down-mouse-1>	mouse-drag-vertical-line
+<right-divider> <mouse-1>				ignore
+
+<vertical-line> C-<mouse-2>			mouse-split-window-vertically
+<vertical-line> <down-mouse-1>	mouse-drag-vertical-line
+<vertical-line> <mouse-1>				mouse-select-window
+
+<horizontal-scroll-bar> C-<mouse-2>		 mouse-split-window-horizontally
+<horizontal-scroll-bar> <down-mouse-1> scroll-bar-toolkit-horizontal-scroll
+<horizontal-scroll-bar> <mouse-4>			 mwheel-scroll
+<horizontal-scroll-bar> <mouse-5>			 mwheel-scroll
+<horizontal-scroll-bar> <mouse-6>			 mwheel-scroll
+<horizontal-scroll-bar> <mouse-7>			 mwheel-scroll
+<horizontal-scroll-bar> <wheel-down>	 mwheel-scroll
+<horizontal-scroll-bar> <wheel-left>	 mwheel-scroll
+<horizontal-scroll-bar> <wheel-right>	 mwheel-scroll
+<horizontal-scroll-bar> <wheel-up>		 mwheel-scroll
+
+<vertical-scroll-bar> C-<mouse-2>		 mouse-split-window-vertically
+<vertical-scroll-bar> <down-mouse-1> scroll-bar-toolkit-scroll
+<vertical-scroll-bar> <mouse-4>			 mwheel-scroll
+<vertical-scroll-bar> <mouse-5>			 mwheel-scroll
+<vertical-scroll-bar> <mouse-6>			 mwheel-scroll
+<vertical-scroll-bar> <mouse-7>			 mwheel-scroll
+<vertical-scroll-bar> <wheel-down>	 mwheel-scroll
+<vertical-scroll-bar> <wheel-left>	 mwheel-scroll
+<vertical-scroll-bar> <wheel-right>	 mwheel-scroll
+<vertical-scroll-bar> <wheel-up>		 mwheel-scroll
+
+<mode-line> C-<mouse-2>					mouse-split-window-horizontally
+<mode-line> <down-mouse-1>			mouse-drag-mode-line
+<mode-line> <mouse-1>						mouse-select-window
+<mode-line> <mouse-2>						mouse-delete-other-windows
+<mode-line> <mouse-3>						mouse-delete-window
+<mode-line> <mouse-4>						mwheel-scroll
+<mode-line> <mouse-5>						mwheel-scroll
+<mode-line> <mouse-6>						mwheel-scroll
+<mode-line> <mouse-7>						mwheel-scroll
+<mode-line> <wheel-down>				mwheel-scroll
+<mode-line> <wheel-left>				mwheel-scroll
+<mode-line> <wheel-right>				mwheel-scroll
+<mode-line> <wheel-up>					mwheel-scroll
+
+<tab-line> <down-mouse-1>				mouse-drag-tab-line
+<tab-line> <mouse-1>						mouse-select-window
+
+<header-line> <down-mouse-1>		mouse-drag-header-line
+<header-line> <mouse-1>					mouse-select-window
+<header-line> <mouse-4>					mwheel-scroll
+<header-line> <mouse-5>					mwheel-scroll
+<header-line> <mouse-6>					mwheel-scroll
+<header-line> <mouse-7>					mwheel-scroll
+<header-line> <wheel-down>			mwheel-scroll
+<header-line> <wheel-left>			mwheel-scroll
+<header-line> <wheel-right>			mwheel-scroll
+<header-line> <wheel-up>				mwheel-scroll
+
+<f1> C-a				about-emacs
+<f1> C-c				describe-copying
+<f1> C-d				view-emacs-debugging
+<f1> C-e				view-external-packages
+<f1> C-f				view-emacs-FAQ
+<f1> C-h				help-for-help
+<f1> RET				view-order-manuals
+<f1> C-n				view-emacs-news
+<f1> C-o				describe-distribution
+<f1> C-p				view-emacs-problems
+<f1> C-q				help-quick-toggle
+<f1> C-s				search-forward-help-for-help
+<f1> C-t				view-emacs-todo
+<f1> C-w				describe-no-warranty
+<f1> C-\				describe-input-method
+<f1> .					display-local-help
+<f1> ?					help-for-help
+<f1> C					describe-coding-system
+<f1> F					Info-goto-emacs-command-node
+<f1> I					describe-input-method
+<f1> K					Info-goto-emacs-key-command-node
+<f1> L					describe-language-environment
+<f1> P					describe-package
+<f1> R					info-display-manual
+<f1> S					info-lookup-symbol
+<f1> a					apropos-command
+<f1> b					describe-bindings
+<f1> c					describe-key-briefly
+<f1> d					apropos-documentation
+<f1> e					view-echo-area-messages
+<f1> f					describe-function
+<f1> g					describe-gnu-project
+<f1> h					view-hello-file
+<f1> i					info
+<f1> k					describe-key
+<f1> l					view-lossage
+<f1> m					describe-mode
+<f1> n					view-emacs-news
+<f1> o					describe-symbol
+<f1> p					finder-by-keyword
+<f1> q					help-quit
+<f1> r					info-emacs-manual
+<f1> s					describe-syntax
+<f1> t					help-with-tutorial
+<f1> v					describe-variable
+<f1> w					where-is
+<f1> x					describe-command
+<f1> <f1>				help-for-help
+<f1> <help>			help-for-help
+
+<help> C-a			about-emacs
+<help> C-c			describe-copying
+<help> C-d			view-emacs-debugging
+<help> C-e			view-external-packages
+<help> C-f			view-emacs-FAQ
+<help> C-h			help-for-help
+<help> RET			view-order-manuals
+<help> C-n			view-emacs-news
+<help> C-o			describe-distribution
+<help> C-p			view-emacs-problems
+<help> C-q			help-quick-toggle
+<help> C-s			search-forward-help-for-help
+<help> C-t			view-emacs-todo
+<help> C-w			describe-no-warranty
+<help> C-\			describe-input-method
+<help> .				display-local-help
+<help> ?				help-for-help
+<help> C				describe-coding-system
+<help> F				Info-goto-emacs-command-node
+<help> I				describe-input-method
+<help> K				Info-goto-emacs-key-command-node
+<help> L				describe-language-environment
+<help> P				describe-package
+<help> R				info-display-manual
+<help> S				info-lookup-symbol
+<help> a				apropos-command
+<help> b				describe-bindings
+<help> c				describe-key-briefly
+<help> d				apropos-documentation
+<help> e				view-echo-area-messages
+<help> f				describe-function
+<help> g				describe-gnu-project
+<help> h				view-hello-file
+<help> i				info
+<help> k				describe-key
+<help> l				view-lossage
+<help> m				describe-mode
+<help> n				view-emacs-news
+<help> o				describe-symbol
+<help> p				finder-by-keyword
+<help> q				help-quit
+<help> r				info-emacs-manual
+<help> s				describe-syntax
+<help> t				help-with-tutorial
+<help> v				describe-variable
+<help> w				where-is
+<help> x				describe-command
+<help> <f1>			help-for-help
+<help> <help>		help-for-help
+
+<f2> 2					2C-two-columns
+<f2> b					2C-associate-buffer
+<f2> s					2C-split
+<f2> <f2>				2C-two-columns
+
+C-<down-mouse-2> <dc>		list-colors-display
+C-<down-mouse-2> <df>		list-faces-display
+C-<down-mouse-2> <dp>		describe-text-properties
+C-<down-mouse-2> <ra>		facemenu-remove-all
+C-<down-mouse-2> <rm>		facemenu-remove-face-props
+
+C-c p s					consult-ripgrep
+
+C-c w r					hydra-window-resize/body
+
+C-c b b					switch-to-buffer
+C-c b k					kill-current-buffer
+
+C-c f f					find-file
+C-c f r					recentf-open-files
+
+C-h 4 i					info-other-window
+C-h 4 s					help-find-source
+
+C-x C-k C-a			kmacro-add-counter
+C-x C-k C-c			kmacro-set-counter
+C-x C-k C-d			kmacro-delete-ring-head
+C-x C-k C-e			kmacro-edit-macro-repeat
+C-x C-k C-f			kmacro-set-format
+C-x C-k TAB			kmacro-insert-counter
+C-x C-k C-k			kmacro-end-or-call-macro-repeat
+C-x C-k C-l			kmacro-call-ring-2nd-repeat
+C-x C-k RET			kmacro-edit-macro
+C-x C-k C-n			kmacro-cycle-ring-next
+C-x C-k C-p			kmacro-cycle-ring-previous
+C-x C-k C-s			kmacro-start-macro
+C-x C-k C-t			kmacro-swap-ring
+C-x C-k C-v			kmacro-view-macro-repeat
+C-x C-k SPC			kmacro-step-edit-macro
+C-x C-k b				kmacro-bind-to-key
+C-x C-k d				kmacro-redisplay
+C-x C-k e				edit-kbd-macro
+C-x C-k l				kmacro-edit-lossage
+C-x C-k n				kmacro-name-last-macro
+C-x C-k q				kbd-macro-query
+C-x C-k r				apply-macro-to-region-lines
+C-x C-k s				kmacro-start-macro
+C-x C-k x				kmacro-to-register
+
+C-x RET C-\			set-input-method
+C-x RET F				set-file-name-coding-system
+C-x RET X				set-next-selection-coding-system
+C-x RET c				universal-coding-system-argument
+C-x RET f				set-buffer-file-coding-system
+C-x RET k				set-keyboard-coding-system
+C-x RET l				set-language-environment
+C-x RET p				set-buffer-process-coding-system
+C-x RET r				revert-buffer-with-coding-system
+C-x RET t				set-terminal-coding-system
+C-x RET x				set-selection-coding-system
+
+C-x ESC ESC			repeat-complex-command
+C-x M-:					repeat-complex-command
+C-x C-M-+				global-text-scale-adjust
+C-x C-M--				global-text-scale-adjust
+C-x C-M-0				global-text-scale-adjust
+C-x C-M-=				global-text-scale-adjust
+
+C-x 4 C-f				find-file-other-window
+C-x 4 C-j				dired-jump-other-window
+C-x 4 C-o				display-buffer
+C-x 4 .					xref-find-definitions-other-window
+C-x 4 0					kill-buffer-and-window
+C-x 4 1					same-window-prefix
+C-x 4 4					other-window-prefix
+C-x 4 a					add-change-log-entry-other-window
+C-x 4 b					switch-to-buffer-other-window
+C-x 4 c					clone-indirect-buffer-other-window
+C-x 4 d					dired-other-window
+C-x 4 f					find-file-other-window
+C-x 4 m					compose-mail-other-window
+C-x 4 p					project-other-window-command
+C-x 4 r					find-file-read-only-other-window
+
+C-x 5 C-f				find-file-other-frame
+C-x 5 C-o				display-buffer-other-frame
+C-x 5 .					xref-find-definitions-other-frame
+C-x 5 0					delete-frame
+C-x 5 1					delete-other-frames
+C-x 5 2					make-frame-command
+C-x 5 5					other-frame-prefix
+C-x 5 b					switch-to-buffer-other-frame
+C-x 5 c					clone-frame
+C-x 5 d					dired-other-frame
+C-x 5 f					find-file-other-frame
+C-x 5 m					compose-mail-other-frame
+C-x 5 o					other-frame
+C-x 5 p					project-other-frame-command
+C-x 5 r					find-file-read-only-other-frame
+C-x 5 u					undelete-frame
+
+C-x 6 2					2C-two-columns
+C-x 6 b					2C-associate-buffer
+C-x 6 s					2C-split
+C-x 6 <f2>			2C-two-columns
+
+C-x 8 RET				insert-char
+
+C-x a C-a				add-mode-abbrev
+C-x a '					expand-abbrev
+C-x a +					add-mode-abbrev
+C-x a -					inverse-add-global-abbrev
+C-x a e					expand-abbrev
+C-x a g					add-global-abbrev
+C-x a l					add-mode-abbrev
+C-x a n					expand-jump-to-next-slot
+C-x a p					expand-jump-to-previous-slot
+
+C-x n d					narrow-to-defun
+C-x n g					goto-line-relative
+C-x n n					narrow-to-region
+C-x n p					narrow-to-page
+C-x n w					widen
+
+C-x p C-b				project-list-buffers
+C-x p !					project-shell-command
+C-x p &					project-async-shell-command
+C-x p D					project-dired
+C-x p F					project-or-external-find-file
+C-x p G					project-or-external-find-regexp
+C-x p b					project-switch-to-buffer
+C-x p c					project-compile
+C-x p d					project-find-dir
+C-x p e					project-eshell
+C-x p f					project-find-file
+C-x p g					project-find-regexp
+C-x p k					project-kill-buffers
+C-x p o					project-any-command
+C-x p p					project-switch-project
+C-x p r					project-query-replace-regexp
+C-x p s					project-shell
+C-x p v					project-vc-dir
+C-x p x					project-execute-extended-command
+
+C-x r C-@				point-to-register
+C-x r SPC				point-to-register
+C-x r +					increment-register
+C-x r M					bookmark-set-no-overwrite
+C-x r N					rectangle-number-lines
+C-x r b					bookmark-jump
+C-x r c					clear-rectangle
+C-x r d					delete-rectangle
+C-x r f					frameset-to-register
+C-x r g					insert-register
+C-x r i					insert-register
+C-x r j					jump-to-register
+C-x r k					kill-rectangle
+C-x r l					bookmark-bmenu-list
+C-x r m					bookmark-set
+C-x r n					number-to-register
+C-x r o					open-rectangle
+C-x r r					copy-rectangle-to-register
+C-x r s					copy-to-register
+C-x r t					string-rectangle
+C-x r w					window-configuration-to-register
+C-x r x					copy-to-register
+C-x r y					yank-rectangle
+C-x r C-SPC			point-to-register
+
+C-x t C-f				find-file-other-tab
+C-x t RET				tab-switch
+C-x t C-r				find-file-read-only-other-tab
+C-x t 0					tab-close
+C-x t 1					tab-close-other
+C-x t 2					tab-new
+C-x t G					tab-group
+C-x t M					tab-move-to
+C-x t N					tab-new-to
+C-x t O					tab-previous
+C-x t b					switch-to-buffer-other-tab
+C-x t d					dired-other-tab
+C-x t f					find-file-other-tab
+C-x t m					tab-move
+C-x t n					tab-duplicate
+C-x t o					tab-next
+C-x t p					project-other-tab-command
+C-x t r					tab-rename
+C-x t t					other-tab-prefix
+C-x t u					tab-undo
+
+C-x v !					vc-edit-next-command
+C-x v +					vc-update
+C-x v =					vc-diff
+C-x v D					vc-root-diff
+C-x v G					vc-ignore
+C-x v I					vc-log-incoming
+C-x v L					vc-print-root-log
+C-x v O					vc-log-outgoing
+C-x v P					vc-push
+C-x v a					vc-update-change-log
+C-x v d					vc-dir
+C-x v g					vc-annotate
+C-x v h					vc-region-history
+C-x v i					vc-register
+C-x v l					vc-print-log
+C-x v m					vc-merge
+C-x v r					vc-retrieve-tag
+C-x v s					vc-create-tag
+C-x v u					vc-revert
+C-x v v					vc-next-action
+C-x v x					vc-delete-file
+C-x v ~					vc-revision-other-window
+
+C-x w -					fit-window-to-buffer
+C-x w 0					delete-windows-on
+C-x w 2					split-root-window-below
+C-x w 3					split-root-window-right
+C-x w d					toggle-window-dedicated
+C-x w q					quit-window
+C-x w s					window-toggle-side-windows
+
+C-x x f					font-lock-update
+C-x x g					revert-buffer-quick
+C-x x i					insert-buffer
+C-x x n					clone-buffer
+C-x x r					rename-buffer
+C-x x t					toggle-truncate-lines
+C-x x u					rename-uniquely
+
+M-s h .					highlight-symbol-at-point
+M-s h f					hi-lock-find-patterns
+M-s h l					highlight-lines-matching-regexp
+M-s h p					highlight-phrase
+M-s h r					highlight-regexp
+M-s h u					unhighlight-regexp
+M-s h w					hi-lock-write-interactive-patterns
+
+M-s M-.					isearch-forward-thing-at-point
+M-s M-w					eww-search-words
+
+M-g M-g					goto-line
+M-g M-n					next-error
+M-g M-p					previous-error
+
+<f1> 4 i				info-other-window
+<f1> 4 s				help-find-source
+
+<help> 4 i			info-other-window
+<help> 4 s			help-find-source
+
+C-x C-k C-q <		kmacro-quit-counter-less
+C-x C-k C-q =		kmacro-quit-counter-equal
+C-x C-k C-q >		kmacro-quit-counter-greater
+
+C-x C-k C-r l		kmacro-reg-load-counter
+C-x C-k C-r s		kmacro-reg-save-counter
+
+C-x 8 e +				emoji-zoom-increase
+C-x 8 e -				emoji-zoom-decrease
+C-x 8 e 0				emoji-zoom-reset
+C-x 8 e d				emoji-describe
+C-x 8 e e				emoji-insert
+C-x 8 e i				emoji-insert
+C-x 8 e l				emoji-list
+C-x 8 e r				emoji-recent
+C-x 8 e s				emoji-search
+
+C-x a i g				inverse-add-global-abbrev
+C-x a i l				inverse-add-mode-abbrev
+
+C-x r M-w				copy-rectangle-as-kill
+
+C-x t ^ f				tab-detach
+
+C-x v M D				vc-diff-mergebase
+C-x v M L				vc-log-mergebase
+
+C-x v b c				vc-create-branch
+C-x v b l				vc-print-branch-log
+C-x v b s				vc-switch-branch
+
+C-x w ^ f				tear-off-window
+C-x w ^ t				tab-window-detach
+
+C-x C-k C-r a <	kmacro-reg-add-counter-less
+C-x C-k C-r a =	kmacro-reg-add-counter-equal
+C-x C-k C-r a >	kmacro-reg-add-counter-greater
+
+  Function key map translations:
+
+Key             Binding
+
+C-@											C-SPC
+C-M-S-<kp-0>						C-M-S-0
+C-M-S-<kp-1>						C-M-S-1
+C-M-S-<kp-2>						C-M-S-2
+C-M-S-<kp-3>						C-M-S-3
+C-M-S-<kp-4>						C-M-S-4
+C-M-S-<kp-5>						C-M-S-5
+C-M-S-<kp-6>						C-M-S-6
+C-M-S-<kp-7>						C-M-S-7
+C-M-S-<kp-8>						C-M-S-8
+C-M-S-<kp-9>						C-M-S-9
+C-M-S-<kp-add>					C-M-S-+
+C-M-S-<kp-begin>				C-M-S-<begin>
+C-M-S-<kp-decimal>			C-M-S-.
+C-M-S-<kp-delete>				C-M-S-<delete>
+C-M-S-<kp-divide>				C-M-S-/
+C-M-S-<kp-down>					C-M-S-<down>
+C-M-S-<kp-end>					C-M-S-<end>
+C-M-S-<kp-enter>				C-M-S-<enter>
+C-M-S-<kp-home>					C-M-S-<home>
+C-M-S-<kp-insert>				C-M-S-<insert>
+C-M-S-<kp-left>					C-M-S-<left>
+C-M-S-<kp-multiply>			C-M-S-*
+C-M-S-<kp-next>					C-M-S-<next>
+C-M-S-<kp-prior>				C-M-S-<prior>
+C-M-S-<kp-right>				C-M-S-<right>
+C-M-S-<kp-subtract>			C-M-S--
+C-M-S-<kp-up>						C-M-S-<up>
+C-M-<kp-0>							C-M-0
+C-M-<kp-1>							C-M-1
+C-M-<kp-2>							C-M-2
+C-M-<kp-3>							C-M-3
+C-M-<kp-4>							C-M-4
+C-M-<kp-5>							C-M-5
+C-M-<kp-6>							C-M-6
+C-M-<kp-7>							C-M-7
+C-M-<kp-8>							C-M-8
+C-M-<kp-9>							C-M-9
+C-M-<kp-add>						C-M-+
+C-M-<kp-begin>					C-M-<begin>
+C-M-<kp-decimal>				C-M-.
+C-M-<kp-delete>					C-M-<delete>
+C-M-<kp-divide>					C-M-/
+C-M-<kp-down>						C-M-<down>
+C-M-<kp-end>						C-M-<end>
+C-M-<kp-enter>					C-M-<enter>
+C-M-<kp-home>						C-M-<home>
+C-M-<kp-insert>					C-M-<insert>
+C-M-<kp-left>						C-M-<left>
+C-M-<kp-multiply>				C-M-*
+C-M-<kp-next>						C-M-<next>
+C-M-<kp-prior>					C-M-<prior>
+C-M-<kp-right>					C-M-<right>
+C-M-<kp-subtract>				C-M--
+C-M-<kp-up>							C-M-<up>
+C-S-<kp-0>							C-S-0
+C-S-<kp-1>							C-S-1
+C-S-<kp-2>							C-S-2
+C-S-<kp-3>							C-S-3
+C-S-<kp-4>							C-S-4
+C-S-<kp-5>							C-S-5
+C-S-<kp-6>							C-S-6
+C-S-<kp-7>							C-S-7
+C-S-<kp-8>							C-S-8
+C-S-<kp-9>							C-S-9
+C-S-<kp-add>						C-S-+
+C-S-<kp-begin>					C-S-<begin>
+C-S-<kp-decimal>				C-S-.
+C-S-<kp-delete>					C-S-<delete>
+C-S-<kp-divide>					C-S-/
+C-S-<kp-down>						C-S-<down>
+C-S-<kp-end>						C-S-<end>
+C-S-<kp-enter>					C-S-<enter>
+C-S-<kp-home>						C-S-<home>
+C-S-<kp-insert>					C-S-<insert>
+C-S-<kp-left>						C-S-<left>
+C-S-<kp-multiply>				C-S-*
+C-S-<kp-next>						C-S-<next>
+C-S-<kp-prior>					C-S-<prior>
+C-S-<kp-right>					C-S-<right>
+C-S-<kp-subtract>				C-S--
+C-S-<kp-up>							C-S-<up>
+C-<kp-0>								C-0
+C-<kp-1>								C-1
+C-<kp-2>								C-2
+C-<kp-3>								C-3
+C-<kp-4>								C-4
+C-<kp-5>								C-5
+C-<kp-6>								C-6
+C-<kp-7>								C-7
+C-<kp-8>								C-8
+C-<kp-9>								C-9
+C-<kp-add>							C-+
+C-<kp-begin>						C-<begin>
+C-<kp-decimal>					C-.
+C-<kp-delete>						C-<delete>
+C-<kp-divide>						C-/
+C-<kp-down>							C-<down>
+C-<kp-end>							C-<end>
+C-<kp-enter>						C-<enter>
+C-<kp-home>							C-<home>
+C-<kp-insert>						C-<insert>
+C-<kp-left>							C-<left>
+C-<kp-multiply>					C-*
+C-<kp-next>							C-<next>
+C-<kp-prior>						C-<prior>
+C-<kp-right>						C-<right>
+C-<kp-subtract>					C--
+C-<kp-up>								C-<up>
+M-S-<kp-0>							M-S-0
+M-S-<kp-1>							M-S-1
+M-S-<kp-2>							M-S-2
+M-S-<kp-3>							M-S-3
+M-S-<kp-4>							M-S-4
+M-S-<kp-5>							M-S-5
+M-S-<kp-6>							M-S-6
+M-S-<kp-7>							M-S-7
+M-S-<kp-8>							M-S-8
+M-S-<kp-9>							M-S-9
+M-S-<kp-add>						M-S-+
+M-S-<kp-begin>					M-S-<begin>
+M-S-<kp-decimal>				M-S-.
+M-S-<kp-delete>					M-S-<delete>
+M-S-<kp-divide>					M-S-/
+M-S-<kp-down>						M-S-<down>
+M-S-<kp-end>						M-S-<end>
+M-S-<kp-enter>					M-S-<enter>
+M-S-<kp-home>						M-S-<home>
+M-S-<kp-insert>					M-S-<insert>
+M-S-<kp-left>						M-S-<left>
+M-S-<kp-multiply>				M-S-*
+M-S-<kp-next>						M-S-<next>
+M-S-<kp-prior>					M-S-<prior>
+M-S-<kp-right>					M-S-<right>
+M-S-<kp-subtract>				M-S--
+M-S-<kp-up>							M-S-<up>
+M-<backspace>						M-DEL
+M-<clear>								C-M-l
+M-<delete>							M-DEL
+M-<escape>							M-ESC
+M-<kp-0>								M-0
+M-<kp-1>								M-1
+M-<kp-2>								M-2
+M-<kp-3>								M-3
+M-<kp-4>								M-4
+M-<kp-5>								M-5
+M-<kp-6>								M-6
+M-<kp-7>								M-7
+M-<kp-8>								M-8
+M-<kp-9>								M-9
+M-<kp-add>							M-+
+M-<kp-begin>						M-<begin>
+M-<kp-decimal>					M-.
+M-<kp-delete>						M-<delete>
+M-<kp-divide>						M-/
+M-<kp-down>							M-<down>
+M-<kp-end>							M-<end>
+M-<kp-enter>						M-<enter>
+M-<kp-home>							M-<home>
+M-<kp-insert>						M-<insert>
+M-<kp-left>							M-<left>
+M-<kp-multiply>					M-*
+M-<kp-next>							M-<next>
+M-<kp-prior>						M-<prior>
+M-<kp-right>						M-<right>
+M-<kp-subtract>					M--
+M-<kp-up>								M-<up>
+M-<linefeed>						C-M-j
+M-<return>							M-RET
+M-<tab>									C-M-i
+S-<kp-0>								S-0
+S-<kp-1>								S-1
+S-<kp-2>								S-2
+S-<kp-3>								S-3
+S-<kp-4>								S-4
+S-<kp-5>								S-5
+S-<kp-6>								S-6
+S-<kp-7>								S-7
+S-<kp-8>								S-8
+S-<kp-9>								S-9
+S-<kp-add>							S-+
+S-<kp-begin>						S-<begin>
+S-<kp-decimal>					S-.
+S-<kp-delete>						S-<delete>
+S-<kp-divide>						S-/
+S-<kp-down>							S-<down>
+S-<kp-end>							S-<end>
+S-<kp-enter>						S-<enter>
+S-<kp-home>							S-<home>
+S-<kp-insert>						S-<insert>
+S-<kp-left>							S-<left>
+S-<kp-multiply>					S-*
+S-<kp-next>							S-<next>
+S-<kp-prior>						S-<prior>
+S-<kp-right>						S-<right>
+S-<kp-subtract>					S--
+S-<kp-up>								S-<up>
+S-<tab>									<backtab>
+<backspace>							DEL	DELETE
+<clear>									C-l	FORM FEED (FF)
+<delete>								<deletechar>
+<escape>								ESC	ESCAPE
+<kp-0>									0	DIGIT ZERO
+<kp-1>									1	DIGIT ONE
+<kp-2>									2	DIGIT TWO
+<kp-3>									3	DIGIT THREE
+<kp-4>									4	DIGIT FOUR
+<kp-5>									5	DIGIT FIVE
+<kp-6>									6	DIGIT SIX
+<kp-7>									7	DIGIT SEVEN
+<kp-8>									8	DIGIT EIGHT
+<kp-9>									9	DIGIT NINE
+<kp-add>								+	PLUS SIGN
+<kp-begin>							<begin>
+<kp-decimal>						.	FULL STOP
+<kp-delete>							<deletechar>
+<kp-divide>							/	SOLIDUS
+<kp-down>								<down>
+<kp-end>								<end>
+<kp-enter>							RET	CARRIAGE RETURN (CR)
+<kp-equal>							=	EQUALS SIGN
+<kp-home>								<home>
+<kp-insert>							<insert>
+<kp-left>								<left>
+<kp-multiply>						*	ASTERISK
+<kp-next>								<next>
+<kp-prior>							<prior>
+<kp-right>							<right>
+<kp-separator>					,	COMMA
+<kp-space>							SPC	SPACE
+<kp-subtract>						-	HYPHEN-MINUS
+<kp-tab>								TAB	CHARACTER TABULATION
+<kp-up>									<up>
+<linefeed>							C-j	LINE FEED (LF)
+<return>								RET	CARRIAGE RETURN (CR)
+<tab>										TAB	CHARACTER TABULATION
+
+<right-fringe> <mouse-1>				mouse--strip-first-event
+<right-fringe> <mouse-2>				mouse--strip-first-event
+<right-fringe> <mouse-3>				mouse--strip-first-event
+
+<left-fringe> <mouse-1>	mouse--strip-first-event
+<left-fringe> <mouse-2>	mouse--strip-first-event
+<left-fringe> <mouse-3>	mouse--strip-first-event
+
+C-x @ S					event-apply-shift-modifier
+C-x @ a					event-apply-alt-modifier
+C-x @ c					event-apply-control-modifier
+C-x @ h					event-apply-hyper-modifier
+C-x @ m					event-apply-meta-modifier
+C-x @ s					event-apply-super-modifier
+
+[back]

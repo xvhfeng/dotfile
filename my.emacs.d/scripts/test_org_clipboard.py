@@ -47,6 +47,24 @@ class ClipboardTests(unittest.TestCase):
         self.assertIn("前", result["parts"][0]["value"])
         self.assertIn("后", result["parts"][-1]["value"])
 
+    def test_linked_html_image_preserves_order_without_broken_link(self):
+        image = base64.b64encode(b"image").decode()
+        result = clipboard.html_parts(
+            f'<p>前<a href="https://example.com/page"><img src="data:image/png;base64,{image}"></a>'
+            f'中<img src="data:image/png;base64,{image}">后</p>')
+        self.assertEqual([part["type"] for part in result["parts"]], ["text", "image", "text", "image", "text"])
+        self.assertIn("前", result["parts"][0]["value"])
+        self.assertIn("中", result["parts"][2]["value"])
+        self.assertNotIn("example.com/page", "".join(part["value"] for part in result["parts"] if part["type"] == "text"))
+
+    def test_linked_html_image_with_label_text_keeps_text_and_image(self):
+        image = base64.b64encode(b"image").decode()
+        result = clipboard.html_parts(
+            f'<a href="https://example.com/page">说明 <img src="data:image/png;base64,{image}"> 后文</a>')
+        self.assertEqual([part["type"] for part in result["parts"]], ["text", "image", "text"])
+        self.assertIn("说明", result["parts"][0]["value"])
+        self.assertIn("后文", result["parts"][2]["value"])
+
     def test_remote_image_is_downloaded_in_order(self):
         with patch.object(clipboard, "download_image", return_value=b"image") as download:
             result = clipboard.html_parts('<p>前<img src="https://example.com/image.png">后</p>')

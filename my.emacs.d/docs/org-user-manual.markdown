@@ -15,6 +15,7 @@
 | 项目 | 处理 | 用途 |
 |---|---|---|
 | `org-ql` | Straight 安装，命令按需加载 | 跨文件查询任务和文档条目 |
+| `org-super-agenda` | Straight 安装，首次打开分组视图时加载 | 将日程按日期与紧急程度分组，将 TODO 按现有状态分组 |
 | `org-appear` | Straight 安装，仅在 Org buffer 启用 | 编辑时显示光标所在处被隐藏的链接、强调标记 |
 | `org-download` | Straight 安装，仅用于 Org buffer | 插入截图、剪贴板图片、图片地址 |
 | `ox-epub` | Straight 安装，在 Org 导出入口加载 | EPUB 导出 |
@@ -23,7 +24,7 @@
 | Org HTML/LaTeX 导出 | 内置 | HTML 与 PDF；PDF 还需本机 LaTeX |
 | Emacs Calendar | 内置 | 月历网格和日期选择 |
 
-本阶段不安装 `org-roam`、`denote`、`org-super-agenda`、`org-rifle`、`ox-hugo`、`org-re-reveal`、`ob-async`、`org-anki` 或 `anki-editor`。现有 Capture 和 Agenda 可以覆盖当前日程与文档需求；知识库、Hugo 网站、幻灯片和 Anki 工作流出现明确需求后再评估。
+本阶段不安装 `org-roam`、`denote`、`org-rifle`、`ox-hugo`、`org-re-reveal`、`ob-async`、`org-anki` 或 `anki-editor`。知识库、Hugo 网站、幻灯片和 Anki 工作流出现明确需求后再评估。
 
 ### 2.2 文件与目录
 
@@ -39,23 +40,23 @@ Agenda 沿用现有根目录文件范围，`docs/` 子目录不纳入默认 Agen
 
 ### 2.3 完整 Org 工作台
 
-`C-d → x` 打开 Org 的二级 Transient 工作台。各组再进入子菜单，所有命令使用中文说明，列宽与现有工作台对齐。`ESC` 退出，`BS` 返回上级，遵循现有菜单习惯。
+`H-n` 打开独立的 Org Transient 工作台。各组再进入子菜单，所有命令使用中文说明，列宽与现有工作台对齐。`ESC` 退出，`BS` 返回上级，遵循现有菜单习惯。
 
 | 入口 | 组 | 子键与工作 |
 |---|---|---|
-| `C-d x a` | 日程与 TODO | `d` 日视图、`w` 周视图、`m` 月视图、`c` 月历网格、`g` 月历所选日期的 Agenda、`t` TODO 列表、`r` 刷新提醒 |
-| `C-d x c` | Capture | `i` 收件箱、`t` TODO、`n` 笔记、`j` 日志；复用现有模板 |
-| `C-d x s` | 标题与结构 | `n` 同级标题、`c` 子标题、`t` TODO 标题、`p/d` 提升/降低层级、`u/j` 上移/下移子树、`f` 折叠当前标题、`v` 切换全文显示、`a` 归档、`k` 剪切 |
-| `C-d x d` | 文档与导出 | `n` 新建带元数据的 Org 文档、`o` 打开文档、`e` 导出菜单、`h` HTML、`p` PDF、`u` EPUB |
-| `C-d x q` | 查找 | `h` 当前文档标题、`q` 跨文件查询 |
-| `C-d x i` | 图片 | `c` 剪贴板图片、`s` 截图、`y` 图片地址 |
-| `C-d x k` | 计时 | `i` 开始、`o` 结束、`g` 跳转到计时任务、`c` 取消 |
+| `H-n a` | 日程与 TODO | `d` 日视图、`w` 周视图、`m` 月视图、`c` 月历网格、`g` 月历所选日期的 Agenda、`t` TODO 列表、`s` 分组日程、`u` 分组 TODO、`r` 刷新提醒 |
+| `H-n c` | Capture | `i` 收件箱、`t` TODO、`n` 笔记、`j` 日志；复用现有模板 |
+| `H-n s` | 标题与结构 | `n` 同级标题、`c` 子标题、`t` TODO 标题、`p/d` 提升/降低层级、`u/j` 上移/下移子树、`f` 折叠当前标题、`v` 切换全文显示、`a` 归档、`k` 剪切 |
+| `H-n d` | 文档与导出 | `n` 新建带元数据的 Org 文档、`o` 打开文档、`e` 导出菜单、`h` HTML、`p` PDF、`u` EPUB |
+| `H-n q` | 查找 | `h` 当前文档标题、`q` 跨文件查询 |
+| `H-n i` | 图片 | `c` 剪贴板图片、`s` 截图、`y` 图片地址 |
+| `H-n k` | 计时 | `i` 开始、`o` 结束、`g` 跳转到计时任务、`c` 取消 |
 
 菜单中的 Org 编辑与导出项仅在适用的 Org buffer 中执行；其他位置显示明确提示。工作台在 Scratch 中仍能打开，延迟加载的命令须有可靠 autoload。
 
 ### 2.4 日、周、月与提醒
 
-日/周/月 Agenda 从任意 buffer 打开，分别从今天、本周一、本月一日开始，不修改现有默认 10 天 Agenda。月 Agenda 是按日期排列的事项列表；月历网格由 Emacs Calendar 提供。月历选定日期后，使用 `org-calendar-goto-agenda` 打开该日安排。
+日/周/月 Agenda 从任意 buffer 打开，分别从今天、本周一、本月一日开始，不修改现有默认 10 天 Agenda。月 Agenda 是按日期排列的事项列表；月历网格由 Emacs Calendar 提供。月历选定日期后，使用 `org-calendar-goto-agenda` 打开该日安排。分组日程使用现有默认 10 天范围，按逾期截止、今日截止、定时事项、今日计划、逾期计划、等待或暂停、其他事项显示；分组 TODO 按 `STRT / PROJ / TODO / WAIT / HOLD / IDEA` 显示。分组只改变展示，普通 Agenda 和 TODO 列表仍使用原来的布局。
 
 Agenda 中保留现有 `t` 改 TODO、`s` 设计划、`d` 设截止、`q` 改标签、`r` 移动条目、`RET` 打开原文、`C-SPC` 预览。尤其不能把 `d` 改为日视图，因为当前用户配置已把它用于截止日期。日/周/月入口放在 Org 工作台和新的 `C-c n v` 前缀中。
 
@@ -71,7 +72,7 @@ Agenda 中保留现有 `t` 改 TODO、`s` 设计划、`d` 设截止、`q` 改标
 
 1. 先为新增行为写最小回归检查，再添加配置。
 2. 验证 Straight 在新环境能自动取得插件，且启动不出现 `Cannot load`、宏展开或过期字节码问题。
-3. 验证 `C-d x`、各级 Transient、General 和 Which-Key 中文说明；保留既有 `C-d l/g` 与 `C-c n` 行为。
+3. 验证 `H-n`、各级 Transient、General 和 Which-Key 中文说明；保留既有 `C-d l/g` 与 `C-c n` 行为。
 4. 从 Scratch 打开工作台；在 Org buffer、Agenda、Calendar 中分别验证适用命令。
 5. 验证日/周/月与月历选日期、Agenda 内任务编辑、提醒刷新、图片插入，以及 HTML/PDF/EPUB 实际导出。
 6. 执行 `git diff --check`、Elisp 批处理加载/编译和受影响模块测试；报告实际结果与剩余依赖。
@@ -98,7 +99,7 @@ Agenda 中保留现有 `t` 改 TODO、`s` 设计划、`d` 设截止、`q` 改标
 | `C-d` | 现有 | `my/workbench` | 打开个人工作台 |
 | `C-d l` | 现有 | `org-capture` | 快速捕获 |
 | `C-d g` | 现有 | `org-agenda` | 查看默认 Agenda |
-| `C-d x` | 新增 | Org Transient 工作台 | 进入全部 Org 菜单 |
+| `H-n` | 新增 | Org Transient 工作台 | 进入全部 Org 菜单 |
 | `C-c n a` | 现有 | `org-agenda` | 查看默认 Agenda |
 | `C-c n b` | 现有 | `org-switchb` | 切换 Org buffer |
 | `C-c n c` | 现有 | `org-capture` | 选择 Capture 模板 |
@@ -109,13 +110,15 @@ Agenda 中保留现有 `t` 改 TODO、`s` 设计划、`d` 设截止、`q` 改标
 | `C-c n d` | 新增 | `my/org-create-document` | 在 `~/org/docs/` 新建带导出元数据的文档 |
 | `C-c n v d/w/m` | 新增 | 日/周/月 Agenda 命令 | 按对应时间跨度查看安排 |
 | `C-c n v c` | 新增 | `calendar` | 打开月历网格 |
+| `C-c n v s` | 新增 | `my/org-super-agenda-view` | 打开分组日程 |
+| `C-c n v u` | 新增 | `my/org-super-todo-view` | 按 TODO 状态分组 |
 | `C-c n q` | 新增 | `org-ql-search` | 跨 Org 文件查询 |
 | `C-c n h` | 新增 | `consult-org-heading` | 定位当前文档标题 |
 | `C-c n r` | 新增 | `org-agenda-to-appt` 包装命令 | 刷新提醒 |
 | `C-c n i` | 新增 | `org-download-clipboard` | 插入剪贴板图片 |
 | `C-c n p` | 新增 | `org-download-screenshot` | 截图并插入 |
 
-`C-d x` 的所有后续按键见 2.3 节。工作台的 `C-d x c i/t/n/j` 与直接 Capture 后选 `i/t/n/j` 使用同一模板。
+`H-n` 的所有后续按键见 2.3 节。工作台的 `H-n c i/t/n/j` 与直接 Capture 后选 `i/t/n/j` 使用同一模板。
 
 ### 3.3 标题、层级、移动、折叠
 
@@ -171,12 +174,14 @@ DEADLINE: <2026-11-27 Fri>
 | 键位 | 状态 | 命令/入口 | 能完成的工作 |
 |---|---|---|---|
 | `C-d g` / `C-c n a` | 现有 | `org-agenda` | 打开现有默认 Agenda |
-| `C-d x a d/w/m` | 新增 | 指定跨度的 `org-agenda-list` | 打开日/周/月 Agenda |
+| `H-n a d/w/m` | 新增 | 指定跨度的 `org-agenda-list` | 打开日/周/月 Agenda |
 | `C-c n v d/w/m` | 新增 | 同上 | 无需打开工作台切换视图 |
-| `C-d x a c` / `C-c n v c` | 新增 | `calendar` | 查看月历网格 |
-| `C-d x a g` | 新增 | `org-calendar-goto-agenda` | 从月历当前日期打开 Agenda |
-| `C-d x a t` | 新增 | `org-todo-list` | 查看全部 TODO |
-| `C-d x a r` / `C-c n r` | 新增 | 提醒刷新命令 | 重新读取预约 |
+| `H-n a c` / `C-c n v c` | 新增 | `calendar` | 查看月历网格 |
+| `H-n a g` | 新增 | `org-calendar-goto-agenda` | 从月历当前日期打开 Agenda |
+| `H-n a t` | 新增 | `org-todo-list` | 查看全部 TODO |
+| `H-n a s` / `C-c n v s` | 新增 | `my/org-super-agenda-view` | 按日期与紧急程度分组查看日程 |
+| `H-n a u` / `C-c n v u` | 新增 | `my/org-super-todo-view` | 按现有 TODO 状态分组查看全部任务 |
+| `H-n a r` / `C-c n r` | 新增 | 提醒刷新命令 | 重新读取预约 |
 
 月 Agenda 是整月事项**列表**，月历是日期**网格**。在日历中选中日期后可进入当天 Agenda。带具体时刻的事项才能作为预约提醒；提醒在 Emacs 运行期间显示。
 
@@ -204,17 +209,17 @@ DEADLINE: <2026-11-27 Fri>
 
 | 键位 | 状态 | 命令/入口 | 能完成的工作 |
 |---|---|---|---|
-| `C-d x d n` / `C-c n d` | 新增 | `my/org-create-document` | 新建带 EPUB 元数据的文档 |
-| `C-d x d o` | 新增 | Org 文档选择命令 | 打开 `~/org/` 下的文档 |
-| `C-c n h` / `C-d x q h` | 新增 | `consult-org-heading` | 跳转当前文档标题 |
-| `C-c n q` / `C-d x q q` | 新增 | `org-ql-search` | 按 TODO、标签、时间等跨文件筛选 |
-| `C-c n i` / `C-d x i c` | 新增 | `org-download-clipboard` | 插入剪贴板图片 |
-| `C-c n p` / `C-d x i s` | 新增 | `org-download-screenshot` | 截图并插入 |
-| `C-d x i y` | 新增 | `org-download-yank` | 从图片地址插入 |
+| `H-n d n` / `C-c n d` | 新增 | `my/org-create-document` | 新建带 EPUB 元数据的文档 |
+| `H-n d o` | 新增 | Org 文档选择命令 | 打开 `~/org/` 下的文档 |
+| `C-c n h` / `H-n q h` | 新增 | `consult-org-heading` | 跳转当前文档标题 |
+| `C-c n q` / `H-n q q` | 新增 | `org-ql-search` | 按 TODO、标签、时间等跨文件筛选 |
+| `C-c n i` / `H-n i c` | 新增 | `org-download-clipboard` | 插入剪贴板图片 |
+| `C-c n p` / `H-n i s` | 新增 | `org-download-screenshot` | 截图并插入 |
+| `H-n i y` | 新增 | `org-download-yank` | 从图片地址插入 |
 | `C-c C-e` | Org 原生 | `org-export-dispatch` | 打开导出选择器 |
 | `C-c n e` | 现有 | `org-export-dispatch` | 打开同一导出选择器 |
-| `C-d x d e` | 新增 | `org-export-dispatch` | 从工作台选择格式 |
-| `C-d x d h/p/u` | 新增 | HTML/PDF/EPUB 导出命令 | 直接导出相应格式 |
+| `H-n d e` | 新增 | `org-export-dispatch` | 从工作台选择格式 |
+| `H-n d h/p/u` | 新增 | HTML/PDF/EPUB 导出命令 | 直接导出相应格式 |
 
 导出 HTML 使用 Org 内置后端；PDF 使用 Homebrew 的 Tectonic，中文文档模板加载 `ctex`；EPUB 使用 `ox-epub` 和系统自带的 `zip`。含图片、数学公式和特殊字体的文档仍应分别检查导出结果。
 
@@ -222,16 +227,17 @@ DEADLINE: <2026-11-27 Fri>
 
 | 键位 | 状态 | 命令 | 能完成的工作 |
 |---|---|---|---|
-| `C-c n k i` / `C-d x k i` | 现有 / 新增 | `org-clock-in` | 开始当前任务计时 |
-| `C-c n k o` / `C-d x k o` | 现有 / 新增 | `org-clock-out` | 结束计时 |
-| `C-c n k g` / `C-d x k g` | 现有 / 新增 | `org-clock-goto` | 跳转到正在计时的任务 |
-| `C-c n k c` / `C-d x k c` | 现有 / 新增 | `org-clock-cancel` | 取消计时 |
+| `C-c n k i` / `H-n k i` | 现有 / 新增 | `org-clock-in` | 开始当前任务计时 |
+| `C-c n k o` / `H-n k o` | 现有 / 新增 | `org-clock-out` | 结束计时 |
+| `C-c n k g` / `H-n k g` | 现有 / 新增 | `org-clock-goto` | 跳转到正在计时的任务 |
+| `C-c n k c` / `H-n k c` | 现有 / 新增 | `org-clock-cancel` | 取消计时 |
 
 ## 4. 参考资料
 
 - [Org 官方手册：日程与提醒](https://orgmode.org/manual/Weekly_002fdaily-agenda.html)
 - [Org 官方手册：导出](https://orgmode.org/manual/Exporting.html)
 - [org-ql](https://github.com/alphapapa/org-ql)
+- [org-super-agenda](https://github.com/alphapapa/org-super-agenda)
 - [org-appear](https://github.com/awth13/org-appear)
 - [org-download](https://github.com/abo-abo/org-download)
 - [ox-epub](https://github.com/ofosos/ox-epub)
