@@ -9,22 +9,31 @@
   (expand-file-name "scripts/org_clipboard.py" user-emacs-directory)
   "Clipboard reader shipped with this configuration.")
 
+(defun my/org-clipboard--python ()
+  "Find a Python 3 executable that works outside the Emacs config directory."
+  (or (cl-find-if #'file-executable-p
+                  (if (eq system-type 'darwin)
+                      '("/opt/homebrew/bin/python3" "/usr/local/bin/python3"
+                        "/usr/bin/python3")
+                    '("/usr/bin/python3")))
+      (executable-find "python3")
+      (user-error "需要 python3；安装命令见 my.emacs.d/readme")))
+
 (defun my/org-clipboard--read (&optional image-url)
   "Read clipboard or IMAGE-URL and return its JSON representation."
-  (unless (executable-find "python3")
-    (user-error "需要 python3；安装命令见 my.emacs.d/readme"))
-  (let ((errors (make-temp-file "org-clipboard-errors-")))
+  (let ((python (my/org-clipboard--python))
+        (errors (make-temp-file "org-clipboard-errors-")))
     (unwind-protect
         (with-temp-buffer
           (let ((status (if image-url
                             (progn
                               (insert image-url)
                               (prog1 (call-process-region
-                                      (point-min) (point-max) "python3" t
+                                      (point-min) (point-max) python t
                                       (list t errors) nil my/org-clipboard--script
                                       "--image-url")
                                 (goto-char (point-min))))
-                          (process-file "python3" nil (list t errors) nil
+                          (process-file python nil (list t errors) nil
                                         my/org-clipboard--script))))
             (unless (equal status 0)
               (user-error "%s" (string-trim

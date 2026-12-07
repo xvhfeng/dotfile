@@ -131,6 +131,16 @@ def html_parts(value):
         raise ClipboardError("HTML 转换需要 pandoc；安装命令见 my.emacs.d/readme")
     converted = run(["pandoc", "--from=html", "--to=org", "--wrap=none"],
                     "".join(parser.output).encode()).decode("utf-8")
+    # Org cannot nest a linked image inside a link. Pandoc emits a link whose
+    # label contains the image target and zero-width spaces. Keep the label's
+    # text and image, then normalize the image target before splitting parts.
+    linked_image = re.compile(
+        r"\[\[[^\[\]\n]+\]\[(?P<label>(?:(?!\]\]).)*?"
+        r"ORGCLIPIMAGE\d{8}\.png(?:(?!\]\]).)*)\]\]", re.S)
+    converted = linked_image.sub(lambda match: match.group("label"), converted)
+    converted = re.sub(
+        r"(\[\[(?:file:)?ORGCLIPIMAGE\d{8}\.png\])"
+        r"[\u200b\u200c\u200d\ufeff]+\]", r"\1]", converted)
     pattern = re.compile(r"\[\[(?:file:)?ORGCLIPIMAGE(\d{8})\.png\](?:\[[^]]*\])?\]")
     parts, end, found = [], 0, []
     for match in pattern.finditer(converted):
