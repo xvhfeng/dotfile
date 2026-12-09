@@ -27,6 +27,7 @@
   (keymap-set transient-base-map key #'transient-quit-one))
 
 (declare-function hydra-window-resize/body "init-window" ())
+(autoload 'my/eglot-find-implementation "init-lsp" nil t)
 
 ;; 独立启动本文件时也保留 C-c 用户前缀；正常启动时该变量已由
 ;; init-keybindings.el 指向同一个 Emacs 原生 keymap。
@@ -411,6 +412,7 @@ SINGLE 非空时继续保持 Ibuffer 原有的只保留一个窗口语义。"
   "打开基于 Eglot/Xref 的代码跳转与文档菜单。"
   [["   Xref 跳转"
     ("d" "跳转到定义" xref-find-definitions)
+    ("i" "跳转到实现" my/eglot-find-implementation)
     ("r" "查找引用" xref-find-references)]
    ["   历史与文档"
     ("b" "返回跳转位置" xref-go-back)

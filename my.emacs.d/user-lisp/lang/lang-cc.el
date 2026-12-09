@@ -139,17 +139,16 @@
 
 ;; 返回启动 clangd 使用的命令行参数列表，供 Eglot 创建 C/C++ 语言服务器进程。
 (defun my-clangd-args (_interactive)
-  (let ((proj (project-current)))
-    `(,my/clangd-executable
-      "--clang-tidy"
-      "--limit-results=15"
-      "--header-insertion=never"
-      "--background-index"
-      "--pch-storage=memory"
-      ,@(when (not (string-empty-p my-clangd--query-driver))
-          (list (concat "--query-driver=" my-clangd--query-driver)))
-      ,(concat "--compile-commands-dir="
-               (expand-file-name (if proj (project-root proj) default-directory))))))
+  ;; 不强制使用 project.el 的项目根：单个 Git 仓库可能包含多个独立
+  ;; 子项目。让 clangd 从当前文件向上查找各自的编译数据库。
+  `(,my/clangd-executable
+    "--clang-tidy"
+    "--limit-results=15"
+    "--header-insertion=never"
+    "--background-index"
+    "--pch-storage=memory"
+    ,@(when (not (string-empty-p my-clangd--query-driver))
+        (list (concat "--query-driver=" my-clangd--query-driver)))))
 
 (use-package cc-mode
   :straight nil

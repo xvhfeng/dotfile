@@ -502,6 +502,17 @@ Emacs may find an asdf shim without having the `asdf' command in its PATH."
 ;; ============================================================================
 ;; 5. 配合 General.el 集中绑定 Leader 键
 ;; ============================================================================
+(defun my/eglot-find-implementation ()
+  "跳转到光标处符号的实现，并在语言服务不可用时提示原因。"
+  (interactive)
+  (require 'eglot)
+  (unless (eglot-managed-p)
+    (user-error "当前缓冲区未连接 Eglot 语言服务器"))
+  (unless (eglot-server-capable :implementationProvider)
+    (user-error "当前语言服务器不支持跳转到实现"))
+  ;; Eglot 使用 Xref 展示多个结果，并在没有结果时给出自身的提示。
+  (call-interactively #'eglot-find-implementation))
+
 (with-eval-after-load 'general
   ;; M-j 手动触发当前 Buffer 的 CAPF：Eglot 已连接时优先使用语言服务器，
   ;; 否则沿用该模式已有的补全源。复用高优先级 map，避免 major-mode 抢键。
@@ -526,6 +537,7 @@ Emacs may find an asdf shim without having the `asdf' command in its PATH."
 
     ;; 代码跳转集中到 Code navigation 子菜单，给 Diagnostics 留出独立命名空间。
     "c g d" '("跳转到定义" . xref-find-definitions)
+    "c g i" '("跳转到实现" . my/eglot-find-implementation)
     "c g r" '("查找引用" . xref-find-references)
     "c g b" '("返回跳转位置" . xref-go-back)
     "c g f" '("前进跳转位置" . xref-go-forward)
@@ -543,8 +555,8 @@ Emacs may find an asdf shim without having the `asdf' command in its PATH."
 ;; ---------------------------------------------------------------------------
 ;; - M-j 手动触发代码补全；Eglot 已连接时使用语言服务器候选。
 ;; - Eglot 为 lang/ 中配置的语言提供补全、跳转、重命名、格式化和 Flymake 诊断。
-;; - `C-c c a/r/f/q'：代码动作、重命名、格式化、停止 LSP；`C-c c g d/r/b/f/h'：
-;;   定义/引用/后退/前进/文档。
+;; - `C-c c a/r/f/q'：代码动作、重命名、格式化、停止 LSP；`C-c c g d/i/r/b/f/h'：
+;;   定义/实现/引用/后退/前进/文档。
 ;; - `C-c o i/I' 搜索当前/全部 Buffer 的符号；`C-c o t' 打开 Imenu List 大纲。
 ;; - Treemacs 只负责文件树，不再承载代码大纲。
 ;; - `C-c o u/d/h/l' 在 zoutline 中到父级/下一标题/折叠/展开；`C-c d t' 开关文件树。
