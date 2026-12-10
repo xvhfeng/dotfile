@@ -1,186 +1,73 @@
-;;; init-multiple-cursors.el --- Multiple Cursors Hydra workbench -*- lexical-binding: t; -*-
+;;; init-mc-hydra.el -*- lexical-binding: t; -*-
 
-(use-package multiple-cursors :straight t :demand t)
-(use-package hydra :straight t :demand t)
+(use-package multiple-cursors
+  :ensure t
+  :defer t
+  :bind (;; 鼠标点击直接添加光标（鼠标事件无法作为 Hydra 键盘菜单项，直接全局绑定）
+         ("C-S-<mouse-1>" . mc/add-cursor-on-click)))
 
-(defun mc/unmark-current-like-this ()
-  "Unmark the current cursor, keeping the nearest other cursor active."
-  (interactive)
-  (let ((cursor (car (sort (mc/all-fake-cursors)
-                           (lambda (a b)
-                             (< (abs (- (marker-position (overlay-get a 'point)) (point)))
-                                (abs (- (marker-position (overlay-get b 'point)) (point)))))))))
-    (unless cursor
-      (user-error "No other cursor to keep"))
-    (mc/pop-state-from-overlay cursor)
-    (mc/maybe-multiple-cursors-mode)))
+(use-package hydra
+  :ensure t
+  :after multiple-cursors
+  :config
+  (defhydra hydra-multiple-cursors (:hint nil)
+    "
+ 向下/向上标记^            ^光标微调与跳转^          ^批量/区域/函数内^          ^特殊工具与对齐^
+----------------------------------------------------------------------------------------------------
+ _n_: 下一匹配             _u_: 取消最下光标         _a_: 全文匹配               _SPC_: 矩形选区锚点
+ _w_: 下一词(选词)         _U_: 取消最上光标         _W_: 全文全词               _t_: SGML/HTML标签对
+ _s_: 下一符号(选符)       _j_: 跳过并选下一         _S_: 全文全符号             _0_: 插入递增数字
+ _M-w_: 下一全词           _k_: 跳过并选上一         _d_: 函数内匹配             _A_: 插入递增字母
+ _M-s_: 下一全符号         _m_: 标记栈跳转(pop)      _D_: 函数内全词             _o_: 区域字母排序
+ _p_: 上一匹配             _e_: 方向键扩展模式       _C-d_: 函数内全符号         _R_: 区域顺序反转
+ _P_: 上一词(选词)         ^ ^                       _r_: 区域内搜索             _|_: 指定字符垂直对齐
+ _M-p_: 上一符号(选符)     ^ ^                       _l_: 区域每行               _\\_: 空格垂直对齐
+ _C-w_: 上一全词           ^ ^                       _^_: 区域每行行首           _q_: 退出面板
+ _C-s_: 上一全符号         ^ ^                       _$_: 区域每行行尾
+"
+    ;; 1. Mark one more occurrence（向下 / 向上逐个添加）
+    ("n"   mc/mark-next-like-this)
+    ("w"   mc/mark-next-like-this-word)
+    ("s"   mc/mark-next-like-this-symbol)
+    ("M-w" mc/mark-next-word-like-this)
+    ("M-s" mc/mark-next-symbol-like-this)
+    ("p"   mc/mark-previous-like-this)
+    ("P"   mc/mark-previous-like-this-word)
+    ("M-p" mc/mark-previous-like-this-symbol)
+    ("C-w" mc/mark-previous-word-like-this)
+    ("C-s" mc/mark-previous-symbol-like-this)
 
-(defvar-local my/multiple-cursors-collected-positions nil
-  "Marker and highlight-overlay pairs for keyboard multi-cursor editing.")
+    ;; 2. Juggle around with the current cursors（微调、跳过与导航）
+    ("u"   mc/unmark-next-like-this)
+    ("U"   mc/unmark-previous-like-this)
+    ("j"   mc/skip-to-next-like-this)
+    ("k"   mc/skip-to-previous-like-this)
+    ("m"   mc/mark-pop)
+    ("e"   mc/mark-more-like-this-extended :exit t)
 
-(defface my/multiple-cursors-collected-position-face
-  '((t :background "yellow" :foreground "black" :weight bold))
-  "Highly visible face for a position collected before multi-cursor editing.")
+    ;; 3. Mark many occurrences（批量标记：全文 / defun / 选区行）
+    ("a"   mc/mark-all-like-this :exit t)
+    ("W"   mc/mark-all-words-like-this :exit t)
+    ("S"   mc/mark-all-symbols-like-this :exit t)
+    ("d"   mc/mark-all-like-this-in-defun :exit t)
+    ("D"   mc/mark-all-words-like-this-in-defun :exit t)
+    ("C-d" mc/mark-all-symbols-like-this-in-defun :exit t)
+    ("r"   mc/mark-all-in-region :exit t)
+    ("l"   mc/edit-lines :exit t)
+    ("^"   mc/edit-beginnings-of-lines :exit t)
+    ("$"   mc/edit-ends-of-lines :exit t)
 
-(defun my/multiple-cursors-clear-collected-positions ()
-  "Discard all positions collected for keyboard multi-cursor editing."
-  (interactive)
-  (mapc (lambda (entry)
-          (set-marker (car entry) nil)
-          (delete-overlay (cdr entry)))
-        my/multiple-cursors-collected-positions)
-  (setq my/multiple-cursors-collected-positions nil)
-  (message "已清空多光标定位点"))
+    ;; 4. Special（特殊编辑、排序与对齐）
+    ("SPC" set-rectangular-region-anchor :exit t)
+    ("t"   mc/mark-sgml-tag-pair :exit t)
+    ("0"   mc/insert-numbers :exit t)
+    ("A"   mc/insert-letters :exit t)
+    ("o"   mc/sort-regions :exit t)
+    ("R"   mc/reverse-regions :exit t)
+    ("|"   mc/vertical-align :exit t)
+    ("\\"  mc/vertical-align-with-space :exit t)
 
-(defun my/multiple-cursors-collect-position ()
-  "Collect point as an arbitrary, bare cursor location without editing yet."
-  (interactive)
-  (if (member (point)
-              (mapcar (lambda (entry) (marker-position (car entry)))
-                      my/multiple-cursors-collected-positions))
-      (message "当前位置已在多光标定位点中")
-    (let* ((marker (copy-marker (point)))
-           (overlay (make-overlay (point) (min (1+ (point)) (point-max)))))
-      (overlay-put overlay 'face 'my/multiple-cursors-collected-position-face)
-      (when (= (point) (point-max))
-        (overlay-put overlay 'before-string
-                     (propertize "●" 'face
-                                 'my/multiple-cursors-collected-position-face)))
-      (push (cons marker overlay) my/multiple-cursors-collected-positions))
-    (message "已收集 %d 个多光标定位点"
-             (length my/multiple-cursors-collected-positions))))
+    ;; 退出 Hydra 面板
+    ("q"   nil))
 
-(defun my/multiple-cursors-cancel-collected-position ()
-  "Remove the collected position at point."
-  (interactive)
-  (let (entry)
-    (dolist (candidate my/multiple-cursors-collected-positions)
-      (when (= (point) (marker-position (car candidate)))
-        (setq entry candidate)))
-    (unless entry
-      (user-error "当前位置没有待收集的多光标定位点"))
-    (setq my/multiple-cursors-collected-positions
-          (delq entry my/multiple-cursors-collected-positions))
-    (set-marker (car entry) nil)
-    (delete-overlay (cdr entry))
-    (message "已取消当前位置，剩余 %d 个定位点"
-             (length my/multiple-cursors-collected-positions))))
-
-(defun my/multiple-cursors-start-collected-positions ()
-  "Turn collected positions into bare Multiple Cursors for synchronized edits."
-  (interactive)
-  (let ((markers (sort (seq-filter #'marker-position
-                                   (mapcar #'car
-                                           my/multiple-cursors-collected-positions))
-                       (lambda (a b)
-                         (< (marker-position a) (marker-position b))))))
-    (unless (> (length markers) 1)
-      (user-error "请先用 x a 收集至少两个定位点"))
-    (mc/remove-fake-cursors)
-    (deactivate-mark)
-    (goto-char (marker-position (car markers)))
-    (dolist (marker (cdr markers))
-      (save-excursion
-        (goto-char (marker-position marker))
-        (mc/create-fake-cursor-at-point)))
-    (my/multiple-cursors-clear-collected-positions)
-    (multiple-cursors-mode 1)))
-
-
-(defhydra my/multiple-cursors-workbench (:hint nil :color red :foreign-keys run)
-  "
-常用: _n_ 下一个  _w_ 匹配单词  _s_ 匹配符号  _m_ 完整单词  _y_ 完整符号
-      _N_ 上一个  _W_ 上词  _S_ 上符号  _M_ 上完整词  _Y_ 上完整符号  _k_ 取消当前
-批量: _a a_ 全部  _a d_ 智能全部  _a w_ 全词  _a s_ 全符号  _a r_ 区域  _a f_ 函数
-编辑: _e l_ 按行  _e b_ 行首  _e e_ 行尾  _i n_ 数字  _i l_ 字母
-定位: _x a_ 收集并高亮当前位置  _x d_ 取消当前位置  _x s_ 开始多点编辑  _x c_ 清空定位点
-跳过: _q n_ 跳过下个  _q p_ 跳过上个  _t t_ 标签对  _r c_ 矩形锚点
-整理: _o s_ 排序  _o r_ 反转  _o v_ 垂直对齐  _o w_ 空格对齐
-退出: 直接输入开始同步编辑；_ESC_ 退出菜单，_C-g_ 结束多光标"
-  ("n" mc/mark-next-like-this)
-  ("w" mc/mark-next-like-this-word)
-  ("s" mc/mark-next-like-this-symbol)
-  ("m" mc/mark-next-word-like-this)
-  ("y" mc/mark-next-symbol-like-this)
-  ("N" mc/mark-previous-like-this)
-  ("W" mc/mark-previous-like-this-word)
-  ("S" mc/mark-previous-like-this-symbol)
-  ("M" mc/mark-previous-word-like-this)
-  ("Y" mc/mark-previous-symbol-like-this)
-  ("k" mc/unmark-current-like-this)
-  ("a a" mc/mark-all-like-this)
-  ("a d" mc/mark-all-dwim)
-  ("a w" mc/mark-all-words-like-this)
-  ("a s" mc/mark-all-symbols-like-this)
-  ("a r" mc/mark-all-in-region)
-  ("a f" mc/mark-all-like-this-in-defun)
-  ("a W" mc/mark-all-words-like-this-in-defun)
-  ("a S" mc/mark-all-symbols-like-this-in-defun)
-  ("x e" mc/mark-more-like-this-extended)
-  ("x a" my/multiple-cursors-collect-position)
-  ("x d" my/multiple-cursors-cancel-collected-position)
-  ("x s" my/multiple-cursors-start-collected-positions :exit t)
-  ("x c" my/multiple-cursors-clear-collected-positions)
-  ("x p" mc/mark-pop)
-  ("u n" mc/unmark-next-like-this)
-  ("u p" mc/unmark-previous-like-this)
-  ("q n" mc/skip-to-next-like-this)
-  ("q p" mc/skip-to-previous-like-this)
-  ("e l" mc/edit-lines)
-  ("e b" mc/edit-beginnings-of-lines)
-  ("e e" mc/edit-ends-of-lines)
-  ("i n" mc/insert-numbers)
-  ("i l" mc/insert-letters)
-  ("o s" mc/sort-regions)
-  ("o r" mc/reverse-regions)
-  ("o v" mc/vertical-align)
-  ("o w" mc/vertical-align-with-space)
-  ("t t" mc/mark-sgml-tag-pair)
-  ("r c" set-rectangular-region-anchor)
-  ("<escape>" nil :exit t)
-  ("C-g" mc/keyboard-quit :exit t))
-
-(defun my/multiple-cursors-register-hydra-commands (&rest _)
-  "Tell Multiple Cursors to run generated Hydra wrapper commands only once."
-  (mapatoms
-   (lambda (symbol)
-     (when (and (fboundp symbol)
-                (string-prefix-p "my/multiple-cursors-workbench/" (symbol-name symbol)))
-       (add-to-list 'mc/cmds-to-run-once symbol)))))
-
-(defun my/multiple-cursors--skip-hydra-wrapper (original &rest args)
-  "Never replay Hydra lifecycle wrappers at fake cursors."
-  (if (and (symbolp mc--this-command)
-           (string-prefix-p "my/multiple-cursors-workbench/"
-                            (symbol-name mc--this-command)))
-      nil
-    (apply original args)))
-
-(my/multiple-cursors-register-hydra-commands)
-
-(keymap-global-set "C-," #'my/multiple-cursors-workbench/body)
-
-(with-eval-after-load 'general
-  (general-define-key "C-," '("多光标工作台" . my/multiple-cursors-workbench/body))
-  (my-leader-def
-    "e l" '("multiple cursors on lines" . mc/edit-lines)
-    "e n" '("mark next occurrence" . mc/mark-next-like-this)
-    "e p" '("mark previous occurrence" . mc/mark-previous-like-this)
-    "e a" '("mark all occurrences" . mc/mark-all-like-this)))
-
-(with-eval-after-load 'multiple-cursors-core
-  (add-to-list 'mc/cmds-to-run-once #'mc/unmark-current-like-this)
-  (add-to-list 'mc/cmds-to-run-once #'my-copy-dwim)
-  (define-key mc/keymap (kbd "DEL") #'backward-delete-char-untabify)
-  (define-key mc/keymap [backspace] #'backward-delete-char-untabify)
-  (define-key mc/keymap [delete] #'delete-char)
-  (my/multiple-cursors-register-hydra-commands)
-  ;; `mc/load-lists' restores the user's saved lists with `setq', which
-  ;; otherwise erases the generated Hydra commands registered above.
-  (advice-add #'mc/load-lists :after
-              #'my/multiple-cursors-register-hydra-commands)
-  (advice-add #'mc/execute-this-command-for-all-cursors :around
-              #'my/multiple-cursors--skip-hydra-wrapper))
-
-(provide 'init-multiple-cursors)
-;;; init-multiple-cursors.el ends here
+  :bind (("C-," . hydra-multiple-cursors/body)))
