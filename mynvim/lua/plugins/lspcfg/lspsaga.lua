@@ -1,9 +1,9 @@
 local plugin = {}
 
 plugin.core = {
-	"glepnir/lspsaga.nvim",
+	"nvimdev/lspsaga.nvim",
+	commit = "4ebacf8139dea3e63ab8b047f60f7dd1a9a92623",
 	ft = { "go", "python", "lua", "sh", "c", "cpp" },
-	-- commit = '06a131f',
 	keys = {
 		{ "gkk", "<cmd>Lspsaga hover_doc<CR>", desc = "Toggle Lspsaga hover_doc" },
 		{ "gf", "<cmd>Lspsaga finder<CR>", desc = "Toggle Lspsaga finder" },

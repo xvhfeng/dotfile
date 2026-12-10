@@ -3,6 +3,7 @@ local plugin = {}
 plugin.core = {
 
 	"HiPhish/rainbow-delimiters.nvim",
+	commit = "65734f76783705255d9ede8a6e4692e1572801a5",
 	lazy = false,
 	config = function()
 		-- This module contains a number of default definitions
