@@ -8,7 +8,7 @@ plugin.core = {
 			manual_mode = false,
 			detection_methods = { "lsp", "pattern" },
 			patterns = {
-				".git", ".hg", ".svn", ".project", ".root", "projx",
+				".git", ".hg", ".svn", ".project", ".root", ".projx",
 				"Makefile", "go.mod", "Cargo.toml", "package.json",
 			},
 			scope_chdir = "global",
