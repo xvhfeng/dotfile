@@ -89,6 +89,8 @@ n ,enr | ~/works/dotfile/mynvim/init.lua | <Cmd>NR<CR> | 命令：NR | 执行命
 n ,env | ~/works/dotfile/mynvim/init.lua | <Cmd>NRV<CR> | 命令：NRV | 执行命令：NRV
 n ,enw | ~/works/dotfile/mynvim/init.lua | <Cmd>NW<CR> | 命令：NW | 执行命令：NW
 n ,fg | ~/works/dotfile/mynvim/init.lua | Lua 函数：require("grug-far").open（@/Users/bgm/.config/nvim/lua/plugins/finder/grug-far.lua:22） | Lua 函数：require("grug-far").open（@/Users/bgm/.config/nvim/lua/plugins/finder/grug-far.lua:22） | 调用 Lua 模块 grug-far 的 open 函数
+n ,fP | ~/works/dotfile/mynvim/lua/plugins/project.lua | Lua 函数：require("project_nvim.project").add_project_manually（project.lua:37） | 手动添加当前文件目录为项目 | 将当前文件所在目录加入项目历史，并切换全局工作目录
+n ,fp | ~/works/dotfile/mynvim/lua/plugins/project.lua | Lua 函数：require("telescope").extensions.projects.projects（project.lua:29） | 切换项目工作区 | 打开项目历史列表；选择项目后切换全局工作目录并同步已打开的文件树
 n ,geb | ~/works/dotfile/mynvim/init.lua | <Cmd>TigBlame<CR> | 命令：TigBlame | 执行命令：TigBlame
 n ,gef | ~/works/dotfile/mynvim/init.lua | <Cmd>TigOpenCurrentFile<CR> | 命令：TigOpenCurrentFile | 执行命令：TigOpenCurrentFile
 n ,geg | ~/works/dotfile/mynvim/init.lua | <Cmd>TigGrep<CR> | 命令：TigGrep | 执行命令：TigGrep

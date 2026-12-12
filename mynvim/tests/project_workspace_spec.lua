@@ -1,6 +1,7 @@
 local project_config = require("project_nvim.config").options
 
-assert(project_config.manual_mode == false, "project.nvim must auto-detect project roots")
+assert(project_config.manual_mode == true, "project selection must survive buffer switches")
+assert(#vim.api.nvim_get_autocmds({ group = "ProjectWorkspaceDiscovery", event = "BufReadPost" }) == 1, "new files must trigger project discovery")
 assert(project_config.scope_chdir == "global", "project switches must change the global cwd")
 assert(project_config.silent_chdir == true, "project switches must not interrupt the command line")
 assert(vim.tbl_contains(project_config.patterns, ".projx"), ".projx project marker is missing")
