@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# 显示用法说明
+usage() {
+  echo "用法: $0 <仓库地址> <tag_name> [目标目录]"
+  echo "示例: $0 https://github.com/user/repo.git v1.2.3"
+  echo "示例: $0 git@github.com:user/repo.git v1.2.3 my-repo"
+  exit 1
+}
+
+# 检查必选参数数量（至少 2 个，最多 3 个）
+if [[ $# -lt 2 || $# -gt 3 ]]; then
+  usage
+fi
+
+REPO_URL="$1"
+TAG_NAME="$2"
+TARGET_DIR="${3:-}"
+
+# 构造并执行命令
+if [[ -n "$TARGET_DIR" ]]; then
+  echo "正在克隆 $REPO_URL 的标签 [$TAG_NAME] 到目录 $TARGET_DIR ..."
+  git clone --branch "$TAG_NAME" --depth 1 "$REPO_URL" "$TARGET_DIR"
+else
+  echo "正在克隆 $REPO_URL 的标签 [$TAG_NAME] ..."
+  git clone --branch "$TAG_NAME" --depth 1 "$REPO_URL"
+fi
