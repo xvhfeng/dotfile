@@ -123,7 +123,12 @@ for i, x in ipairs(modes) do
 		end
 
 		-- xlog.fp:write(fmt)
-		local msg = string.format(fmt, ...)
+			local msg
+			if select("#", ...) == 0 then
+				msg = fmt
+			else
+				msg = string.format(fmt, ...)
+			end
 		local info = debug.getinfo(2, "Sl")
 		-- local sinfo = DataDumper(info,"debuginfo")
 		-- print(sinfo)

@@ -128,6 +128,19 @@ plugin.core = {
 			},
 		})
 
+			vim.api.nvim_create_autocmd("DirChanged", {
+				group = vim.api.nvim_create_augroup("NvimTreeProjectRootSync", { clear = true }),
+				callback = function()
+					local project_root = vim.fn.getcwd()
+					vim.schedule(function()
+						local api = require("nvim-tree.api")
+						if api.tree.is_visible() then
+							api.tree.change_root(project_root)
+						end
+					end)
+				end,
+			})
+
 		--vim.cmd([[doautocmd NvimTree BufEnter *]])
 		--      vim.cmd([[autocmd VimEnter * silent! lcd %:p:h]])
 	end,

@@ -133,21 +133,6 @@ plugin.core = {
 		require("telescope").load_extension("fzf")
 		require("telescope").load_extension("frecency")
 
-		require("project_nvim").setup({
-			manual_mode = true,
-			detection_methods = { "lsp", "pattern" },
-			patterns = {
-				".git",
-				"_darcs",
-				".hg",
-				".bzr",
-				".svn",
-				"Makefile",
-				"package.json",
-			},
-		})
-		require("telescope").load_extension("projects")
-		-- require'telescope'.extensions.projects.projects{}
 	end,
 }
 
