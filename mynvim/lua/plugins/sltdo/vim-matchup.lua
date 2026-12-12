@@ -8,6 +8,8 @@ plugin.core = {
 	init = function()
 		-- may set any options here
 		vim.g.matchup_matchparen_offscreen = { method = "popup" }
+		-- Neovim 0.13 与旧版 nvim-treesitter 查询接口不兼容时，TCL 回退到经典 % 匹配引擎。
+		vim.g.matchup_treesitter_disabled = { "tcl" }
 	end,
 }
 
