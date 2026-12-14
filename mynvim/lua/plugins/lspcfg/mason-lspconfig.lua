@@ -1,6 +1,7 @@
 local plugin = {}
 
 local function keymap()
+	vim.keymap.set("n", "<leader>lb", "<C-o>", { desc = "返回上一个跳转位置" })
 	vim.keymap.set("n", "ge", vim.diagnostic.open_float)
 	vim.keymap.set("n", "[d", function() vim.diagnostic.jump({ count = -1, float = true }) end)
 	vim.keymap.set("n", "]d", function() vim.diagnostic.jump({ count = 1, float = true }) end)
@@ -11,20 +12,26 @@ local function keymap()
 		callback = function(ev)
 			vim.bo[ev.buf].omnifunc = "v:lua.vim.lsp.omnifunc"
 			local opts = { buffer = ev.buf }
-			vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
-			vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
-			vim.keymap.set("n", "gk", vim.lsp.buf.hover, opts)
-			vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts)
-			vim.keymap.set("n", "gK", vim.lsp.buf.signature_help, opts)
+			local function lsp_map(keys, action, desc)
+				for _, key in ipairs(keys) do
+					vim.keymap.set("n", key, action, { buffer = ev.buf, desc = desc })
+				end
+			end
+			lsp_map({ "gD", "<leader>lc" }, vim.lsp.buf.declaration, "跳转到声明")
+			lsp_map({ "gd", "<leader>ld" }, vim.lsp.buf.definition, "跳转到定义")
+			lsp_map({ "gi", "<leader>li" }, vim.lsp.buf.implementation, "跳转到实现")
+			lsp_map({ "<leader>D", "<leader>ly" }, vim.lsp.buf.type_definition, "跳转到类型定义")
+			lsp_map({ "gr", "<leader>lr" }, vim.lsp.buf.references, "查找引用")
+			lsp_map({ "gk", "<leader>lh" }, vim.lsp.buf.hover, "显示悬浮文档")
+			lsp_map({ "gK", "<leader>lk" }, vim.lsp.buf.signature_help, "显示函数签名")
+			lsp_map({ "<leader>rn", "<leader>ln" }, vim.lsp.buf.rename, "重命名符号")
+			vim.keymap.set({ "n", "v" }, "<leader>la", vim.lsp.buf.code_action, { buffer = ev.buf, desc = "代码操作" })
 			vim.keymap.set("n", "<leader>wa", vim.lsp.buf.add_workspace_folder, opts)
 			vim.keymap.set("n", "<leader>wd", vim.lsp.buf.remove_workspace_folder, opts)
 			vim.keymap.set("n", "<leader>wL", function()
 				print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
 			end, opts)
-			vim.keymap.set("n", "<leader>D", vim.lsp.buf.type_definition, opts)
-			vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
 			vim.keymap.set({ "n", "v" }, "<space>ca", vim.lsp.buf.code_action, opts)
-			vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
 			vim.keymap.set("n", "<leader>fF", function()
 				vim.lsp.buf.format({ async = true })
 			end, opts)
