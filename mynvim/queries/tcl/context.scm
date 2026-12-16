@@ -2,7 +2,7 @@
 
 (while) @context
 
-(conditional) @context
+(if) @context
 
 (else) @context
 

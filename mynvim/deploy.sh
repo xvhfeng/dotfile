@@ -13,12 +13,12 @@ brew install ast-grep
 
 cd ./reps/telescope-fzf-native.nvim && make
 
-# 全局安装pynvim ，if已经安装了pyevn，
-pip3 install 'pynvim @ git+https://github.com/neovim/pynvim' --break-system-packages
+# 为 Neovim Python provider 使用独立虚拟环境，避免改动系统 Python。
+python3 -m venv "$HOME/.local/share/nvim/python3-provider"
+"$HOME/.local/share/nvim/python3-provider/bin/pip" install pynvim
 
 
-brew install tree-sitter
-sudo npm install tree-sitter-cli -g
+brew install tree-sitter-cli # nvim-treesitter main 需要 CLI；完整依赖清单见 ./install
 brew install lolcat
 brew install bat #cat的带颜色替代品
 brew install delta #git的log带颜色显示
@@ -35,6 +35,6 @@ echo "export PATH=$HOME/.local/share/nvim/mason/bin:$PATH" >> ~/.bashrc
 
 #注意：
 # mason和mason lspconfig安装的提供了格式化和lint功能
-# tree-sitter貌似没啥用
+# nvim-treesitter main 需要 tree-sitter-cli，parser 由插件自动安装。
 # 目前，py sql c 都ok
 

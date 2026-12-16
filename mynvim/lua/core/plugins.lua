@@ -29,7 +29,7 @@ plugins_configure.plugins_groups = { -- {{{
 			{ name = "FencView", enable = true, desc = "多字节支持" },
 			{ name = "genutils", enable = true, desc = "vim的工具函数集合" },
 			{ name = "indent-blankline", enable = true, desc = "展现缩进插件,只在nvim中使用" },
-			{ name = "rainbow", enable = true, desc = "括号颜色匹配" },
+			{ name = "rainbow", enable = false, desc = "旧括号着色插件；改用 rainbow-delimiters" },
 			-- {name = "autosession", enable = false, desc = "session保存"},
 			{ name = "vim-airline", enable = true, desc = "vim的状态栏" },
 			{ name = "vim-emacscommandline", enable = true, desc = "vim的命令中绑定emacs按键模式" },

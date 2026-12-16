@@ -1,0 +1,55 @@
+# Neovim 配置的第三方组件安装清单（macOS / Homebrew）
+# 每条命令后标注用途和使用它的插件。按需执行；Neovim 插件由 lazy.nvim 安装，
+# LSP 由 Mason 自动安装，Tree-sitter parser 由 nvim-treesitter 自动安装。
+# 此文件是说明清单，不作为 shell 脚本直接执行。
+
+## 基础环境
+brew install neovim              # 用途：Neovim 0.13；使用：整个配置及内置 Tree-sitter/LSP
+brew install git                 # 用途：下载、更新插件；使用：lazy.nvim、nvim-treesitter
+xcode-select --install          # 用途：C 编译器和开发工具；使用：nvim-treesitter parser、telescope-fzf-native.nvim
+brew install make cmake          # 用途：编译原生扩展；使用：telescope-fzf-native.nvim、部分 Mason 包
+
+## Tree-sitter：CLI 和库是不同组件
+brew install tree-sitter-cli     # 用途：生成/安装 parser 所需的 tree-sitter 命令（>= 0.26.1）；使用：nvim-treesitter main
+brew install tree-sitter         # 用途：Tree-sitter C 库；已有旧环境使用。Neovim 自带运行时和 nvim-treesitter 不依赖此 Homebrew 库
+# :Lazy sync                     # 用途：安装/更新 Neovim 插件；使用：nvim-treesitter、nvim-treesitter-textobjects、vim-matchup、nvim-treesitter-context、rainbow-delimiters 等
+# :TSUpdate                      # 用途：同步 parser 与查询文件；使用：nvim-treesitter（插件更新时 build 自动执行）
+
+## 搜索、文件浏览及 Git
+brew install ripgrep             # 用途：rg 全文搜索；使用：telescope.nvim、fzf-lua、asynctasks
+brew install fd                  # 用途：fd 文件枚举；使用：nvim-tree.lua、finder
+brew install fzf                 # 用途：外部模糊查找程序；使用：fzf.vim、fzf-lua
+brew install sqlite              # 用途：SQLite 数据库；使用：telescope-frecency.nvim、telescope.nvim 历史
+brew install lazygit             # 用途：Git 终端界面；使用：lazygit.nvim、toggleterm.nvim
+brew install tig                 # 用途：Git 历史界面；使用：tig-explorer.vim
+brew install autojump            # 用途：目录跳转；使用：autojump.vim
+
+## 语言运行时与格式化工具
+brew install python pipx         # 用途：Python provider 和 Python 工具环境；使用：Neovim Python provider、pylsp、conform.nvim
+python3 -m venv ~/.local/share/nvim/python3-provider  # 用途：隔离 Python provider；使用：init.lua 中的 python3_host_prog
+~/.local/share/nvim/python3-provider/bin/pip install pynvim  # 用途：Python provider 模块；使用：Neovim provider
+brew install node                # 用途：Node/npm 运行时；使用：Mason 的 bashls、ts_ls、eslint、yamlls 等
+brew install openjdk@21          # 用途：Java 运行时；使用：Mason 的 jdtls
+brew install go                  # 用途：Go 运行时及工具；使用：Mason 的 gopls、conform.nvim
+brew install llvm clang-format  # 用途：C/C++ 工具链及格式化；使用：Mason 的 clangd、conform.nvim
+brew install stylua              # 用途：Lua 格式化；使用：conform.nvim
+go install golang.org/x/tools/cmd/goimports@latest  # 用途：Go imports 格式化；使用：conform.nvim
+go install mvdan.cc/gofumpt@latest                   # 用途：Go 代码格式化；使用：conform.nvim
+npm install -g prettier @fsouza/prettierd            # 用途：JS/TS 格式化；使用：conform.nvim
+pipx install ruff               # 用途：Python 格式化；使用：conform.nvim 的 ruff_format
+pipx install black              # 用途：Python 格式化后备；使用：conform.nvim
+pipx install isort              # 用途：Python import 排序后备；使用：conform.nvim
+brew install jq codespell       # 用途：JSON 格式化和拼写检查；使用：conform.nvim
+brew install doxygen            # 用途：生成文档；使用：DoxygenToolkit.vim
+brew install cpplint            # 用途：C/C++ 风格检查；使用：vim-cpplint
+
+## 图标字体
+brew install --cask font-jetbrains-mono-nerd-font  # 用途：Nerd Font 图标；使用：nvim-web-devicons、nvim-tree.lua、状态栏
+
+## Mason 管理的 LSP：启动 Neovim 后按 ensure_installed 自动安装
+# :MasonInstall lua-language-server bash-language-server jdtls clangd cmake-language-server eslint-lsp typescript-language-server marksman sqls yaml-language-server vim-language-server gopls python-lsp-server
+# 用途：手动补装/重装 LSP；使用：mason-lspconfig.nvim、nvim-lspconfig。
+# 具体包名以 :Mason 的 registry 为准；通常无需手动运行此命令。
+
+## 旧 deploy.sh 使用的可选命令（当前核心配置无硬依赖）
+brew install ast-grep bat git-delta lolcat  # 用途：命令行搜索/查看工具；使用：个人终端，当前启用的 Neovim 插件无硬依赖
