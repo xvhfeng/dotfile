@@ -16,19 +16,44 @@ local global_legfuncmap = {}
 local optDef = { noremap = true, silent = true }
 
 local mapping_prefix = {
-	["<leader>b"] = { name = "+ Buffer" },
-	["<leader>c"] = { name = "+ Code" },
-	["<leader>d"] = { name = "+ Debug" },
-	["<leader>e"] = { name = "+ Edit" },
-	-- 	["<leader>f"] = { name = "+ Find/Repalce" },
-	-- ["<leader>g"] = { name = "+ Git" },
-	["<leader>h"] = { name = "+ History" },
-	["<leader>l"] = { name = "+ Lsp" },
-	["<leader>m"] = { name = "+ Marks" },
-	["<leader>r"] = { name = "+ Replace" },
-	["<leader>s"] = { name = "+ System" },
-	-- ["<leader>t"] = { name = "+ Telescope" },
-	["<leader>w"] = { name = "+ Windows" },
+	["<leader>a"] = { name = "+ FZF 查找" },
+	["<leader>b"] = { name = "+ 缓冲区" },
+	["<leader>c"] = { name = "+ 代码操作" },
+	["<leader>d"] = { name = "+ 诊断与调试" },
+	["<leader>e"] = { name = "+ 编辑" },
+	["<leader>f"] = { name = "+ 查找与项目" },
+	["<leader>F"] = { name = "+ FZF 语言服务" },
+	["<leader>Fl"] = { name = "+ FZF 语言服务" },
+	["<leader>g"] = { name = "+ Git" },
+	["<leader>ge"] = { name = "+ Tig Git 浏览" },
+	["<leader>gg"] = { name = "+ LazyGit" },
+	["<leader>gl"] = { name = "+ Git 提交历史" },
+	["<leader>gv"] = { name = "+ Git 差异与历史" },
+	["<leader>h"] = { name = "+ 搜索高亮" },
+	["<leader>l"] = { name = "+ 语言服务" },
+	["<leader>lp"] = { name = "+ 跳转预览" },
+	["<leader>ls"] = { name = "+ 代码大纲" },
+	["<leader>lt"] = { name = "+ 诊断列表" },
+	["<leader>m"] = { name = "+ 书签" },
+	["<leader>ml"] = { name = "+ 书签列表" },
+	["<leader>q"] = { name = "+ 快速修复" },
+	["<leader>r"] = { name = "+ 重构与重命名" },
+	["<leader>s"] = { name = "+ 系统与代码工具" },
+	["<leader>t"] = { name = "+ Telescope 查找" },
+	["<leader>tl"] = { name = "+ Telescope 语言服务" },
+	["<leader>T"] = { name = "+ 终端" },
+	["<leader>v"] = { name = "+ Python 虚拟环境" },
+	["<leader>w"] = { name = "+ 窗口与列表" },
+	["<leader>we"] = { name = "+ 文件树" },
+	["<leader>wl"] = { name = "+ 位置列表" },
+	["<leader>wq"] = { name = "+ 快速修复列表" },
+	["<leader>ws"] = { name = "+ 调整窗口大小" },
+	["<leader>ec"] = { name = "+ 代码注释" },
+	["<leader>ed"] = { name = "+ 文档注释" },
+	["<leader>ef"] = { name = "+ 格式化与文本对象" },
+	["<leader>eg"] = { name = "+ 生成文档" },
+	["<leader>eh"] = { name = "+ 撤销历史" },
+	["<leader>en"] = { name = "+ 区域窗口" },
 
 	--[==[
     ["<leader>h"] = { name = "+ History" },
@@ -283,6 +308,9 @@ local key_parser = function(plugin_name, keymap, tagkey_prefix, tag_key)
 			optReal[k] = v
 		end
 	end
+	if desc and not optReal.desc then
+		optReal.desc = desc
+	end
 
 	vim_keyset(isChecked, isDelFirst, mode, action, key, desc, optReal)
 
@@ -482,11 +510,12 @@ plugin.setup = function()
 		-- print(jstr)
 
 		local wk = require("which-key")
-		wk.add(legacy_wk_to_spec(mapping_prefix))
 		if tools.isNotNilAndEmptyTbl(global_wkmap) then
 			tbldump.tbl_trace("global_wkmap", global_wkmap, tools.__FILE__(), tools.__LINE__())
 			wk.add(legacy_wk_to_spec(global_wkmap))
 		end
+		-- 最后统一设置分组名称，避免多个插件注册同一前缀时互相覆盖。
+		wk.add(legacy_wk_to_spec(mapping_prefix))
 	end
 
 	if myplugins.all_loaded_module["legendary"] then

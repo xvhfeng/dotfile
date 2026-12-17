@@ -11,6 +11,8 @@ brew install make cmake          # 用途：编译原生扩展；使用：telesc
 
 ## Tree-sitter：CLI 和库是不同组件
 brew install tree-sitter-cli     # 用途：生成/安装 parser 所需的 tree-sitter 命令（>= 0.26.1）；使用：nvim-treesitter main
+# 已安装旧版本时执行 brew upgrade tree-sitter-cli，再用 tree-sitter --version 检查版本。
+# 若 tree-sitter 指向旧版 npm 命令，将 /opt/homebrew/opt/tree-sitter-cli/bin 放到 PATH 前面。
 brew install tree-sitter         # 用途：Tree-sitter C 库；已有旧环境使用。Neovim 自带运行时和 nvim-treesitter 不依赖此 Homebrew 库
 # :Lazy sync                     # 用途：安装/更新 Neovim 插件；使用：nvim-treesitter、nvim-treesitter-textobjects、vim-matchup、nvim-treesitter-context、rainbow-delimiters 等
 # :TSUpdate                      # 用途：同步 parser 与查询文件；使用：nvim-treesitter（插件更新时 build 自动执行）

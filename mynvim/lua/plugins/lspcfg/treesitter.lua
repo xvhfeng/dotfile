@@ -17,6 +17,11 @@ plugin.core = {
 		{ "nvim-treesitter/nvim-treesitter-textobjects", branch = "main" },
 	},
 	config = function()
+		-- Homebrew CLI 可能被 PATH 中旧版 npm 的 tree-sitter 同名命令遮蔽。
+		local brew_cli = "/opt/homebrew/opt/tree-sitter-cli/bin"
+		if vim.fn.executable(brew_cli .. "/tree-sitter") == 1 then
+			vim.env.PATH = brew_cli .. ":" .. vim.env.PATH
+		end
 		local treesitter = require("nvim-treesitter")
 		treesitter.setup()
 		vim.treesitter.language.register("bash", { "sh", "zsh" })
@@ -30,7 +35,11 @@ plugin.core = {
 			end
 			local filetype = vim.bo[buf].filetype
 			local language = vim.treesitter.language.get_lang(filetype)
-			if not language or not vim.treesitter.language.add(language) then
+			if not language then
+				return
+			end
+			local parser_ok, available = pcall(vim.treesitter.language.add, language)
+			if not parser_ok or not available then
 				return
 			end
 			local ok, err = pcall(vim.treesitter.start, buf, language)
