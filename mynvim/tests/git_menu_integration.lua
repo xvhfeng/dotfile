@@ -29,6 +29,15 @@ assert(#selected == 2, "branch choice and confirmation were not shown")
 assert(vim.tbl_contains(selected[1], "topic"), "local branch missing")
 local branch = vim.system({ "git", "-C", root, "branch", "--show-current" }, { text = true }):wait()
 assert(vim.trim(branch.stdout) ~= "topic", "cancelled checkout changed branch")
+selected = {}
+vim.ui.select = function(items, _, callback)
+	table.insert(selected, items)
+	if #selected == 1 then callback("topic") else callback(items[2]) end
+end
+action("bb")()
+local switched = vim.system({ "git", "-C", root, "branch", "--show-current" }, { text = true }):wait()
+assert(vim.trim(switched.stdout) == "topic", "confirmed checkout did not switch branch")
+assert(vim.system({ "git", "-C", root, "switch", "--", vim.trim(branch.stdout) }, { text = true }):wait().code == 0)
 
 selected = {}
 vim.ui.select = function(items, _, callback)
@@ -50,12 +59,41 @@ vim.cmd("cclose")
 local file_commit = vim.system({ "git", "-C", root, "-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-q", "-m", "tracked file" }, { text = true }):wait()
 assert(file_commit.code == 0, file_commit.stderr)
 vim.cmd.edit(vim.fn.fnameescape(root .. "/file with space.txt"))
-action("fh")()
-local found_history = false
-for view in pairs(require("diffbandit.state").views) do
-	if view.view_kind == "log" and view.opts.pathspecs and view.opts.pathspecs[1] == "file with space.txt" then
-		found_history = true
-	end
+local displayed_commands
+vim.ui.select = function(items, opts, callback)
+	if opts.prompt:match("Diffview") then displayed_commands = items end
+	callback(nil)
 end
-assert(found_history, "file history did not open with the current file path")
+action("fh")()
+assert(vim.wait(2000, function()
+	local view = require("diffview.lib").get_current_view()
+	return view and view.panel and view.panel.log_options ~= nil
+end), "Diffview file history did not open")
+local history_view = require("diffview.lib").get_current_view()
+assert(table.concat(history_view.adapter.ctx.path_args, " "):find("file with space.txt", 1, true), "file history path is incorrect: " .. vim.inspect(history_view.adapter.ctx.path_args))
+assert(vim.wait(1000, function() return displayed_commands ~= nil end), "Diffview command menu did not open")
+assert(vim.tbl_contains(displayed_commands, "DiffviewOpen"), "DiffviewOpen is missing from the menu")
+assert(vim.tbl_contains(displayed_commands, "DiffviewFileHistory"), "DiffviewFileHistory is missing from the menu")
+vim.cmd("DiffviewClose")
+displayed_commands = nil
+vim.fn.writefile({ "changed content" }, root .. "/file with space.txt")
+assert(vim.system({ "git", "-C", root, "add", "--", "file with space.txt" }):wait().code == 0)
+action("ds")()
+assert(vim.wait(2000, function() return require("diffview.lib").get_current_view() ~= nil end), "staged Diffview did not open")
+assert(vim.wait(1000, function() return displayed_commands ~= nil end), "staged Diffview command menu did not open")
+vim.cmd("DiffviewClose")
+local refs_chosen = 0
+vim.ui.select = function(items, opts, callback)
+	if opts.prompt:match("Diffview") then
+		callback(nil)
+		return
+	end
+	refs_chosen = refs_chosen + 1
+	callback(refs_chosen == 1 and "topic" or vim.trim(branch.stdout))
+end
+action("db")()
+assert(refs_chosen == 2, "comparison must select two revisions")
+assert(vim.wait(2000, function() return require("diffview.lib").get_current_view() ~= nil end), "revision comparison did not open")
+vim.cmd("DiffviewClose")
+vim.ui.select = previous_select
 vim.api.nvim_set_current_dir(original_dir)

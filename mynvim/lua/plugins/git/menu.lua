@@ -40,9 +40,14 @@ end
 local function compare()
 	choose_ref("选择基准分支或标签", function(base, root)
 		choose_ref("选择目标分支或标签", function(target)
-			require("lazy").load({ plugins = { "diffbandit.nvim" } })
-			local result, err = require("diffbandit").git_compare(base, target, { root = root })
-			if not result and err then vim.notify(tostring(err), vim.log.levels.ERROR) end
+			for _, ref in ipairs({ base, target }) do
+				local result = vim.system({ "git", "-C", root, "rev-parse", "--verify", "--end-of-options", ref .. "^{commit}" }, { text = true }):wait()
+				if result.code ~= 0 then
+					vim.notify("无效的 Git 版本：" .. ref, vim.log.levels.ERROR)
+					return
+				end
+			end
+			vim.cmd("DiffviewOpen " .. vim.fn.fnameescape(base .. ".." .. target) .. " -C" .. vim.fn.fnameescape(root))
 		end)
 	end)
 end
@@ -58,7 +63,7 @@ local function conflict()
 	local files = vim.split(result.stdout or "", "\0", { plain = true, trimempty = true })
 	if #files == 0 then vim.notify("当前仓库没有未解决的冲突"); return end
 	vim.ui.select(files, { prompt = "选择冲突文件" }, function(file)
-		if file then vim.cmd("DiffBandit merge " .. vim.fn.fnameescape(root .. "/" .. file)) end
+		if file then vim.cmd("DiffviewOpen -C" .. vim.fn.fnameescape(root) .. " -- " .. vim.fn.fnameescape(root .. "/" .. file)) end
 	end)
 end
 
@@ -66,8 +71,12 @@ local function checkout()
 	choose_ref("选择要切换的本地分支", function(ref, root)
 		vim.ui.select({ "取消", "切换到 " .. ref }, { prompt = "确认切换分支" }, function(choice)
 			if choice and choice ~= "取消" then
-				require("lazy").load({ plugins = { "diffbandit.nvim" } })
-				require("diffbandit").git_checkout(ref, { root = root })
+				local result = vim.system({ "git", "-C", root, "switch", "--", ref }, { text = true }):wait()
+				if result.code ~= 0 then
+					vim.notify("切换分支失败：" .. (result.stderr or ""), vim.log.levels.ERROR)
+				else
+					vim.notify("已切换分支：" .. ref)
+				end
 			end
 		end)
 	end, true)
@@ -82,9 +91,18 @@ local function file_history()
 		vim.notify("当前缓冲区不是该 Git 仓库中的文件", vim.log.levels.WARN)
 		return
 	end
-	require("lazy").load({ plugins = { "diffbandit.nvim" } })
-	local result, err = require("diffbandit").git_log({ root = root, pathspecs = { relative } })
-	if not result and err then vim.notify(tostring(err), vim.log.levels.ERROR) end
+	vim.cmd("DiffviewFileHistory -C" .. vim.fn.fnameescape(root) .. " " .. vim.fn.fnameescape(filename))
+end
+
+local function file_diff()
+	local root = repository()
+	if not root then return end
+	local filename = vim.api.nvim_buf_get_name(0)
+	if not vim.fs.relpath(root, filename) then
+		vim.notify("当前缓冲区不是该 Git 仓库中的文件", vim.log.levels.WARN)
+		return
+	end
+	vim.cmd("DiffviewOpen -C" .. vim.fn.fnameescape(root) .. " -- " .. vim.fn.fnameescape(filename))
 end
 
 local function git_grep()
@@ -111,7 +129,7 @@ end
 add("s", "Git 状态（Neogit）", command("Neogit"))
 add("cc", "创建提交", command("Neogit commit"))
 add("ca", "提交选项（可选择 amend）", command("Neogit commit"))
-add("cl", "查看提交历史", command("DiffBandit log"))
+add("cl", "查看提交历史", command("DiffviewFileHistory"))
 add("bb", "选择并切换分支", checkout)
 add("bc", "创建分支", command("Neogit branch"))
 add("bm", "合并分支", command("Neogit merge"))
@@ -122,20 +140,20 @@ add("rp", "推送到远端", command("Neogit push"))
 add("ts", "查看暂存与工作区", command("Neogit"))
 add("tp", "保存或管理 stash", command("Neogit stash"))
 add("tl", "查看并应用 stash", command("Neogit stash"))
-add("ll", "查看提交历史", command("DiffBandit log"))
+add("ll", "查看提交历史", command("DiffviewFileHistory"))
 add("lf", "当前文件历史", file_history)
-add("dd", "查看工作区差异", command("DiffBandit git"))
-add("ds", "查看已暂存差异", command("DiffBandit git --staged"))
-add("df", "查看当前文件差异", command("DiffBandit current"))
+add("dd", "查看工作区差异", command("DiffviewOpen"))
+add("ds", "查看已暂存差异", command("DiffviewOpen --cached"))
+add("df", "查看当前文件差异", file_diff)
 add("db", "比较两个分支或标签", compare)
-add("dh", "DiffBandit 子命令菜单", function() require("plugins.git.diffbandit_menu").open() end)
-add("dc", "关闭 DiffBandit", command("DiffBandit close"))
+add("dh", "Diffview 命令菜单", function() require("plugins.git.diffview_menu").open() end)
+add("dc", "关闭 Diffview", command("DiffviewClose"))
 add("mm", "合并分支", command("Neogit merge"))
 add("mr", "变基分支", command("Neogit rebase"))
 add("mc", "选择冲突文件并解决", conflict)
 add("fb", "查看当前文件 blame", command("Git blame"))
 add("fh", "查看当前文件历史", file_history)
-add("fd", "查看当前文件差异", command("DiffBandit current"))
+add("fd", "查看当前文件差异", file_diff)
 add("fg", "搜索 Git 跟踪的文件", git_grep)
 add(":", "输入 Git 命令", function()
 	if repository() then vim.api.nvim_feedkeys(":Git ", "n", false) end

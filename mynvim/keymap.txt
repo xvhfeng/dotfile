@@ -94,8 +94,8 @@ n ,fp | ~/works/dotfile/mynvim/lua/plugins/project.lua | Lua 函数：require("t
 n ,gs | lua/plugins/git/menu.lua | :Neogit | Git 状态（Neogit） | Git 状态（Neogit）
 n ,gcc | lua/plugins/git/menu.lua | :Neogit commit | 创建提交 | 创建提交
 n ,gca | lua/plugins/git/menu.lua | :Neogit commit | 提交选项（可选择 amend） | 提交选项（可选择 amend）
-n ,gcl | lua/plugins/git/menu.lua | :DiffBandit log | 查看提交历史 | 查看提交历史
-n ,gbb | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:65 | 选择并切换分支 | 选择并切换分支
+n ,gcl | lua/plugins/git/menu.lua | :DiffviewFileHistory | 查看提交历史 | 查看提交历史
+n ,gbb | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:70 | 选择并切换分支 | 选择并切换分支
 n ,gbc | lua/plugins/git/menu.lua | :Neogit branch | 创建分支 | 创建分支
 n ,gbm | lua/plugins/git/menu.lua | :Neogit merge | 合并分支 | 合并分支
 n ,gbr | lua/plugins/git/menu.lua | :Neogit rebase | 变基分支 | 变基分支
@@ -105,23 +105,23 @@ n ,grp | lua/plugins/git/menu.lua | :Neogit push | 推送到远端 | 推送到�
 n ,gts | lua/plugins/git/menu.lua | :Neogit | 查看暂存与工作区 | 查看暂存与工作区
 n ,gtp | lua/plugins/git/menu.lua | :Neogit stash | 保存或管理 stash | 保存或管理 stash
 n ,gtl | lua/plugins/git/menu.lua | :Neogit stash | 查看并应用 stash | 查看并应用 stash
-n ,gll | lua/plugins/git/menu.lua | :DiffBandit log | 查看提交历史 | 查看提交历史
-n ,glf | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:76 | 当前文件历史 | 当前文件历史
-n ,gdd | lua/plugins/git/menu.lua | :DiffBandit git | 查看工作区差异 | 查看工作区差异
-n ,gds | lua/plugins/git/menu.lua | :DiffBandit git --staged | 查看已暂存差异 | 查看已暂存差异
-n ,gdf | lua/plugins/git/menu.lua | :DiffBandit current | 查看当前文件差异 | 查看当前文件差异
+n ,gll | lua/plugins/git/menu.lua | :DiffviewFileHistory | 查看提交历史 | 查看提交历史
+n ,glf | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:85 | 当前文件历史 | 当前文件历史
+n ,gdd | lua/plugins/git/menu.lua | :DiffviewOpen | 查看工作区差异 | 查看工作区差异
+n ,gds | lua/plugins/git/menu.lua | :DiffviewOpen --cached | 查看已暂存差异 | 查看已暂存差异
+n ,gdf | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:97 | 查看当前文件差异 | 查看当前文件差异
 n ,gdb | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:40 | 比较两个分支或标签 | 比较两个分支或标签
-n ,gdh | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:131 | DiffBandit 子命令菜单 | DiffBandit 子命令菜单
-n ,gdc | lua/plugins/git/menu.lua | :DiffBandit close | 关闭 DiffBandit | 关闭 DiffBandit
+n ,gdh | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:149 | Diffview 命令菜单 | Diffview 命令菜单
+n ,gdc | lua/plugins/git/menu.lua | :DiffviewClose | 关闭 Diffview | 关闭 Diffview
 n ,gmm | lua/plugins/git/menu.lua | :Neogit merge | 合并分支 | 合并分支
 n ,gmr | lua/plugins/git/menu.lua | :Neogit rebase | 变基分支 | 变基分支
-n ,gmc | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:50 | 选择冲突文件并解决 | 选择冲突文件并解决
+n ,gmc | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:55 | 选择冲突文件并解决 | 选择冲突文件并解决
 n ,gfb | lua/plugins/git/menu.lua | :Git blame | 查看当前文件 blame | 查看当前文件 blame
-n ,gfh | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:76 | 查看当前文件历史 | 查看当前文件历史
-n ,gfd | lua/plugins/git/menu.lua | :DiffBandit current | 查看当前文件差异 | 查看当前文件差异
-n ,gfg | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:90 | 搜索 Git 跟踪的文件 | 搜索 Git 跟踪的文件
-n ,g: | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:140 | 输入 Git 命令 | 输入 Git 命令
-n ,gg | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:144 | Git 操作菜单 | Git 操作菜单
+n ,gfh | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:85 | 查看当前文件历史 | 查看当前文件历史
+n ,gfd | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:97 | 查看当前文件差异 | 查看当前文件差异
+n ,gfg | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:108 | 搜索 Git 跟踪的文件 | 搜索 Git 跟踪的文件
+n ,g: | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:158 | 输入 Git 命令 | 输入 Git 命令
+n ,gg | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:162 | Git 操作菜单 | Git 操作菜单
 n ,hq | ~/works/dotfile/mynvim/init.lua | <Cmd>noh<CR> | 命令：noh | 执行命令：noh
 n ,lpX | ~/works/dotfile/mynvim/init.lua | Lua 函数：require("goto-preview").close_all_win（@/Users/bgm/.config/nvim/lua/plugins/lspcfg/goto-preview.lua:58） | Lua 函数：require("goto-preview").close_all_win（@/Users/bgm/.config/nvim/lua/plugins/lspcfg/goto-preview.lua:58） | 调用 Lua 模块 goto-preview 的 close_all_win 函数
 n ,lpc | ~/works/dotfile/mynvim/init.lua | Lua 函数：require("goto-preview").goto_preview_declaration（@/Users/bgm/.config/nvim/lua/plugins/lspcfg/goto-preview.lua:42） | Lua 函数：require("goto-preview").goto_preview_declaration（@/Users/bgm/.config/nvim/lua/plugins/lspcfg/goto-preview.lua:42） | 调用 Lua 模块 goto-preview 的 goto_preview_declaration 函数

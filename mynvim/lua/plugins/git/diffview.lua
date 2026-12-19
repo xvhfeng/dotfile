@@ -6,6 +6,17 @@ plugin.core = {
 	-- opt_enable = true,
 
 	dependencies = "nvim-lua/plenary.nvim",
+	init = function()
+		vim.api.nvim_create_autocmd("User", {
+			group = vim.api.nvim_create_augroup("DiffviewCommandMenu", { clear = true }),
+			pattern = "DiffviewViewOpened",
+			callback = function()
+				vim.schedule(function()
+					require("plugins.git.diffview_menu").open()
+				end)
+			end,
+		})
+	end,
 	cmd = {
 		"DiffviewLog",
 		"DiffviewOpen",

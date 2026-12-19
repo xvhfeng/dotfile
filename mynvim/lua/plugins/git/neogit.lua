@@ -4,12 +4,13 @@ plugin.core = {
 	"NeogitOrg/neogit",
 	dependencies = {
 		"nvim-lua/plenary.nvim", -- required
+		"sindrets/diffview.nvim",
 
 		-- Only one of these is needed, not both.
 		"nvim-telescope/telescope.nvim", -- optional
 		"ibhagwan/fzf-lua", -- optional
 	},
-	opts = { integrations = { diffview = false } },
+	opts = { integrations = { diffview = true } },
 }
 
 --[[
