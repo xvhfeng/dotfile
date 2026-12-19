@@ -2,7 +2,6 @@ local M = {}
 
 M.core = {
 	"tpope/vim-fugitive",
-	dependencies = { "junegunn/gv.vim", "gregsexton/gitv" },
 }
 
 M.mapping = {

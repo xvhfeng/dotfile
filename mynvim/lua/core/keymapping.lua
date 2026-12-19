@@ -33,7 +33,6 @@ local mapping_prefix = {
 	["<leader>gm"] = { name = "+ Git 合并与冲突" },
 	["<leader>gr"] = { name = "+ Git 远端" },
 	["<leader>gt"] = { name = "+ Git 暂存与 stash" },
-	["<leader>gx"] = { name = "+ Git 工具" },
 	["<leader>h"] = { name = "+ 搜索高亮" },
 	["<leader>l"] = { name = "+ 语言服务" },
 	["<leader>lp"] = { name = "+ 跳转预览" },

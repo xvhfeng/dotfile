@@ -73,6 +73,37 @@ local function checkout()
 	end, true)
 end
 
+local function file_history()
+	local root = repository()
+	if not root then return end
+	local filename = vim.api.nvim_buf_get_name(0)
+	local relative = vim.fs.relpath(root, filename)
+	if not relative or relative == "" then
+		vim.notify("当前缓冲区不是该 Git 仓库中的文件", vim.log.levels.WARN)
+		return
+	end
+	require("lazy").load({ plugins = { "diffbandit.nvim" } })
+	local result, err = require("diffbandit").git_log({ root = root, pathspecs = { relative } })
+	if not result and err then vim.notify(tostring(err), vim.log.levels.ERROR) end
+end
+
+local function git_grep()
+	local root = repository()
+	if not root then return end
+	vim.ui.input({ prompt = "Git grep 搜索词：" }, function(pattern)
+		if not pattern or pattern == "" then return end
+		local result = vim.system({ "git", "-C", root, "grep", "-n", "-z", "-F", "--", pattern }, { text = false }):wait()
+		if result.code == 1 then vim.notify("没有找到匹配结果"); return end
+		if result.code ~= 0 then vim.notify("Git 搜索失败：" .. (result.stderr or ""), vim.log.levels.ERROR); return end
+		local items = {}
+		for filename, line, text in (result.stdout or ""):gmatch("([^%z]+)%z(%d+)%z([^\n]*)\n") do
+			table.insert(items, { filename = vim.fs.joinpath(root, filename), lnum = tonumber(line), text = text })
+		end
+		vim.fn.setqflist({}, " ", { title = "Git grep: " .. pattern, items = items })
+		vim.cmd("copen")
+	end)
+end
+
 local function add(key, desc, run)
 	table.insert(M.actions, { key = "<leader>g" .. key, desc = desc, run = run })
 end
@@ -80,7 +111,7 @@ end
 add("s", "Git 状态（Neogit）", command("Neogit"))
 add("cc", "创建提交", command("Neogit commit"))
 add("ca", "提交选项（可选择 amend）", command("Neogit commit"))
-add("cl", "查看提交历史", command("Flog"))
+add("cl", "查看提交历史", command("DiffBandit log"))
 add("bb", "选择并切换分支", checkout)
 add("bc", "创建分支", command("Neogit branch"))
 add("bm", "合并分支", command("Neogit merge"))
@@ -91,43 +122,21 @@ add("rp", "推送到远端", command("Neogit push"))
 add("ts", "查看暂存与工作区", command("Neogit"))
 add("tp", "保存或管理 stash", command("Neogit stash"))
 add("tl", "查看并应用 stash", command("Neogit stash"))
-add("ll", "提交历史图", command("Flog"))
-add("ls", "分屏查看提交历史图", command("Flogsplit"))
-add("lc", "Flog Git 命令", command("Floggit"))
-add("lg", "GV 提交历史", command("GV"))
-add("lf", "当前文件历史", command("DiffviewFileHistory %"))
+add("ll", "查看提交历史", command("DiffBandit log"))
+add("lf", "当前文件历史", file_history)
 add("dd", "查看工作区差异", command("DiffBandit git"))
 add("ds", "查看已暂存差异", command("DiffBandit git --staged"))
 add("df", "查看当前文件差异", command("DiffBandit current"))
 add("db", "比较两个分支或标签", compare)
 add("dh", "DiffBandit 子命令菜单", function() require("plugins.git.diffbandit_menu").open() end)
-add("dv", "打开 Diffview", command("DiffviewOpen"))
-add("dc", "关闭 Diffview", command("DiffviewClose"))
+add("dc", "关闭 DiffBandit", command("DiffBandit close"))
 add("mm", "合并分支", command("Neogit merge"))
 add("mr", "变基分支", command("Neogit rebase"))
 add("mc", "选择冲突文件并解决", conflict)
 add("fb", "查看当前文件 blame", command("Git blame"))
-add("fh", "查看当前文件历史", command("DiffviewFileHistory %"))
+add("fh", "查看当前文件历史", file_history)
 add("fd", "查看当前文件差异", command("DiffBandit current"))
-add("fg", "搜索 Git 跟踪的文件", function()
-	if not repository() then return end
-	vim.ui.input({ prompt = "Git grep 搜索词：" }, function(pattern)
-		if pattern and pattern ~= "" then
-			vim.cmd("TigGrep " .. vim.fn.fnameescape(pattern))
-		end
-	end)
-end)
-add("xl", "打开 LazyGit", command("LazyGit"))
-add("xc", "打开 LazyGit 配置", command("LazyGitConfig"))
-add("xf", "LazyGit 当前文件历史", command("LazyGitCurrentFile"))
-add("xb", "LazyGit 当前缓冲区过滤历史", command("LazyGitFilter"))
-add("xt", "打开 Tig", command("Tig"))
-add("xF", "Tig 查看当前文件", command("TigOpenCurrentFile"))
-add("xp", "Tig 查看项目根目录", command("TigOpenProjectRootDir"))
-add("xr", "恢复 Tig 上次搜索", command("TigGrepResume"))
-add("xg", "Tig 搜索", command("TigGrep"))
-add("xB", "Tig 查看 blame", command("TigBlame"))
-add("xn", "打开 Neogit", command("Neogit"))
+add("fg", "搜索 Git 跟踪的文件", git_grep)
 add(":", "输入 Git 命令", function()
 	if repository() then vim.api.nvim_feedkeys(":Git ", "n", false) end
 end)
