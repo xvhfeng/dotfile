@@ -91,23 +91,51 @@ n ,enw | ~/works/dotfile/mynvim/init.lua | <Cmd>NW<CR> | 命令：NW | 执行命
 n ,fg | ~/works/dotfile/mynvim/init.lua | Lua 函数：require("grug-far").open（@/Users/bgm/.config/nvim/lua/plugins/finder/grug-far.lua:22） | Lua 函数：require("grug-far").open（@/Users/bgm/.config/nvim/lua/plugins/finder/grug-far.lua:22） | 调用 Lua 模块 grug-far 的 open 函数
 n ,fP | ~/works/dotfile/mynvim/lua/plugins/project.lua | Lua 函数：require("project_nvim.project").add_project_manually（project.lua:37） | 手动添加当前文件目录为项目 | 将当前文件所在目录加入项目历史，并切换全局工作目录
 n ,fp | ~/works/dotfile/mynvim/lua/plugins/project.lua | Lua 函数：require("telescope").extensions.projects.projects（project.lua:29） | 切换项目工作区 | 打开项目历史列表；选择项目后切换全局工作目录并同步已打开的文件树
-n ,geb | ~/works/dotfile/mynvim/init.lua | <Cmd>TigBlame<CR> | 命令：TigBlame | 执行命令：TigBlame
-n ,gef | ~/works/dotfile/mynvim/init.lua | <Cmd>TigOpenCurrentFile<CR> | 命令：TigOpenCurrentFile | 执行命令：TigOpenCurrentFile
-n ,geg | ~/works/dotfile/mynvim/init.lua | <Cmd>TigGrep<CR> | 命令：TigGrep | 执行命令：TigGrep
-n ,gep | ~/works/dotfile/mynvim/init.lua | <Cmd>TigOpenProjectRootDir<CR> | 命令：TigOpenProjectRootDir | 执行命令：TigOpenProjectRootDir
-n ,ger | ~/works/dotfile/mynvim/init.lua | <Cmd>TigGrepResume<CR> | 命令：TigGrepResume | 执行命令：TigGrepResume
-n ,get | ~/works/dotfile/mynvim/init.lua | <Cmd>Tig<CR> | 命令：Tig | 执行命令：Tig
-n ,gf | ~/works/dotfile/mynvim/init.lua | Lazy 延迟加载回调（@/Users/bgm/.config/nvim/reps/lazy.nvim/lua/lazy/core/handler/keys.lua:121） | Toggle Lspsaga finder imp | 切换 Lspsaga finder imp
-n ,ggb | ~/works/dotfile/mynvim/init.lua | <Cmd>LazyGitFilter<CR> | 命令：LazyGitFilter | 执行命令：LazyGitFilter
-n ,ggc | ~/works/dotfile/mynvim/init.lua | <Cmd>LazyGitConfig<CR> | 命令：LazyGitConfig | 执行命令：LazyGitConfig
-n ,ggf | ~/works/dotfile/mynvim/init.lua | <Cmd>LazyGitCurrentFile<CR> | 命令：LazyGitCurrentFile | 执行命令：LazyGitCurrentFile
-n ,ggo | ~/works/dotfile/mynvim/init.lua | <Cmd>LazyGit<CR> | 命令：LazyGit | 执行命令：LazyGit
-n ,glg | ~/works/dotfile/mynvim/init.lua | <Cmd>Floggit<CR> | 命令：Floggit | 执行命令：Floggit
-n ,glo | ~/works/dotfile/mynvim/init.lua | <Cmd>Flog<CR> | 命令：Flog | 执行命令：Flog
-n ,gls | ~/works/dotfile/mynvim/init.lua | <Cmd>Flogsplit<CR> | 命令：Flogsplit | 执行命令：Flogsplit
-n ,gvc | ~/works/dotfile/mynvim/init.lua | <Cmd>DiffviewClose<CR> | 命令：DiffviewClose | 执行命令：DiffviewClose
-n ,gvo | ~/works/dotfile/mynvim/init.lua | <Cmd>DiffviewOpen<CR> | 命令：DiffviewOpen | 执行命令：DiffviewOpen
-n ,gvv | ~/works/dotfile/mynvim/init.lua | <Cmd>GV<CR> | 命令：GV | 执行命令：GV
+n ,gs | lua/plugins/git/menu.lua | :Neogit | Git 状态（Neogit） | Git 状态（Neogit）
+n ,gcc | lua/plugins/git/menu.lua | :Neogit commit | 创建提交 | 创建提交
+n ,gca | lua/plugins/git/menu.lua | :Neogit commit | 提交选项（可选择 amend） | 提交选项（可选择 amend）
+n ,gcl | lua/plugins/git/menu.lua | :Flog | 查看提交历史 | 查看提交历史
+n ,gbb | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:65 | 选择并切换分支 | 选择并切换分支
+n ,gbc | lua/plugins/git/menu.lua | :Neogit branch | 创建分支 | 创建分支
+n ,gbm | lua/plugins/git/menu.lua | :Neogit merge | 合并分支 | 合并分支
+n ,gbr | lua/plugins/git/menu.lua | :Neogit rebase | 变基分支 | 变基分支
+n ,grf | lua/plugins/git/menu.lua | :Neogit fetch | 获取远端更新 | 获取远端更新
+n ,grl | lua/plugins/git/menu.lua | :Neogit pull | 拉取远端更新 | 拉取远端更新
+n ,grp | lua/plugins/git/menu.lua | :Neogit push | 推送到远端 | 推送到远端
+n ,gts | lua/plugins/git/menu.lua | :Neogit | 查看暂存与工作区 | 查看暂存与工作区
+n ,gtp | lua/plugins/git/menu.lua | :Neogit stash | 保存或管理 stash | 保存或管理 stash
+n ,gtl | lua/plugins/git/menu.lua | :Neogit stash | 查看并应用 stash | 查看并应用 stash
+n ,gll | lua/plugins/git/menu.lua | :Flog | 提交历史图 | 提交历史图
+n ,gls | lua/plugins/git/menu.lua | :Flogsplit | 分屏查看提交历史图 | 分屏查看提交历史图
+n ,glc | lua/plugins/git/menu.lua | :Floggit | Flog Git 命令 | Flog Git 命令
+n ,glg | lua/plugins/git/menu.lua | :GV | GV 提交历史 | GV 提交历史
+n ,glf | lua/plugins/git/menu.lua | :DiffviewFileHistory % | 当前文件历史 | 当前文件历史
+n ,gdd | lua/plugins/git/menu.lua | :DiffBandit git | 查看工作区差异 | 查看工作区差异
+n ,gds | lua/plugins/git/menu.lua | :DiffBandit git --staged | 查看已暂存差异 | 查看已暂存差异
+n ,gdf | lua/plugins/git/menu.lua | :DiffBandit current | 查看当前文件差异 | 查看当前文件差异
+n ,gdb | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:40 | 比较两个分支或标签 | 比较两个分支或标签
+n ,gdv | lua/plugins/git/menu.lua | :DiffviewOpen | 打开 Diffview | 打开 Diffview
+n ,gdc | lua/plugins/git/menu.lua | :DiffviewClose | 关闭 Diffview | 关闭 Diffview
+n ,gmm | lua/plugins/git/menu.lua | :Neogit merge | 合并分支 | 合并分支
+n ,gmr | lua/plugins/git/menu.lua | :Neogit rebase | 变基分支 | 变基分支
+n ,gmc | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:50 | 选择冲突文件并解决 | 选择冲突文件并解决
+n ,gfb | lua/plugins/git/menu.lua | :Git blame | 查看当前文件 blame | 查看当前文件 blame
+n ,gfh | lua/plugins/git/menu.lua | :DiffviewFileHistory % | 查看当前文件历史 | 查看当前文件历史
+n ,gfd | lua/plugins/git/menu.lua | :DiffBandit current | 查看当前文件差异 | 查看当前文件差异
+n ,gfg | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:111 | 搜索 Git 跟踪的文件 | 搜索 Git 跟踪的文件
+n ,gxl | lua/plugins/git/menu.lua | :LazyGit | 打开 LazyGit | 打开 LazyGit
+n ,gxc | lua/plugins/git/menu.lua | :LazyGitConfig | 打开 LazyGit 配置 | 打开 LazyGit 配置
+n ,gxf | lua/plugins/git/menu.lua | :LazyGitCurrentFile | LazyGit 当前文件历史 | LazyGit 当前文件历史
+n ,gxb | lua/plugins/git/menu.lua | :LazyGitFilter | LazyGit 当前缓冲区过滤历史 | LazyGit 当前缓冲区过滤历史
+n ,gxt | lua/plugins/git/menu.lua | :Tig | 打开 Tig | 打开 Tig
+n ,gxF | lua/plugins/git/menu.lua | :TigOpenCurrentFile | Tig 查看当前文件 | Tig 查看当前文件
+n ,gxp | lua/plugins/git/menu.lua | :TigOpenProjectRootDir | Tig 查看项目根目录 | Tig 查看项目根目录
+n ,gxr | lua/plugins/git/menu.lua | :TigGrepResume | 恢复 Tig 上次搜索 | 恢复 Tig 上次搜索
+n ,gxg | lua/plugins/git/menu.lua | :TigGrep | Tig 搜索 | Tig 搜索
+n ,gxB | lua/plugins/git/menu.lua | :TigBlame | Tig 查看 blame | Tig 查看 blame
+n ,gxn | lua/plugins/git/menu.lua | :Neogit | 打开 Neogit | 打开 Neogit
+n ,g: | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:130 | 输入 Git 命令 | 输入 Git 命令
+n ,gg | lua/plugins/git/menu.lua | /Users/bgm/.config/nvim/lua/plugins/git/menu.lua:134 | Git 操作菜单 | Git 操作菜单
 n ,hq | ~/works/dotfile/mynvim/init.lua | <Cmd>noh<CR> | 命令：noh | 执行命令：noh
 n ,lpX | ~/works/dotfile/mynvim/init.lua | Lua 函数：require("goto-preview").close_all_win（@/Users/bgm/.config/nvim/lua/plugins/lspcfg/goto-preview.lua:58） | Lua 函数：require("goto-preview").close_all_win（@/Users/bgm/.config/nvim/lua/plugins/lspcfg/goto-preview.lua:58） | 调用 Lua 模块 goto-preview 的 close_all_win 函数
 n ,lpc | ~/works/dotfile/mynvim/init.lua | Lua 函数：require("goto-preview").goto_preview_declaration（@/Users/bgm/.config/nvim/lua/plugins/lspcfg/goto-preview.lua:42） | Lua 函数：require("goto-preview").goto_preview_declaration（@/Users/bgm/.config/nvim/lua/plugins/lspcfg/goto-preview.lua:42） | 调用 Lua 模块 goto-preview 的 goto_preview_declaration 函数

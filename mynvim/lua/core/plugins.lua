@@ -212,6 +212,8 @@ plugins_configure.plugins_groups = { -- {{{
 			{ name = "diffview", enable = true, desc = "git的diff在vim中的展现" },
 			{ name = "vim-flog", enable = true, desc = "查看git commit log" },
 			{ name = "fugitive", enable = true, desc = "查看git commit log" },
+			{ name = "diffbandit", enable = true, desc = "Git 差异与冲突处理" },
+			{ name = "menu", enable = true, desc = "统一 Git 操作菜单" },
 		},
 	},
 	[9] = {
@@ -528,7 +530,8 @@ plugins_configure.create_mapping = function()
 				goto continue_2
 			end
 
-			local mapping = plug["mapping"]
+			-- Git 的快捷键集中在 git.menu，避免旧插件前缀相互覆盖。
+			local mapping = (group_name ~= "git" or plugin_name == "menu") and plug["mapping"] or nil
 			local plugin_fullname = group_name .. " [ " .. plugin_name .. " ] "
 			if mapping then
 				if "table" == type(mapping) then
